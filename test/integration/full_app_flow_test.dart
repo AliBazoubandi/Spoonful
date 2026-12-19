@@ -6,6 +6,7 @@ import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/data/database/app_database.dart';
 import 'package:spoonful/main.dart';
 import 'package:spoonful/presentation/routes/app_router.dart';
+import 'package:spoonful/presentation/state/feature_providers.dart';
 import 'package:spoonful/presentation/state/food_providers.dart';
 import 'package:spoonful/presentation/widgets/hamster/hamster_mascot.dart';
 
@@ -18,6 +19,7 @@ void main() {
         overrides: [
           databaseProvider.overrideWithValue(db),
           databaseInitProvider.overrideWith((ref) async {}),
+          autoBackupCheckProvider.overrideWith((ref) async {}),
         ],
         child: const SpoonfulApp(),
       ),

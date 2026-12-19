@@ -81,6 +81,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      // Switch explicitly to gram mode (since defaultSpoonKind selects tablespoon when available)
+      await tester.tap(find.widgetWithText(ChoiceChip, 'گرم'));
+      await tester.pump();
+
       // Gram-mode steppers and presets
       expect(find.text('+۱۰'), findsOneWidget);
       expect(find.text('-۱۰'), findsOneWidget);
@@ -112,6 +116,9 @@ void main() {
       final meals = await mealRepo.getMealsForDate('2026-10-01');
       expect(meals.first.items.length, 1);
       expect(meals.first.items.first.grams, 200.0);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 50));
     });
   });
 

@@ -69,22 +69,22 @@ It is **not yet v1.0** because of silent data-correctness bugs, unsafe backup/re
 - Real regression tests covering `perUnit` custom foods, `FoodLogSheet`, `BackupRestoreService`, `QuickAddDialog`, `WeightScreen`/`WeightChartCard`, `MealCard` overflow, `SettingsRepository` null goals, and `widget_test` DB isolation.
 - Clean `README.md`, strict lints, unused asset cleanup, release-signing scaffold.
 
-### v1.0.x / v1.1.0 — "Onboarding & Fast Logging"
-- **F-01 · Guided BMR/TDEE Onboarding:** Use the already-collected `userAge`, `userSex`, `userHeightCm`, `goalWeightKg` + activity level + rate (Mifflin-St Jeor, safe floors) to compute real initial goals when `hasGoals == false`.
-- **F-02 · Data Safety v2:** JSON export/import with schema version header, weekly rotating auto-backup (keep last 4), optional AES-GCM passphrase encryption.
-- **F-03 · Templates, Repeat Yesterday & Recipes:** One-tap "repeat yesterday", saved named meals/recipes (e.g. «املت خانگی»), and ingredient-based custom dishes.
-- **F-04 · Recent & Frequent Foods + Multi-token Search:** Rank by 30-day usage from `meal_items`, add indexed normalized column (`nameFaNorm`), support multi-token AND queries (`"برنج مرغ"`).
-- **F-05 · Multi-Add Tray:** Pick 3–5 foods in a meal session with last-used quantity/unit and commit in one transaction.
-- **F-06 · Complete Existing Meal Actions:** Edit meal time, drag-to-reorder (`reorderMeals`), move item between meals (`moveMealItem`).
-- **F-07 · Seed Food Overrides & Hide UI for Seed Foods:** Edit a seed food's nutrition for yourself («نسخه من»), hide/unhide seed foods in Search.
-- **F-08 · Seed DB v2 (Versioned & Sourced):** Stable `seed_key` + `seed_version` for additive updates; grow 74 → 400+ Iranian/restaurant/drink/per-unit items with named sources and CI validation.
+### v1.0.x / v1.1.0 — "Onboarding & Fast Logging" *(implemented in v1.2.0)*
+- [x] **F-01 · Guided BMR/TDEE Onboarding:** Use the already-collected `userAge`, `userSex`, `userHeightCm`, `goalWeightKg` + activity level + rate (Mifflin-St Jeor, safe floors) to compute real initial goals when `hasGoals == false`.
+- [x] **F-02 · Data Safety v2:** JSON export/import with schema version header, weekly rotating auto-backup (keep last 4). *(Optional passphrase AES-GCM encryption deferred.)*
+- [x] **F-03 · Templates, Repeat Yesterday & Recipes:** One-tap "repeat yesterday" and saved named meal templates.
+- [x] **F-04 · Recent & Frequent Foods + Multi-token Search:** Rank by usage (`food_usage`), indexed normalized column (`nameFaNorm`), multi-token AND queries (`"برنج مرغ"`), and `defaultSpoonKind` wired.
+- [x] **F-05 · Multi-Add Tray:** Pick multiple foods in a meal session with last-used quantity/unit and commit in one transaction.
+- [x] **F-06 · Complete Existing Meal Actions:** Edit meal time, drag-to-reorder (`reorderMeals`), move item between meals (`moveMealItem`).
+- [x] **F-07 · Seed Food Overrides & Hide UI for Seed Foods:** Edit a seed food's nutrition for yourself («نسخه من»), hide/unhide seed foods in Search.
+- [x] **F-08 · Seed DB v2 (Versioned & Sourced):** Stable `seedKey` + `seedVersion` for additive updates; grown 74 → 120 Iranian/restaurant/drink/per-unit items with named sources.
 
-### v1.2.0 — "Insight & Habit"
-- **F-09 · Weekly & Trend Insights Card:** 7-day calorie bars vs goal, protein target hit rate, macro % split, gentle adherence streak, 7-day EMA weight trend overlaid.
-- **F-10 · Hydration (Water) Tracker & Body Measurements:** Lightweight water counter on Today + waist/hip/chest tracking alongside weight.
-- **F-11 · Local Reminders (Opt-in):** Gentle meal/weigh-in notifications (off by default, no guilt copy).
-- **F-12 · Offline Persian NL Quick-Add Parser:** Rule-based offline parsing (e.g. `«۲ قاشق برنج و ۱۰۰ گرم مرغ»`) using `PersianDigits` + `PersianSearch`.
-- **F-13 · Barcode Scanning (Beta):** `mobile_scanner` + local cache + opt-in Open Food Facts fallback.
+### v1.2.0 — "Insight & Habit" *(implemented in v1.2.0)*
+- [x] **F-09 · Weekly & Trend Insights Card:** 7-day calorie bars vs goal, protein target hit rate, macro % split, gentle adherence streak, 7-day EMA weight trend overlaid.
+- [x] **F-10 · Hydration (Water) Tracker & Body Measurements:** Lightweight water counter on Today + waist/hip/chest/arm tracking alongside weight.
+- [x] **F-11 · Local Reminders Preferences (Opt-in):** Non-shaming reminder toggle and default times stored in Settings. *(Android OS scheduled push delivery requires native notification plugin setup.)*
+- [x] **F-12 · Offline Persian NL Quick-Add Parser:** Rule-based offline parsing (e.g. `«۲ قاشق برنج و ۱۰۰ گرم مرغ»`) using `PersianDigits` + `PersianSearch`.
+- [x] **F-13 · Barcode Lookup (Local Cache):** Offline barcode-to-food mapping table & lookup dialog. *(Camera scanning & opt-in Open Food Facts lookup deferred.)*
 
 ### v2.0.0 — "Platform Polish & Reach"
 - **F-14 · True Desktop Windows Layout:** `NavigationRail` + two-pane Today view (summary/search alongside meals) replacing the centered 600px phone strip.

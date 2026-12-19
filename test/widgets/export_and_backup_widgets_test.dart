@@ -68,6 +68,9 @@ void main() {
       expect(find.text(AppStrings.backupAndRestore), findsOneWidget);
       expect(find.text(AppStrings.createBackup), findsOneWidget);
       expect(find.text(AppStrings.restoreBackup), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 50));
     });
   });
 }
