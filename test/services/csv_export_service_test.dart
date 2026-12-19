@@ -5,18 +5,25 @@ import 'package:spoonful/domain/services/csv_export_service.dart';
 
 void main() {
   group('CsvExportService Tests', () {
-    test('Field escaping handles commas, quotes, and newlines per RFC 4180', () {
+    test('Field escaping handles commas, quotes, newlines, and formula injection', () {
       expect(CsvExportService.escapeCsvField('قورمه‌سبزی'), 'قورمه‌سبزی');
       expect(CsvExportService.escapeCsvField('برنج، کته'), '"برنج، کته"');
       expect(CsvExportService.escapeCsvField('سیب "گلاب"'), '"سیب ""گلاب"""');
       expect(CsvExportService.escapeCsvField("خط اول\nخط دوم"), '"خط اول\nخط دوم"');
+      expect(CsvExportService.escapeCsvField('=SUM(A1:A2)'), "'=SUM(A1:A2)");
+      expect(CsvExportService.escapeCsvField('+10'), "'+10");
+      expect(CsvExportService.escapeCsvField('-5'), "'-5");
+      expect(CsvExportService.escapeCsvField('@cmd'), "'@cmd");
     });
 
-    test('Period ISO calculation returns correct cutoff', () {
+    test('Period ISO calculation returns inclusive N-day cutoff', () {
       expect(CsvExportService.getStartDateIso(ExportPeriod.allTime), isNull);
       final sevenDays = CsvExportService.getStartDateIso(ExportPeriod.last7Days);
       expect(sevenDays, isNotNull);
-      expect(sevenDays!.length, 10);
+      final parsed = DateTime.parse(sevenDays!);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      expect(today.difference(parsed).inDays, 6);
     });
 
     test('generateFoodLogCsv prepends UTF-8 BOM and formats headers and items', () {
@@ -148,6 +155,36 @@ void main() {
       expect(csv, contains('2026-09-20'));
       expect(csv, contains('75.4'));
       expect(csv, contains('ناشتا'));
+    });
+
+    test('generateDailySummaryCsv leaves goal and difference blank when goal is unset', () {
+      final now = DateTime.now();
+      final meals = [
+        MealEntity(
+          id: 1,
+          date: '2026-09-21',
+          title: 'صبحانه',
+          createdAt: now,
+          items: [
+            MealItemEntity(
+              id: 1,
+              mealId: 1,
+              foodNameSnapshot: 'نان سنگک',
+              quantity: 1,
+              unitType: 'piece',
+              kcal: 200,
+              protein: 7,
+              carbs: 40,
+              fat: 1,
+              createdAt: now,
+            ),
+          ],
+        ),
+      ];
+
+      final csv = CsvExportService.generateDailySummaryCsv(meals);
+      final lines = csv.trim().split('\n');
+      expect(lines.last.endsWith(',,'), isTrue);
     });
   });
 }

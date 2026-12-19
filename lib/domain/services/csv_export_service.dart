@@ -39,20 +39,40 @@ class CsvExportService {
   /// UTF-8 Byte Order Mark to ensure Excel displays Persian characters cleanly
   static const String utf8Bom = '\uFEFF';
 
-  /// Escapes a CSV field per RFC 4180 (handling commas, Persian commas, quotes, and newlines)
+  /// Escapes a CSV field per RFC 4180 and neutralizes spreadsheet formula injection.
   static String escapeCsvField(String field) {
-    if (field.contains(',') || field.contains('،') || field.contains('"') || field.contains('\n') || field.contains('\r')) {
-      final escaped = field.replaceAll('"', '""');
+    var safe = field;
+    if (safe.isNotEmpty) {
+      final first = safe[0];
+      if (first == '=' ||
+          first == '+' ||
+          first == '-' ||
+          first == '@' ||
+          first == '\t' ||
+          first == '\r') {
+        safe = "'$safe";
+      }
+    }
+    if (safe.contains(',') ||
+        safe.contains('،') ||
+        safe.contains('"') ||
+        safe.contains('\n') ||
+        safe.contains('\r')) {
+      final escaped = safe.replaceAll('"', '""');
       return '"$escaped"';
     }
-    return field;
+    return safe;
   }
 
-  /// Calculates start ISO date for a given export period
+  /// Calculates inclusive start ISO date for a given export period.
   static String? getStartDateIso(ExportPeriod period) {
     if (period.days == null) return null;
-    final cutoff = DateTime.now().subtract(Duration(days: period.days!));
-    return cutoff.toIso8601String().substring(0, 10);
+    final now = DateTime.now();
+    final cutoff = DateTime(now.year, now.month, now.day - (period.days! - 1));
+    final y = cutoff.year.toString().padLeft(4, '0');
+    final m = cutoff.month.toString().padLeft(2, '0');
+    final d = cutoff.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
   }
 
   /// Generates food_log.csv content
@@ -91,7 +111,7 @@ class CsvExportService {
   /// Generates daily_summary.csv content
   static String generateDailySummaryCsv(
     List<MealEntity> meals, {
-    double dailyKcalGoal = 2000.0,
+    double? dailyKcalGoal,
   }) {
     final buffer = StringBuffer(utf8Bom);
     buffer.writeln(
@@ -120,7 +140,9 @@ class CsvExportService {
         totalF += m.totalFat;
       }
 
-      final diff = dailyKcalGoal - totalKcal;
+      final hasGoal = dailyKcalGoal != null && dailyKcalGoal > 0;
+      final diffStr = hasGoal ? (dailyKcalGoal - totalKcal).toStringAsFixed(1) : '';
+      final goalStr = hasGoal ? dailyKcalGoal.toStringAsFixed(1) : '';
       final jalali = JalaliUtils.fromIsoDate(date);
       final jalaliStr = JalaliUtils.formatShortDate(jalali);
 
@@ -131,8 +153,8 @@ class CsvExportService {
         totalP.toStringAsFixed(1),
         totalC.toStringAsFixed(1),
         totalF.toStringAsFixed(1),
-        dailyKcalGoal.toStringAsFixed(1),
-        diff.toStringAsFixed(1),
+        goalStr,
+        diffStr,
       ];
       buffer.writeln(row.join(','));
     }
@@ -165,7 +187,7 @@ class CsvExportService {
   static Future<String?> exportAndSaveCsvFiles({
     required List<MealEntity> meals,
     required List<WeightEntryEntity> weightEntries,
-    required double dailyKcalGoal,
+    double? dailyKcalGoal,
   }) async {
     final foodLogContent = generateFoodLogCsv(meals);
     final dailySummaryContent = generateDailySummaryCsv(meals, dailyKcalGoal: dailyKcalGoal);

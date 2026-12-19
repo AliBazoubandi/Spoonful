@@ -95,6 +95,26 @@ class MealRepository {
     return _mapRowsToMeals(rows);
   }
 
+  /// Gets all meals and their items across all recorded dates (unbounded).
+  Future<List<MealEntity>> getAllMeals() async {
+    final query = db.select(db.meals)
+      ..orderBy([
+        (m) => OrderingTerm.asc(m.date),
+        (m) => OrderingTerm.asc(m.sortOrder),
+        (m) => OrderingTerm.asc(m.createdAt),
+      ]);
+
+    final joinedQuery = query.join([
+      leftOuterJoin(
+        db.mealItems,
+        db.mealItems.mealId.equalsExp(db.meals.id),
+      ),
+    ]);
+
+    final rows = await joinedQuery.get();
+    return _mapRowsToMeals(rows);
+  }
+
   /// Gets all meals and their items for a specific date (ISO: YYYY-MM-DD).
   Future<List<MealEntity>> getMealsForDate(String isoDate) async {
     final query = db.select(db.meals)

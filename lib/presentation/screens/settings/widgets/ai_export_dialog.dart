@@ -33,17 +33,38 @@ class _AiExportDialogState extends ConsumerState<AiExportDialog> {
   String? _selectedPrompt;
   bool _isExportingCsv = false;
   bool _showPreview = false;
+  Future<String>? _previewFuture;
 
   Future<List<MealEntity>> _fetchMealsForPeriod() async {
     final mealRepo = ref.read(mealRepositoryProvider);
     final startIso = CsvExportService.getStartDateIso(_period);
-    final endIso = DateTime.now().toIso8601String().substring(0, 10);
+    final now = DateTime.now();
+    final endIso =
+        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
 
     if (startIso != null) {
       return await mealRepo.getMealsForDateRange(startIso, endIso);
     } else {
-      // All time — fetch range from 2020 to today
-      return await mealRepo.getMealsForDateRange('2020-01-01', endIso);
+      return await mealRepo.getAllMeals();
+    }
+  }
+
+  Future<String> _buildPreviewPrompt() async {
+    final settings = ref.read(userSettingsProvider);
+    final meals = await _fetchMealsForPeriod();
+    final weights = await _fetchWeightsForPeriod();
+    return AiPromptService.generatePromptMarkdown(
+      settings: settings,
+      meals: meals,
+      weightEntries: weights,
+      period: _period,
+      customQuestion: _selectedPrompt,
+    );
+  }
+
+  void _refreshPreviewIfVisible() {
+    if (_showPreview) {
+      _previewFuture = _buildPreviewPrompt();
     }
   }
 
@@ -99,7 +120,7 @@ class _AiExportDialogState extends ConsumerState<AiExportDialog> {
       final result = await CsvExportService.exportAndSaveCsvFiles(
         meals: meals,
         weightEntries: weights,
-        dailyKcalGoal: settings.dailyKcalGoal ?? 2000.0,
+        dailyKcalGoal: settings.dailyKcalGoal,
       );
 
       if (mounted && result != null) {
@@ -226,7 +247,10 @@ class _AiExportDialogState extends ConsumerState<AiExportDialog> {
                   .toList(),
               selected: {_period},
               onSelectionChanged: (newSel) {
-                setState(() => _period = newSel.first);
+                setState(() {
+                  _period = newSel.first;
+                  _refreshPreviewIfVisible();
+                });
               },
             ),
             const SizedBox(height: AppDimensions.lg),
@@ -282,6 +306,7 @@ class _AiExportDialogState extends ConsumerState<AiExportDialog> {
                   onSelected: (sel) {
                     setState(() {
                       _selectedPrompt = sel ? question : null;
+                      _refreshPreviewIfVisible();
                     });
                   },
                 );
@@ -291,7 +316,14 @@ class _AiExportDialogState extends ConsumerState<AiExportDialog> {
 
             // Toggle Prompt Preview
             TextButton.icon(
-              onPressed: () => setState(() => _showPreview = !_showPreview),
+              onPressed: () => setState(() {
+                _showPreview = !_showPreview;
+                if (_showPreview) {
+                  _previewFuture = _buildPreviewPrompt();
+                } else {
+                  _previewFuture = null;
+                }
+              }),
               icon: Icon(
                 _showPreview
                     ? Icons.visibility_off_outlined
@@ -303,21 +335,10 @@ class _AiExportDialogState extends ConsumerState<AiExportDialog> {
               ),
             ),
 
-            if (_showPreview) ...[
+            if (_showPreview && _previewFuture != null) ...[
               const SizedBox(height: AppDimensions.xs),
               FutureBuilder<String>(
-                future: () async {
-                  final settings = ref.read(userSettingsProvider);
-                  final meals = await _fetchMealsForPeriod();
-                  final weights = await _fetchWeightsForPeriod();
-                  return AiPromptService.generatePromptMarkdown(
-                    settings: settings,
-                    meals: meals,
-                    weightEntries: weights,
-                    period: _period,
-                    customQuestion: _selectedPrompt,
-                  );
-                }(),
+                future: _previewFuture,
                 builder: (context, snapshot) {
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());

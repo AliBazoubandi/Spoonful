@@ -108,14 +108,22 @@ class _GoalsEditorDialogState extends ConsumerState<GoalsEditorDialog> {
     final fat = PersianDigits.parsePersianDouble(_fatController.text);
 
     if (kcal == null || kcal <= 0) return;
+    if ((protein != null && protein < 0) ||
+        (carbs != null && carbs < 0) ||
+        (fat != null && fat < 0)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('مقادیر ماکرو نمی‌تواند منفی باشد.')),
+      );
+      return;
+    }
 
     setState(() => _isLoading = true);
     try {
       await ref.read(settingsRepositoryProvider).updateGoals(
             dailyKcalGoal: kcal,
-            proteinGoalG: protein,
-            carbsGoalG: carbs,
-            fatGoalG: fat,
+            proteinGoalG: protein ?? widget.settings.proteinGoalG,
+            carbsGoalG: carbs ?? widget.settings.carbsGoalG,
+            fatGoalG: fat ?? widget.settings.fatGoalG,
           );
       if (mounted) Navigator.of(context).pop(true);
     } finally {

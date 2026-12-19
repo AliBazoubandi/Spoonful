@@ -157,13 +157,12 @@ class JalaliUtils {
   /// Formats relative date: "امروز", "دیروز", "فردا", or full date
   static String formatRelativeDate(Jalali j, {Jalali? reference}) {
     final ref = reference ?? Jalali.now();
-    final diffDays = j.toDateTime().difference(ref.toDateTime()).inDays;
 
     if (isSameDay(j, ref)) {
       return AppStrings.today;
-    } else if (diffDays == -1 || isSameDay(j, ref.addDays(-1))) {
+    } else if (isSameDay(j, ref.addDays(-1))) {
       return AppStrings.yesterday;
-    } else if (diffDays == 1 || isSameDay(j, ref.addDays(1))) {
+    } else if (isSameDay(j, ref.addDays(1))) {
       return AppStrings.tomorrow;
     } else {
       return formatFullDate(j);

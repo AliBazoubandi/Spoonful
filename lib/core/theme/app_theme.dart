@@ -92,8 +92,10 @@ class AppTheme {
     );
   }
 
-  /// Light theme definition
-  static ThemeData get lightTheme {
+  /// Light theme definition (cached)
+  static final ThemeData lightTheme = _buildLightTheme();
+
+  static ThemeData _buildLightTheme() {
     final textTheme = _buildTextTheme(
       AppColors.textPrimaryLight,
       AppColors.textSecondaryLight,
@@ -115,6 +117,9 @@ class AppTheme {
         onSecondaryContainer: AppColors.secondaryDark,
         surface: AppColors.surfaceLight,
         onSurface: AppColors.textPrimaryLight,
+        onSurfaceVariant: AppColors.textSecondaryLight,
+        surfaceContainerHighest: AppColors.cardLight,
+        outlineVariant: AppColors.borderLight,
         error: AppColors.errorSoft,
         onError: Colors.white,
       ),
@@ -242,8 +247,10 @@ class AppTheme {
     );
   }
 
-  /// Dark theme definition
-  static ThemeData get darkTheme {
+  /// Dark theme definition (cached)
+  static final ThemeData darkTheme = _buildDarkTheme();
+
+  static ThemeData _buildDarkTheme() {
     final textTheme = _buildTextTheme(
       AppColors.textPrimaryDark,
       AppColors.textSecondaryDark,
@@ -265,6 +272,9 @@ class AppTheme {
         onSecondaryContainer: AppColors.secondaryLight,
         surface: AppColors.surfaceDark,
         onSurface: AppColors.textPrimaryDark,
+        onSurfaceVariant: AppColors.textSecondaryDark,
+        surfaceContainerHighest: AppColors.cardDark,
+        outlineVariant: AppColors.borderDark,
         error: AppColors.errorSoft,
         onError: Colors.white,
       ),
