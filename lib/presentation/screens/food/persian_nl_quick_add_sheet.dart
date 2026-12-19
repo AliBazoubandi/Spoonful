@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spoonful/core/constants/app_colors.dart';
@@ -45,39 +46,65 @@ class PersianNlQuickAddSheet extends ConsumerStatefulWidget {
 class _PersianNlQuickAddSheetState
     extends ConsumerState<PersianNlQuickAddSheet> {
   final _controller = TextEditingController();
-  List<FoodWithUnits> _allFoods = const [];
+  Timer? _debounce;
   List<ParsedFoodClause> _parsed = const [];
   final Map<int, FoodWithUnits> _selectedOverrides = {};
-  bool _loadingFoods = true;
+  bool _parsing = false;
   bool _saving = false;
 
   @override
   void initState() {
     super.initState();
-    _loadFoods();
-  }
-
-  Future<void> _loadFoods() async {
-    await ref.read(databaseInitProvider.future);
-    final foods = await ref.read(foodRepositoryProvider).searchFoods();
-    if (mounted) {
-      setState(() {
-        _allFoods = foods;
-        _loadingFoods = false;
-      });
-    }
+    ref.read(databaseInitProvider.future);
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   void _onChanged(String text) {
-    setState(() {
-      _selectedOverrides.clear();
-      _parsed = PersianNlParser.parse(text, _allFoods);
+    _debounce?.cancel();
+    if (text.trim().isEmpty) {
+      setState(() {
+        _selectedOverrides.clear();
+        _parsed = const [];
+        _parsing = false;
+      });
+      return;
+    }
+    setState(() => _parsing = true);
+    _debounce = Timer(const Duration(milliseconds: 220), () async {
+      await ref.read(databaseInitProvider.future);
+      final repo = ref.read(foodRepositoryProvider);
+      final roughClauses = PersianNlParser.parse(text, const []);
+      final resolved = <ParsedFoodClause>[];
+      for (final c in roughClauses) {
+        final candidates = await repo.searchFoods(
+          query: c.foodQuery,
+          limit: 5,
+        );
+        final best = candidates.isNotEmpty ? candidates.first : null;
+        resolved.add(
+          ParsedFoodClause(
+            rawText: c.rawText,
+            quantity: c.quantity,
+            unitType: c.unitType ?? best?.food.defaultUnitType,
+            foodQuery: c.foodQuery,
+            candidates: candidates,
+            bestMatch: best,
+          ),
+        );
+      }
+      if (mounted) {
+        setState(() {
+          _selectedOverrides.clear();
+          _parsed = resolved;
+          _parsing = false;
+        });
+      }
     });
   }
 
@@ -200,16 +227,18 @@ class _PersianNlQuickAddSheetState
               autofocus: true,
               maxLines: 3,
               minLines: 2,
-              enabled: !_loadingFoods,
               decoration: const InputDecoration(
                 hintText: '۲ قاشق برنج و ۳ عدد خرما...',
               ),
               onChanged: _onChanged,
             ),
             const SizedBox(height: AppDimensions.md),
-            if (_loadingFoods)
-              const Center(child: CircularProgressIndicator())
-            else if (_parsed.isNotEmpty) ...[
+            if (_parsing)
+              const Padding(
+                padding: EdgeInsets.only(bottom: AppDimensions.sm),
+                child: LinearProgressIndicator(minHeight: 2),
+              ),
+            if (_parsed.isNotEmpty) ...[
               ..._parsed.asMap().entries.map((entry) {
                 final idx = entry.key;
                 final clause = entry.value;

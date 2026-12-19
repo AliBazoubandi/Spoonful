@@ -129,4 +129,23 @@ void main() {
     expect(ema[0], 80.0);
     expect(ema[1], closeTo(79.75, 0.001));
   });
+
+  test('FigFit gzipped seed loads 17k+ foods, units, and barcodes cleanly', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(() async => db.close());
+
+    final curated = await File('assets/seed/foods.json').readAsString();
+    await SeedLoader.seedFromJson(db, curated);
+
+    final gzBytes = await File('assets/seed/figfit_foods.json.gz').readAsBytes();
+    final inserted = await SeedLoader.seedFigFitFromGzipBytes(db, gzBytes);
+    expect(inserted, greaterThan(17000));
+
+    final repo = FoodRepository(db);
+    final results = await repo.searchFoods(query: 'تن ماهی', limit: 20);
+    expect(results.isNotEmpty, isTrue);
+
+    final barcodeRows = await db.select(db.barcodeProducts).get();
+    expect(barcodeRows.length, greaterThan(1500));
+  });
 }

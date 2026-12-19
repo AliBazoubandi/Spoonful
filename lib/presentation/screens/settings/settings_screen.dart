@@ -461,6 +461,11 @@ class SettingsScreen extends ConsumerWidget {
                     AppStrings.aboutText,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
+                  const SizedBox(height: AppDimensions.xs),
+                  Text(
+                    'منبع بخشی از پایگاه داده غذاها: Fig Fit (figfit.ir) تحت مجوز CC BY-NC-SA 4.0.',
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
                 ],
               ),
             ),

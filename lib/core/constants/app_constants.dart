@@ -2,8 +2,8 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appVersion = '1.2.0';
-  static const int buildNumber = 2;
+  static const String appVersion = '1.3.0';
+  static const int buildNumber = 3;
 
   /// Starter presets used ONLY inside editors/calculators, never persisted silently.
   static const double presetKcalGoal = 2000.0;

@@ -1,21 +1,21 @@
-# Spoonful (`قاشق سرپر`) — v1.2.0
+# Spoonful (`قاشق سرپر`) — v1.3.0
 
 An offline-first, Persian/RTL calorie, macro, and weight tracker built with Flutter for **Android** and **Windows**, centered on Iranian dishes, household spoon units, and the Jalali (Shamsi) calendar.
 
-## Features (v1.2.0)
+## Features (v1.3.0)
 
 ### Core Tracking & Speed
 - **Today Dashboard:** Animated calorie ring, macro progress bars, meal cards with undo support, quick-add calories, **drag-to-reorder meals**, **move item between meals**, and **one-tap Repeat Yesterday**.
 - **Guided BMR / TDEE Calculator (F-01):** 3-step Mifflin-St Jeor onboarding/calculator using age, sex, height, weight, activity level, and goal rate with safe deficit floors.
-- **Iranian Food Bank v2 (F-08):** **120 pre-seeded Iranian dishes** (including USDA-sourced and real `perUnit` items) with additive `seedKey`/`seedVersion` updates, indexed normalized Persian multi-token search (`nameFaNorm`), relevance ranking, and favorites.
+- **Massive Offline Persian Food Bank (17,700+ foods):** Combines **120 curated Iranian dishes** (with real `perUnit` items) and the **Fig Fit Persian Nutrition Database** (**17,587 unique foods, 41,006 serving units, and 1,544 packaged product barcodes**), bundled as a compact **444 KB gzipped** seed (`assets/seed/figfit_foods.json.gz`) and batch-inserted via Drift with indexed normalized Persian multi-token search (`nameFaNorm`) and relevance ranking.
 - **Smart Logging (F-04, F-05, F-07):** Recent/frequently used foods strip, **multi-add tray** (single transaction), gram-mode & spoon-mode steppers, `defaultSpoonKind` + last-used quantity memory, per-user seed food overrides (`«نسخه من»`), and hide/unhide controls.
 - **Meal Templates (F-03):** Save any meal as a reusable template and insert it in one tap from the Add Meal sheet.
-- **Offline Persian NL Quick-Add (F-12):** Parse natural phrases like `«۲ قاشق برنج و ۱۰۰ گرم مرغ و ۳ عدد خرما»` completely offline with candidate disambiguation.
-- **Local Barcode Cache (F-13):** Offline barcode lookup table mapped to food items.
+- **Offline Persian NL Quick-Add (F-12):** Parse natural phrases like `«۲ قاشق برنج و ۱۰۰ گرم مرغ و ۳ عدد خرما»` completely offline across the entire 17,700+ food database with candidate disambiguation.
+- **Offline Barcode Lookup (F-13):** Pre-seeded with **1,544 Iranian product barcodes** mapped directly to food items in the local SQLite database.
 
 ### Insights & Wellness
-- **Weekly Insights (F-09):** 7-day calorie bar chart vs goal line, macro calorie % split, protein target hit days, and gentle non-shaming streak.
-- **Jalali History Calendar:** Monthly adherence calendar and day breakdown aligned on `+5%` goal tolerance.
+- **7-Day Analysis (`آنالیز ۷ روز گذشته`, F-09):** 7-day calorie bar chart vs goal line, macro calorie % split, protein target hit days, and gentle non-shaming streak.
+- **Jalali History Calendar:** Monthly adherence calendar and day breakdown aligned on `+5%` goal tolerance, with RTL-correct navigation arrows.
 - **Weight & Measurements (F-10):** Date-scaled trend chart with **7-day EMA moving-average overlay**, goal progress, notes, and **body circumference measurements** (waist, hip, chest, arm).
 - **Hydration Tracker (F-10):** Compact daily water glass counter (`250 ml` default, adjustable goal) on the Today screen.
 - **Reminder Preferences (F-11):** Opt-in, non-shaming meal reminder times stored in Settings.
@@ -34,6 +34,12 @@ An offline-first, Persian/RTL calorie, macro, and weight tracker built with Flut
 ## Database Location
 The active SQLite database (`spoonful.sqlite`) is stored in the platform **application support directory** (avoiding OneDrive-synced `Documents` on Windows). Existing legacy databases in `Documents` are migrated automatically once on startup.
 
+## Rebuilding the Fig Fit Seed Asset
+To regenerate `assets/seed/figfit_foods.json.gz` from Kaggle's `foods.csv` and `food_units.csv`:
+```bash
+python scripts/convert_figfit.py <path_to_figfit_csv_dir> assets/seed/figfit_foods.json.gz
+```
+
 ## Development
 ```bash
 flutter pub get
@@ -42,5 +48,8 @@ flutter analyze
 flutter test
 ```
 
+## Data Attribution & License
+Part of Spoonful's food database (17,587 foods, 41,006 units, 1,544 barcodes) comes from the **Food Nutrition Dataset (Fig Fit)** ([amirparsadd/figfit-food-database](https://www.kaggle.com/datasets/amirparsadd/figfit-food-database)) published by [Fig Fit](https://figfit.ir), licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (attribution required, non-commercial, share-alike).
+
 ## Roadmap & Code Review
-See [docs/REVIEW_AND_ROADMAP.md](docs/REVIEW_AND_ROADMAP.md) for the consolidated code review and roadmap (v2.0 Platform Polish & Reach features remain planned for a future release).
+See [docs/REVIEW_AND_ROADMAP.md](docs/REVIEW_AND_ROADMAP.md) for the consolidated code review and roadmap.

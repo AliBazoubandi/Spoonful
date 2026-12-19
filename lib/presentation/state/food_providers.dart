@@ -51,6 +51,7 @@ final foodsListProvider = FutureProvider.autoDispose<List<FoodWithUnits>>((ref) 
     category: category,
     onlyFavorites: onlyFavorites,
     includeHidden: showHidden,
+    limit: 100,
   );
 });
 

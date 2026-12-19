@@ -1,22 +1,41 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:spoonful/core/utils/persian_search.dart';
 import 'package:spoonful/data/database/app_database.dart';
 
-/// Loads and additively updates seed foods from assets/seed/foods.json.
+/// Loads and additively updates seed foods from assets/seed/foods.json
+/// and the bundled FigFit Persian food database (assets/seed/figfit_foods.json.gz).
 class SeedLoader {
   SeedLoader._();
 
   static const String assetPath = 'assets/seed/foods.json';
+  static const String figFitAssetPath = 'assets/seed/figfit_foods.json.gz';
+  static const int currentSeedVersion = 3;
 
   /// Seeds database if empty OR applies additive updates when asset version > stored seedVersion.
+  /// When [jsonContent] is provided (e.g., tests), only that JSON payload is loaded.
   static Future<int> loadAndSeedIfEmpty(
     AppDatabase db, {
     String? jsonContent,
+    List<int>? figFitGzBytes,
   }) async {
-    final rawJson = jsonContent ?? await rootBundle.loadString(assetPath);
-    final parsed = _parseSeedPayload(rawJson);
+    if (jsonContent != null) {
+      final parsed = _parseSeedPayload(jsonContent);
+      final settingsRow = await (db.select(db.settings)
+            ..where((s) => s.id.equals(1)))
+          .getSingleOrNull();
+      final storedVersion = settingsRow?.seedVersion ?? 0;
+      final existingFoods = await (db.select(db.foods)..limit(1)).get();
+      if (existingFoods.isNotEmpty && storedVersion >= parsed.version) {
+        return 0;
+      }
+      final count = await _upsertFoods(db, parsed.items);
+      await _saveSeedVersion(db, parsed.version);
+      return count;
+    }
 
     final settingsRow = await (db.select(db.settings)
           ..where((s) => s.id.equals(1)))
@@ -24,25 +43,196 @@ class SeedLoader {
     final storedVersion = settingsRow?.seedVersion ?? 0;
 
     final existingFoods = await (db.select(db.foods)..limit(1)).get();
-    if (existingFoods.isNotEmpty && storedVersion >= parsed.version) {
+    if (existingFoods.isNotEmpty && storedVersion >= currentSeedVersion) {
       return 0; // Already up to date
     }
 
-    final count = await _upsertFoods(db, parsed.items);
+    int totalCount = 0;
 
-    // Ensure settings row exists and record seedVersion
+    // 1. Load curated Spoonful Iranian foods (v2)
+    if (existingFoods.isEmpty || storedVersion < 2) {
+      final rawJson = await rootBundle.loadString(assetPath);
+      final parsed = _parseSeedPayload(rawJson);
+      totalCount += await _upsertFoods(db, parsed.items);
+    }
+
+    // 2. Load FigFit 17k+ Persian food database + units + barcodes (v3)
+    if (storedVersion < 3) {
+      try {
+        final bytes = figFitGzBytes ??
+            (await rootBundle.load(figFitAssetPath)).buffer.asUint8List();
+        totalCount += await seedFigFitFromGzipBytes(db, bytes);
+      } catch (e, stack) {
+        debugPrint('Failed to load FigFit seed asset: $e\n$stack');
+      }
+    }
+
+    await _saveSeedVersion(db, currentSeedVersion);
+    return totalCount;
+  }
+
+  static Future<void> _saveSeedVersion(AppDatabase db, int version) async {
     await db.into(db.settings).insert(
           SettingsCompanion.insert(
             id: const Value(1),
-            seedVersion: Value(parsed.version),
+            seedVersion: Value(version),
           ),
           mode: InsertMode.insertOrIgnore,
         );
     await (db.update(db.settings)..where((s) => s.id.equals(1))).write(
-      SettingsCompanion(seedVersion: Value(parsed.version)),
+      SettingsCompanion(seedVersion: Value(version)),
     );
+  }
 
-    return count;
+  /// Parses compact gzipped FigFit JSON payload and batch-inserts foods, units, and barcodes.
+  static Future<int> seedFigFitFromGzipBytes(
+    AppDatabase db,
+    List<int> gzBytes,
+  ) async {
+    final jsonString = utf8.decode(gzip.decode(gzBytes));
+    final decoded = jsonDecode(jsonString) as Map<String, dynamic>;
+    final foodsList = decoded['foods'] as List<dynamic>? ?? const [];
+    if (foodsList.isEmpty) return 0;
+
+    // Build set of already-existing normalized non-custom names and seedKeys
+    // so we skip duplicates without overwriting curated dishes, favorites, or overrides.
+    final existingRows = await db.customSelect(
+      'SELECT seed_key, name_fa_norm FROM foods WHERE is_custom = 0',
+    ).get();
+    final existingKeys = <String>{};
+    final existingNorms = <String>{};
+    for (final r in existingRows) {
+      final sk = r.data['seed_key'] as String?;
+      final nm = r.data['name_fa_norm'] as String?;
+      if (sk != null && sk.isNotEmpty) existingKeys.add(sk);
+      if (nm != null && nm.isNotEmpty) existingNorms.add(nm);
+    }
+
+    final foodCompanions = <FoodsCompanion>[];
+    final pendingMeta = <({
+      String seedKey,
+      List<dynamic> units,
+      List<dynamic> barcodes,
+    })>[];
+
+    for (final raw in foodsList) {
+      if (raw is! List<dynamic> || raw.length < 13) continue;
+      final seedKey = raw[0] as String;
+      final nameFa = raw[1] as String;
+      final nameFaNorm = raw[2] as String;
+      if (existingKeys.contains(seedKey) || existingNorms.contains(nameFaNorm)) {
+        continue;
+      }
+
+      final category = raw[3] as String;
+      final emoji = raw[4] as String;
+      final defaultUnitType = raw[5] as String;
+      final kcal = (raw[6] as num).toDouble();
+      final protein = (raw[7] as num).toDouble();
+      final carbs = (raw[8] as num).toDouble();
+      final fat = (raw[9] as num).toDouble();
+      final source = raw[10] as String;
+      final units = raw[11] as List<dynamic>;
+      final barcodes = raw[12] as List<dynamic>;
+
+      foodCompanions.add(
+        FoodsCompanion.insert(
+          nameFa: nameFa,
+          nameFaNorm: Value(nameFaNorm),
+          seedKey: Value(seedKey),
+          source: Value(source),
+          category: category,
+          defaultUnitType: defaultUnitType,
+          nutritionBasis: 'per100g',
+          kcalPer100g: Value(kcal),
+          proteinPer100g: Value(protein),
+          carbsPer100g: Value(carbs),
+          fatPer100g: Value(fat),
+          emoji: Value(emoji),
+          isCustom: const Value(false),
+          isFavorite: const Value(false),
+          isHidden: const Value(false),
+          verified: const Value(true),
+        ),
+      );
+      pendingMeta.add((seedKey: seedKey, units: units, barcodes: barcodes));
+      existingKeys.add(seedKey);
+      existingNorms.add(nameFaNorm);
+    }
+
+    if (foodCompanions.isEmpty) return 0;
+
+    // 1. Batch insert foods
+    await db.transaction(() async {
+      await db.batch((batch) {
+        batch.insertAll(
+          db.foods,
+          foodCompanions,
+          mode: InsertMode.insertOrIgnore,
+        );
+      });
+    });
+
+    // 2. Map seedKey -> inserted food ID
+    final idRows = await db.customSelect(
+      "SELECT id, seed_key FROM foods WHERE seed_key LIKE 'ff_%'",
+    ).get();
+    final keyToId = <String, int>{};
+    for (final r in idRows) {
+      final sk = r.data['seed_key'] as String?;
+      final id = (r.data['id'] as num?)?.toInt();
+      if (sk != null && id != null) keyToId[sk] = id;
+    }
+
+    // 3. Batch insert units and barcodes
+    final unitCompanions = <FoodUnitsCompanion>[];
+    final barcodeCompanions = <BarcodeProductsCompanion>[];
+
+    for (final meta in pendingMeta) {
+      final foodId = keyToId[meta.seedKey];
+      if (foodId == null) continue;
+
+      for (final u in meta.units) {
+        if (u is! List<dynamic> || u.length < 2) continue;
+        unitCompanions.add(
+          FoodUnitsCompanion.insert(
+            foodId: foodId,
+            unitType: u[0] as String,
+            gramsPerUnit: Value((u[1] as num).toDouble()),
+          ),
+        );
+      }
+
+      for (final b in meta.barcodes) {
+        final code = b.toString().trim();
+        if (code.isEmpty) continue;
+        barcodeCompanions.add(
+          BarcodeProductsCompanion.insert(
+            barcode: code,
+            foodId: foodId,
+          ),
+        );
+      }
+    }
+
+    await db.transaction(() async {
+      if (unitCompanions.isNotEmpty) {
+        await db.batch((batch) {
+          batch.insertAll(db.foodUnits, unitCompanions);
+        });
+      }
+      if (barcodeCompanions.isNotEmpty) {
+        await db.batch((batch) {
+          batch.insertAll(
+            db.barcodeProducts,
+            barcodeCompanions,
+            mode: InsertMode.insertOrIgnore,
+          );
+        });
+      }
+    });
+
+    return foodCompanions.length;
   }
 
   /// Parses JSON string (supports both v2 `{version, foods}` and legacy `[...]`)
