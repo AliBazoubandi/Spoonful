@@ -10,7 +10,6 @@ import 'package:spoonful/presentation/state/food_providers.dart';
 void main() {
   testWidgets('Spoonful app launches with RTL and Persian navigation', (WidgetTester tester) async {
     final db = AppDatabase(NativeDatabase.memory());
-    addTearDown(() async => db.close());
 
     await tester.pumpWidget(
       ProviderScope(
@@ -38,5 +37,10 @@ void main() {
       find.byType(Directionality).first,
     );
     expect(directionality.textDirection, TextDirection.rtl);
+
+    // Unmount and flush Drift stream-close zero-duration timers
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+    await db.close();
   });
 }

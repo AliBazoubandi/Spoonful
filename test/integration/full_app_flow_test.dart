@@ -12,7 +12,6 @@ import 'package:spoonful/presentation/widgets/hamster/hamster_mascot.dart';
 void main() {
   testWidgets('Full app lifecycle: launches, renders mascot, and navigates tabs smoothly', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
-    addTearDown(() async => db.close());
 
     await tester.pumpWidget(
       ProviderScope(
@@ -57,5 +56,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text(AppStrings.appName), findsWidgets);
+
+    // Unmount and flush Drift stream-close zero-duration timers
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+    await db.close();
   });
 }
