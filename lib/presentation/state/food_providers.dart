@@ -23,17 +23,17 @@ final foodRepositoryProvider = Provider<FoodRepository>((ref) {
   return FoodRepository(db);
 });
 
-/// Search query provider
-final foodSearchQueryProvider = StateProvider<String>((ref) => '');
+/// Search query provider (auto-disposed so reopening search starts clean)
+final foodSearchQueryProvider = StateProvider.autoDispose<String>((ref) => '');
 
 /// Category filter provider
-final foodCategoryFilterProvider = StateProvider<FoodCategory?>((ref) => null);
+final foodCategoryFilterProvider = StateProvider.autoDispose<FoodCategory?>((ref) => null);
 
 /// Favorites only filter provider
-final foodFavoritesOnlyProvider = StateProvider<bool>((ref) => false);
+final foodFavoritesOnlyProvider = StateProvider.autoDispose<bool>((ref) => false);
 
 /// Filtered foods list provider
-final foodsListProvider = FutureProvider<List<FoodWithUnits>>((ref) async {
+final foodsListProvider = FutureProvider.autoDispose<List<FoodWithUnits>>((ref) async {
   // Ensure DB is seeded before searching
   await ref.watch(databaseInitProvider.future);
 

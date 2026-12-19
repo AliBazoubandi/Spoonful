@@ -134,7 +134,9 @@ final appRouter = GoRouter(
           path: 'edit',
           parentNavigatorKey: _rootNavigatorKey,
           builder: (context, state) {
-            final food = state.extra as FoodWithUnits?;
+            final food = state.extra is FoodWithUnits
+                ? state.extra as FoodWithUnits
+                : null;
             return ResponsiveShell(
               child: CustomFoodEditorScreen(initialFood: food),
             );

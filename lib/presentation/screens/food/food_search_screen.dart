@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,7 +6,6 @@ import 'package:spoonful/core/constants/app_colors.dart';
 import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/utils/persian_digits.dart';
-import 'package:spoonful/core/utils/jalali_utils.dart';
 import 'package:spoonful/domain/models/food_models.dart';
 import 'package:spoonful/presentation/screens/food/food_log_sheet.dart';
 import 'package:spoonful/presentation/screens/food/quick_add_dialog.dart';
@@ -29,6 +29,7 @@ class FoodSearchScreen extends ConsumerStatefulWidget {
 
 class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
   final TextEditingController _searchController = TextEditingController();
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -42,24 +43,31 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.removeListener(_onSearchChanged);
     _searchController.dispose();
     super.dispose();
   }
 
   void _onQueryChanged(String query) {
-    ref.read(foodSearchQueryProvider.notifier).state = query;
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 200), () {
+      if (mounted) {
+        ref.read(foodSearchQueryProvider.notifier).state = query;
+      }
+    });
   }
 
   void _clearSearch() {
+    _debounce?.cancel();
     _searchController.clear();
     ref.read(foodSearchQueryProvider.notifier).state = '';
   }
 
   Future<void> _selectOrCreateMealAndLog(BuildContext context, FoodWithUnits item) async {
-    final todayIso = JalaliUtils.toIsoDateFromJalali(JalaliUtils.now());
+    final targetIso = ref.read(selectedIsoDateProvider);
     final mealRepo = ref.read(mealRepositoryProvider);
-    final meals = await mealRepo.getMealsForDate(todayIso);
+    final meals = await mealRepo.getMealsForDate(targetIso);
 
     if (!context.mounted) return;
 
@@ -121,9 +129,9 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
               FilledButton.icon(
                 onPressed: () async {
                   Navigator.of(ctx).pop();
-                  final newMealId = await AddMealSheet.show(context, dateIso: todayIso);
+                  final newMealId = await AddMealSheet.show(context, dateIso: targetIso);
                   if (newMealId != null && context.mounted) {
-                    final createdMeals = await mealRepo.getMealsForDate(todayIso);
+                    final createdMeals = await mealRepo.getMealsForDate(targetIso);
                     final meal = createdMeals.firstWhere((m) => m.id == newMealId, orElse: () => createdMeals.first);
                     if (context.mounted) {
                       await FoodLogSheet.show(
@@ -269,20 +277,24 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
           ),
           const SizedBox(height: AppDimensions.sm),
 
-          // Food List or Loading / Empty States
+          // Food List or Loading / Empty States (keep previous results visible while reloading)
+          if (foodsAsync.isLoading && foodsAsync.hasValue)
+            const LinearProgressIndicator(minHeight: 2),
           Expanded(
-            child: foodsAsync.when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(),
-              ),
-              error: (err, stack) => Center(
-                child: Text('خطا در بارگذاری خوراکی‌ها: $err'),
-              ),
-              data: (foods) {
+            child: Builder(
+              builder: (context) {
+                final foods = foodsAsync.valueOrNull;
+                if (foods == null) {
+                  if (foodsAsync.hasError) {
+                    return Center(
+                      child: Text('خطا در بارگذاری خوراکی‌ها: ${foodsAsync.error}'),
+                    );
+                  }
+                  return const Center(child: CircularProgressIndicator());
+                }
                 if (foods.isEmpty) {
                   return _buildEmptyState(context);
                 }
-
                 return ListView.separated(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppDimensions.lg,

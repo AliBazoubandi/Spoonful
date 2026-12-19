@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/theme/app_theme.dart';
 import 'package:spoonful/presentation/routes/app_router.dart';
+import 'package:spoonful/presentation/state/food_providers.dart';
 import 'package:spoonful/presentation/state/theme_provider.dart';
 
 void main() {
@@ -20,6 +21,8 @@ class SpoonfulApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Ensure seed initialization starts on launch, not only when search opens.
+    ref.watch(databaseInitProvider);
     final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp.router(
