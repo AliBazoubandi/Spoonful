@@ -44,7 +44,10 @@ class _MascotCompanionCardState extends State<MascotCompanionCard> {
     if (widget.totals.totalKcal == 0) {
       return HamsterMood.hungry;
     }
-    final kcalGoal = widget.settings.dailyKcalGoal ?? 2000.0;
+    if (!widget.settings.hasGoals) {
+      return HamsterMood.eating;
+    }
+    final kcalGoal = widget.settings.dailyKcalGoal!;
     final ratio = widget.totals.totalKcal / kcalGoal;
     if (ratio < underBudgetRatio) {
       return HamsterMood.eating;
@@ -56,7 +59,13 @@ class _MascotCompanionCardState extends State<MascotCompanionCard> {
   }
 
   String get _persianStatusMessage {
-    final kcalGoal = widget.settings.dailyKcalGoal ?? 2000.0;
+    if (widget.totals.totalKcal == 0) {
+      return 'هنوز چیزی ثبت نکردی! روی دکمه افزودن وعده بزن تا قاشقت رو پر کنیم 🥄';
+    }
+    if (!widget.settings.hasGoals) {
+      return 'خوراکی امروز ثبت شد! برای دیدن پیشرفت روزانه، یک هدف کالری تنظیم کن 🎯';
+    }
+    final kcalGoal = widget.settings.dailyKcalGoal!;
     final remaining = kcalGoal - widget.totals.totalKcal;
     switch (_mood) {
       case HamsterMood.hungry:

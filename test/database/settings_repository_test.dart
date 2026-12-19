@@ -17,16 +17,29 @@ void main() {
   });
 
   group('SettingsRepository Tests', () {
-    test('Initializes with default goals and settings', () async {
+    test('Initializes with null goals and default preferences', () async {
       final settings = await settingsRepo.getSettings();
       expect(settings.id, 1);
-      expect(settings.dailyKcalGoal, 2000.0);
-      expect(settings.proteinGoalG, 120.0);
-      expect(settings.carbsGoalG, 200.0);
-      expect(settings.fatGoalG, 65.0);
-      expect(settings.hasGoals, isTrue);
+      expect(settings.dailyKcalGoal, isNull);
+      expect(settings.proteinGoalG, isNull);
+      expect(settings.carbsGoalG, isNull);
+      expect(settings.fatGoalG, isNull);
+      expect(settings.hasGoals, isFalse);
       expect(settings.themeMode, 'system');
       expect(settings.defaultSpoonKind, 'tablespoon');
+    });
+
+    test('Concurrent getSettings calls do not collide', () async {
+      final results = await Future.wait([
+        settingsRepo.getSettings(),
+        settingsRepo.getSettings(),
+        settingsRepo.getSettings(),
+      ]);
+      expect(results.length, 3);
+      for (final s in results) {
+        expect(s.id, 1);
+        expect(s.hasGoals, isFalse);
+      }
     });
 
     test('Updates nutritional goals successfully', () async {

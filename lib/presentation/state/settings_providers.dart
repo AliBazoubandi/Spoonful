@@ -15,16 +15,11 @@ final userSettingsStreamProvider = StreamProvider<UserSettingsEntity>((ref) {
   return repo.watchSettings();
 });
 
-/// Convenience provider returning the latest settings or default
+/// Convenience provider returning the latest settings (null goals until configured)
 final userSettingsProvider = Provider<UserSettingsEntity>((ref) {
   final asyncVal = ref.watch(userSettingsStreamProvider);
   return asyncVal.maybeWhen(
     data: (settings) => settings,
-    orElse: () => const UserSettingsEntity(
-      dailyKcalGoal: SettingsRepository.defaultKcalGoal,
-      proteinGoalG: SettingsRepository.defaultProteinGoal,
-      carbsGoalG: SettingsRepository.defaultCarbsGoal,
-      fatGoalG: SettingsRepository.defaultFatGoal,
-    ),
+    orElse: () => const UserSettingsEntity(),
   );
 });

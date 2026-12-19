@@ -17,7 +17,7 @@ class DayNutritionSummary {
   final double totalFat;
   final int mealCount;
   final int itemCount;
-  final double goalKcal;
+  final double? goalKcal;
 
   const DayNutritionSummary({
     required this.jalaliDate,
@@ -28,14 +28,15 @@ class DayNutritionSummary {
     required this.totalFat,
     required this.mealCount,
     required this.itemCount,
-    required this.goalKcal,
+    this.goalKcal,
   });
 
   bool get hasMeals => mealCount > 0 && totalKcal > 0;
 
   DayGoalStatus get status {
     if (!hasMeals) return DayGoalStatus.none;
-    if (totalKcal <= goalKcal * 1.05) return DayGoalStatus.achieved;
+    if (goalKcal == null || goalKcal! <= 0) return DayGoalStatus.none;
+    if (totalKcal <= goalKcal! * 1.05) return DayGoalStatus.achieved;
     return DayGoalStatus.exceeded;
   }
 
@@ -43,7 +44,8 @@ class DayNutritionSummary {
 
   String get formattedKcal => PersianDigits.format(totalKcal.round());
 
-  String get formattedGoalKcal => PersianDigits.format(goalKcal.round());
+  String get formattedGoalKcal =>
+      goalKcal != null ? PersianDigits.format(goalKcal!.round()) : '—';
 }
 
 class MonthNutritionStats {

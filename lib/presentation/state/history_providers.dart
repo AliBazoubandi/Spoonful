@@ -68,7 +68,7 @@ final historyMonthDaysStreamProvider =
         totalFat: totalFat,
         mealCount: dayMeals.length,
         itemCount: itemCount,
-        goalKcal: settings.dailyKcalGoal ?? 2000.0,
+        goalKcal: settings.dailyKcalGoal,
       );
     }
 

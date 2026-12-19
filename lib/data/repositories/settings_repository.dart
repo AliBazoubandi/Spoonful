@@ -15,7 +15,7 @@ class SettingsRepository {
   static const double defaultCarbsGoal = 200.0;
   static const double defaultFatGoal = 65.0;
 
-  /// Fetches settings, creating default row if not yet existing.
+  /// Fetches settings, creating a shell row (with null goals) if not yet existing.
   Future<UserSettingsEntity> getSettings() async {
     final row = await (db.select(db.settings)
           ..where((s) => s.id.equals(_settingsId)))
@@ -25,17 +25,14 @@ class SettingsRepository {
       return _mapRowToEntity(row);
     }
 
-    // Insert initial default settings row
+    // Insert initial empty-goals settings row atomically to avoid races
     await db.into(db.settings).insert(
           SettingsCompanion.insert(
             id: const Value(_settingsId),
-            dailyKcalGoal: const Value(defaultKcalGoal),
-            proteinGoalG: const Value(defaultProteinGoal),
-            carbsGoalG: const Value(defaultCarbsGoal),
-            fatGoalG: const Value(defaultFatGoal),
             themeMode: const Value('system'),
             defaultSpoonKind: const Value('tablespoon'),
           ),
+          mode: InsertMode.insertOrIgnore,
         );
 
     final newRow = await (db.select(db.settings)
@@ -44,7 +41,7 @@ class SettingsRepository {
     return _mapRowToEntity(newRow);
   }
 
-  /// Watches settings row reactively.
+  /// Watches settings row reactively. Returns an entity with null goals when unset.
   Stream<UserSettingsEntity> watchSettings() {
     return (db.select(db.settings)..where((s) => s.id.equals(_settingsId)))
         .watchSingleOrNull()
@@ -52,12 +49,7 @@ class SettingsRepository {
       if (row != null) {
         return _mapRowToEntity(row);
       }
-      return const UserSettingsEntity(
-        dailyKcalGoal: defaultKcalGoal,
-        proteinGoalG: defaultProteinGoal,
-        carbsGoalG: defaultCarbsGoal,
-        fatGoalG: defaultFatGoal,
-      );
+      return const UserSettingsEntity();
     });
   }
 

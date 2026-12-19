@@ -122,8 +122,11 @@ class DayDetailCard extends ConsumerWidget {
                   totalF += m.totalFat;
                 }
 
-                final goalKcal = settings.dailyKcalGoal ?? 2000.0;
-                final diffKcal = goalKcal - totalKcal;
+                final goalKcal = settings.dailyKcalGoal;
+                final hasGoal = goalKcal != null && goalKcal > 0;
+                final diffKcal = hasGoal ? goalKcal - totalKcal : null;
+                final withinGoalTolerance =
+                    hasGoal && totalKcal <= goalKcal * 1.05;
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -138,36 +141,39 @@ class DayDetailCard extends ConsumerWidget {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Text(
-                          diffKcal >= 0
-                              ? '${PersianDigits.format(diffKcal.round())} مانده'
-                              : '${PersianDigits.format(diffKcal.abs().round())} بیشتر از هدف',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: diffKcal >= 0
-                                ? Colors.green.shade700
-                                : Colors.orange.shade800,
-                            fontWeight: FontWeight.bold,
+                        if (diffKcal != null)
+                          Text(
+                            diffKcal >= 0
+                                ? '${PersianDigits.format(diffKcal.round())} مانده'
+                                : (withinGoalTolerance
+                                    ? 'در محدوده هدف'
+                                    : '${PersianDigits.format(diffKcal.abs().round())} بیشتر از هدف'),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: withinGoalTolerance
+                                  ? Colors.green.shade700
+                                  : Colors.orange.shade800,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
                       ],
                     ),
-                    const SizedBox(height: AppDimensions.xs),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: goalKcal > 0
-                            ? (totalKcal / goalKcal).clamp(0.0, 1.0)
-                            : 0,
-                        minHeight: 8,
-                        backgroundColor:
-                            theme.colorScheme.surfaceContainerHighest,
-                        valueColor: AlwaysStoppedAnimation(
-                          diffKcal >= 0
-                              ? theme.colorScheme.primary
-                              : Colors.orange.shade700,
+                    if (hasGoal) ...[
+                      const SizedBox(height: AppDimensions.xs),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: (totalKcal / goalKcal).clamp(0.0, 1.0),
+                          minHeight: 8,
+                          backgroundColor:
+                              theme.colorScheme.surfaceContainerHighest,
+                          valueColor: AlwaysStoppedAnimation(
+                            withinGoalTolerance
+                                ? theme.colorScheme.primary
+                                : Colors.orange.shade700,
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                     const SizedBox(height: AppDimensions.sm),
 
                     // Macro breakdown chips

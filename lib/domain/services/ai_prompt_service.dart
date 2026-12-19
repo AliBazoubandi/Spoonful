@@ -58,12 +58,23 @@ class AiPromptService {
       buffer.writeln('- **وزن هدف**: ${settings.goalWeightKg!.toStringAsFixed(1)} کیلوگرم');
     }
 
-    final kcalGoal = settings.dailyKcalGoal ?? 2000.0;
-    buffer.writeln('- **هدف کالری روزانه**: ${kcalGoal.toStringAsFixed(0)} کیلوکالری');
-    final pGoal = settings.proteinGoalG ?? 120.0;
-    final cGoal = settings.carbsGoalG ?? 200.0;
-    final fGoal = settings.fatGoalG ?? 65.0;
-    buffer.writeln('- **اهداف درشت‌مغذی‌ها**: پروتئین ${pGoal.toStringAsFixed(0)} گرم | کربوهیدرات ${cGoal.toStringAsFixed(0)} گرم | چربی ${fGoal.toStringAsFixed(0)} گرم');
+    final kcalGoal = settings.dailyKcalGoal;
+    if (kcalGoal != null && kcalGoal > 0) {
+      buffer.writeln('- **هدف کالری روزانه**: ${kcalGoal.toStringAsFixed(0)} کیلوکالری');
+    }
+    final macroGoals = <String>[];
+    if (settings.proteinGoalG != null) {
+      macroGoals.add('پروتئین ${settings.proteinGoalG!.toStringAsFixed(0)} گرم');
+    }
+    if (settings.carbsGoalG != null) {
+      macroGoals.add('کربوهیدرات ${settings.carbsGoalG!.toStringAsFixed(0)} گرم');
+    }
+    if (settings.fatGoalG != null) {
+      macroGoals.add('چربی ${settings.fatGoalG!.toStringAsFixed(0)} گرم');
+    }
+    if (macroGoals.isNotEmpty) {
+      buffer.writeln('- **اهداف درشت‌مغذی‌ها**: ${macroGoals.join(' | ')}');
+    }
     buffer.writeln();
 
     // 3. Period Performance Summary
@@ -94,7 +105,11 @@ class AiPromptService {
     final avgF = activeDays > 0 ? sumF / activeDays : 0.0;
 
     buffer.writeln('- **تعداد روزهای ثبت‌شده**: $activeDays روز');
-    buffer.writeln('- **میانگین کالری روزانه**: ${avgKcal.toStringAsFixed(0)} کیلوکالری (هدف: ${kcalGoal.toStringAsFixed(0)})');
+    if (kcalGoal != null && kcalGoal > 0) {
+      buffer.writeln('- **میانگین کالری روزانه**: ${avgKcal.toStringAsFixed(0)} کیلوکالری (هدف: ${kcalGoal.toStringAsFixed(0)})');
+    } else {
+      buffer.writeln('- **میانگین کالری روزانه**: ${avgKcal.toStringAsFixed(0)} کیلوکالری');
+    }
     buffer.writeln('- **میانگین پروتئین روزانه**: ${avgP.toStringAsFixed(1)} گرم');
     buffer.writeln('- **میانگین کربوهیدرات روزانه**: ${avgC.toStringAsFixed(1)} گرم');
     buffer.writeln('- **میانگین چربی روزانه**: ${avgF.toStringAsFixed(1)} گرم');
