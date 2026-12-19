@@ -243,6 +243,79 @@ class MealRepository {
     await _recordTitleHistory(cleanTitle);
   }
 
+  /// Updates a meal's title and optional time together.
+  Future<void> updateMeal({
+    required int mealId,
+    required String title,
+    String? time,
+  }) async {
+    final cleanTitle = title.trim();
+    await (db.update(db.meals)..where((m) => m.id.equals(mealId))).write(
+      MealsCompanion(
+        title: Value(cleanTitle),
+        time: Value(time),
+      ),
+    );
+    await _recordTitleHistory(cleanTitle);
+  }
+
+  /// Copies all meals and items from [sourceIso] into [targetIso] in one transaction.
+  /// Returns the count of copied meals.
+  Future<int> copyMealsFromDate({
+    required String sourceIso,
+    required String targetIso,
+  }) async {
+    final sourceMeals = await getMealsForDate(sourceIso);
+    if (sourceMeals.isEmpty) return 0;
+
+    return db.transaction(() async {
+      final existingTarget = await (db.select(db.meals)
+            ..where((m) => m.date.equals(targetIso)))
+          .get();
+      int nextOrder = existingTarget.isEmpty
+          ? 0
+          : existingTarget
+                  .map((m) => m.sortOrder)
+                  .reduce((a, b) => a > b ? a : b) +
+              1;
+
+      for (final meal in sourceMeals) {
+        final newMealId = await db.into(db.meals).insert(
+              MealsCompanion.insert(
+                date: targetIso,
+                title: meal.title,
+                sortOrder: Value(nextOrder++),
+                time: Value(meal.time),
+              ),
+            );
+        for (final item in meal.items) {
+          await db.into(db.mealItems).insert(
+                MealItemsCompanion.insert(
+                  mealId: newMealId,
+                  foodId: Value(item.foodId),
+                  foodNameSnapshot: item.foodNameSnapshot,
+                  quantity: item.quantity,
+                  unitType: item.unitType,
+                  grams: Value(item.grams),
+                  kcal: item.kcal,
+                  protein: item.protein,
+                  carbs: item.carbs,
+                  fat: item.fat,
+                ),
+              );
+          if (item.foodId != null) {
+            await _recordFoodUsage(
+              foodId: item.foodId!,
+              quantity: item.quantity,
+              unitType: item.unitType,
+            );
+          }
+        }
+      }
+      return sourceMeals.length;
+    });
+  }
+
   /// Deletes a meal. Due to SQLite foreign keys cascade, all items are deleted too.
   Future<void> deleteMeal(int mealId) async {
     await (db.delete(db.meals)..where((m) => m.id.equals(mealId))).go();
@@ -261,7 +334,7 @@ class MealRepository {
     });
   }
 
-  /// Adds an item to a meal with snapshotted nutrition values.
+  /// Adds an item to a meal with snapshotted nutrition values and tracks usage.
   Future<int> addMealItem({
     required int mealId,
     int? foodId,
@@ -274,20 +347,109 @@ class MealRepository {
     required double carbs,
     required double fat,
   }) async {
-    return await db.into(db.mealItems).insert(
-          MealItemsCompanion.insert(
-            mealId: mealId,
-            foodId: Value(foodId),
-            foodNameSnapshot: foodNameSnapshot,
-            quantity: quantity,
-            unitType: unitType,
-            grams: Value(grams),
-            kcal: kcal,
-            protein: protein,
-            carbs: carbs,
-            fat: fat,
+    return db.transaction(() async {
+      final id = await db.into(db.mealItems).insert(
+            MealItemsCompanion.insert(
+              mealId: mealId,
+              foodId: Value(foodId),
+              foodNameSnapshot: foodNameSnapshot,
+              quantity: quantity,
+              unitType: unitType,
+              grams: Value(grams),
+              kcal: kcal,
+              protein: protein,
+              carbs: carbs,
+              fat: fat,
+            ),
+          );
+      if (foodId != null) {
+        await _recordFoodUsage(
+          foodId: foodId,
+          quantity: quantity,
+          unitType: unitType,
+        );
+      }
+      return id;
+    });
+  }
+
+  /// Inserts multiple meal items into [mealId] inside a single transaction.
+  Future<void> addMealItemsBatch({
+    required int mealId,
+    required List<({
+      int? foodId,
+      String foodNameSnapshot,
+      double quantity,
+      String unitType,
+      double? grams,
+      double kcal,
+      double protein,
+      double carbs,
+      double fat,
+    })> items,
+  }) async {
+    if (items.isEmpty) return;
+    await db.transaction(() async {
+      for (final item in items) {
+        await db.into(db.mealItems).insert(
+              MealItemsCompanion.insert(
+                mealId: mealId,
+                foodId: Value(item.foodId),
+                foodNameSnapshot: item.foodNameSnapshot,
+                quantity: item.quantity,
+                unitType: item.unitType,
+                grams: Value(item.grams),
+                kcal: item.kcal,
+                protein: item.protein,
+                carbs: item.carbs,
+                fat: item.fat,
+              ),
+            );
+        if (item.foodId != null) {
+          await _recordFoodUsage(
+            foodId: item.foodId!,
+            quantity: item.quantity,
+            unitType: item.unitType,
+          );
+        }
+      }
+    });
+  }
+
+  Future<void> _recordFoodUsage({
+    required int foodId,
+    required double quantity,
+    required String unitType,
+  }) async {
+    try {
+      final now = DateTime.now();
+      final existing = await (db.select(db.foodUsage)
+            ..where((u) => u.foodId.equals(foodId)))
+          .getSingleOrNull();
+      if (existing != null) {
+        await (db.update(db.foodUsage)..where((u) => u.foodId.equals(foodId)))
+            .write(
+          FoodUsageCompanion(
+            lastQuantity: Value(quantity),
+            lastUnitType: Value(unitType),
+            useCount: Value(existing.useCount + 1),
+            lastUsedAt: Value(now),
           ),
         );
+      } else {
+        await db.into(db.foodUsage).insert(
+              FoodUsageCompanion.insert(
+                foodId: foodId,
+                lastQuantity: quantity,
+                lastUnitType: unitType,
+                useCount: const Value(1),
+                lastUsedAt: Value(now),
+              ),
+            );
+      }
+    } catch (e) {
+      debugPrint('Failed to record food usage: $e');
+    }
   }
 
   /// Updates an existing meal item.

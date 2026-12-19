@@ -32,6 +32,9 @@ final foodCategoryFilterProvider = StateProvider.autoDispose<FoodCategory?>((ref
 /// Favorites only filter provider
 final foodFavoritesOnlyProvider = StateProvider.autoDispose<bool>((ref) => false);
 
+/// Hidden foods visibility toggle in search screen
+final foodShowHiddenProvider = StateProvider.autoDispose<bool>((ref) => false);
+
 /// Filtered foods list provider
 final foodsListProvider = FutureProvider.autoDispose<List<FoodWithUnits>>((ref) async {
   // Ensure DB is seeded before searching
@@ -41,12 +44,21 @@ final foodsListProvider = FutureProvider.autoDispose<List<FoodWithUnits>>((ref) 
   final query = ref.watch(foodSearchQueryProvider);
   final category = ref.watch(foodCategoryFilterProvider);
   final onlyFavorites = ref.watch(foodFavoritesOnlyProvider);
+  final showHidden = ref.watch(foodShowHiddenProvider);
 
   return repository.searchFoods(
     query: query,
     category: category,
     onlyFavorites: onlyFavorites,
+    includeHidden: showHidden,
   );
+});
+
+/// Recent / frequently used foods list provider (F-04)
+final recentFoodsProvider = FutureProvider.autoDispose<List<FoodWithUnits>>((ref) async {
+  await ref.watch(databaseInitProvider.future);
+  final repository = ref.watch(foodRepositoryProvider);
+  return repository.getRecentAndFrequentFoods(limit: 8);
 });
 
 /// Custom foods list provider

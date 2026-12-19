@@ -1,1223 +1,3562 @@
-[
-  {
-    "//note": "Spoonful Iranian Food Database. Nutrition values are approximate estimates for Iranian home & restaurant dishes. Users can edit values in-app.",
-    "nameFa": "نان سنگک",
-    "category": "breads",
-    "emoji": "🥖",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 250,
-    "proteinPer100g": 9.0,
-    "carbsPer100g": 50.0,
-    "fatPer100g": 1.5,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 35.0 }
-    ]
-  },
-  {
-    "nameFa": "نان بربری",
-    "category": "breads",
-    "emoji": "🍞",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 265,
-    "proteinPer100g": 8.5,
-    "carbsPer100g": 54.0,
-    "fatPer100g": 1.8,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 40.0 }
-    ]
-  },
-  {
-    "nameFa": "نان لواش",
-    "category": "breads",
-    "emoji": "🫓",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 280,
-    "proteinPer100g": 8.0,
-    "carbsPer100g": 58.0,
-    "fatPer100g": 1.2,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 25.0, "kcalPerUnit": 70, "proteinPerUnit": 2.0, "carbsPerUnit": 14.5, "fatPerUnit": 0.3 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نان تافتون",
-    "category": "breads",
-    "emoji": "🫓",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 270,
-    "proteinPer100g": 8.2,
-    "carbsPer100g": 55.0,
-    "fatPer100g": 1.5,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 50.0, "kcalPerUnit": 135, "proteinPerUnit": 4.1, "carbsPerUnit": 27.5, "fatPerUnit": 0.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نان باگت سفید",
-    "category": "breads",
-    "emoji": "🥖",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 275,
-    "proteinPer100g": 8.5,
-    "carbsPer100g": 56.0,
-    "fatPer100g": 1.6,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 75.0, "kcalPerUnit": 206, "proteinPerUnit": 6.4, "carbsPerUnit": 42.0, "fatPerUnit": 1.2 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نان تست سفید",
-    "category": "breads",
-    "emoji": "🍞",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 265,
-    "proteinPer100g": 8.0,
-    "carbsPer100g": 50.0,
-    "fatPer100g": 3.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 30.0, "kcalPerUnit": 80, "proteinPerUnit": 2.4, "carbsPerUnit": 15.0, "fatPerUnit": 0.9 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نان جو",
-    "category": "breads",
-    "emoji": "🌾",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 235,
-    "proteinPer100g": 9.5,
-    "carbsPer100g": 47.0,
-    "fatPer100g": 1.8,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 35.0 }
-    ]
-  },
-  {
-    "nameFa": "نان سوخاری",
-    "category": "breads",
-    "emoji": "🧇",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 400,
-    "proteinPer100g": 11.0,
-    "carbsPer100g": 72.0,
-    "fatPer100g": 7.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 12.0, "kcalPerUnit": 48, "proteinPerUnit": 1.3, "carbsPerUnit": 8.6, "fatPerUnit": 0.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "برنج پلو کته (با روغن متوسط)",
-    "category": "riceGrains",
-    "emoji": "🍚",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 140,
-    "proteinPer100g": 2.6,
-    "carbsPer100g": 28.0,
-    "fatPer100g": 1.8,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 20.0, "kcalPerUnit": 28, "proteinPerUnit": 0.5, "carbsPerUnit": 5.6, "fatPerUnit": 0.4 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 140, "proteinPerUnit": 2.6, "carbsPerUnit": 28.0, "fatPerUnit": 1.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "برنج آبکش سفید (کم‌روغن)",
-    "category": "riceGrains",
-    "emoji": "🍚",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 125,
-    "proteinPer100g": 2.5,
-    "carbsPer100g": 27.5,
-    "fatPer100g": 0.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 20.0, "kcalPerUnit": 25, "proteinPerUnit": 0.5, "carbsPerUnit": 5.5, "fatPerUnit": 0.1 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 125, "proteinPerUnit": 2.5, "carbsPerUnit": 27.5, "fatPerUnit": 0.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "ته‌دیگ نان زعفرانی",
-    "category": "riceGrains",
-    "emoji": "🫓",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 380,
-    "proteinPer100g": 6.5,
-    "carbsPer100g": 52.0,
-    "fatPer100g": 16.5,
-    "verified": false,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 30.0, "kcalPerUnit": 114, "proteinPerUnit": 2.0, "carbsPerUnit": 15.6, "fatPerUnit": 5.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "ته‌دیگ سیب‌زمینی زعفرانی",
-    "category": "riceGrains",
-    "emoji": "🥔",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 230,
-    "proteinPer100g": 2.5,
-    "carbsPer100g": 28.0,
-    "fatPer100g": 12.0,
-    "verified": false,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 40.0, "kcalPerUnit": 92, "proteinPerUnit": 1.0, "carbsPerUnit": 11.2, "fatPerUnit": 4.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "عدس‌پلو با کشمش و پیازداغ",
-    "category": "riceGrains",
-    "emoji": "🍛",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 175,
-    "proteinPer100g": 5.0,
-    "carbsPer100g": 32.0,
-    "fatPer100g": 3.2,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 38, "proteinPerUnit": 1.1, "carbsPerUnit": 7.0, "fatPerUnit": 0.7 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 110.0, "kcalPerUnit": 192, "proteinPerUnit": 5.5, "carbsPerUnit": 35.2, "fatPerUnit": 3.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "لوبیاپلو با گوشت چرخ‌کرده",
-    "category": "riceGrains",
-    "emoji": "🍛",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 185,
-    "proteinPer100g": 6.5,
-    "carbsPer100g": 26.0,
-    "fatPer100g": 5.8,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 41, "proteinPerUnit": 1.4, "carbsPerUnit": 5.7, "fatPerUnit": 1.3 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 110.0, "kcalPerUnit": 203, "proteinPerUnit": 7.1, "carbsPerUnit": 28.6, "fatPerUnit": 6.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "باقالی‌پلو با شوید",
-    "category": "riceGrains",
-    "emoji": "🍚",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 160,
-    "proteinPer100g": 4.5,
-    "carbsPer100g": 29.0,
-    "fatPer100g": 2.8,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 35, "proteinPerUnit": 1.0, "carbsPerUnit": 6.4, "fatPerUnit": 0.6 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 110.0, "kcalPerUnit": 176, "proteinPerUnit": 5.0, "carbsPerUnit": 31.9, "fatPerUnit": 3.1 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "زرشک‌پلو (برنج زعفرانی با زرشک)",
-    "category": "riceGrains",
-    "emoji": "🍚",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 155,
-    "proteinPer100g": 2.8,
-    "carbsPer100g": 31.0,
-    "fatPer100g": 2.2,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 34, "proteinPerUnit": 0.6, "carbsPerUnit": 6.8, "fatPerUnit": 0.5 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 110.0, "kcalPerUnit": 170, "proteinPerUnit": 3.1, "carbsPerUnit": 34.1, "fatPerUnit": 2.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "ماکارونی ایرانی با گوشت چرخ‌کرده",
-    "category": "riceGrains",
-    "emoji": "🍝",
-    "defaultUnitType": "servingSpoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 195,
-    "proteinPer100g": 7.5,
-    "carbsPer100g": 27.0,
-    "fatPer100g": 6.5,
-    "verified": true,
-    "units": [
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 195, "proteinPerUnit": 7.5, "carbsPerUnit": 27.0, "fatPerUnit": 6.5 },
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 49, "proteinPerUnit": 1.9, "carbsPerUnit": 6.8, "fatPerUnit": 1.6 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "ته‌چین مرغ زعفرانی",
-    "category": "riceGrains",
-    "emoji": "🥧",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 220,
-    "proteinPer100g": 9.5,
-    "carbsPer100g": 26.0,
-    "fatPer100g": 8.5,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 150.0, "kcalPerUnit": 330, "proteinPerUnit": 14.2, "carbsPerUnit": 39.0, "fatPerUnit": 12.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "جو پرک پخته با آب (اوتمیل)",
-    "category": "riceGrains",
-    "emoji": "🥣",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 70,
-    "proteinPer100g": 2.5,
-    "carbsPer100g": 12.0,
-    "fatPer100g": 1.4,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 18, "proteinPerUnit": 0.6, "carbsPerUnit": 3.0, "fatPerUnit": 0.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "خورش قورمه‌سبزی با گوشت",
-    "category": "khoreshMain",
-    "emoji": "🍲",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 160,
-    "proteinPer100g": 8.0,
-    "carbsPer100g": 6.5,
-    "fatPer100g": 11.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 35, "proteinPerUnit": 1.8, "carbsPerUnit": 1.4, "fatPerUnit": 2.5 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 160, "proteinPerUnit": 8.0, "carbsPerUnit": 6.5, "fatPerUnit": 11.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "خورش قیمه سیب‌زمینی",
-    "category": "khoreshMain",
-    "emoji": "🍲",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 150,
-    "proteinPer100g": 7.5,
-    "carbsPer100g": 8.5,
-    "fatPer100g": 9.8,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 33, "proteinPerUnit": 1.6, "carbsPerUnit": 1.9, "fatPerUnit": 2.2 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 150, "proteinPerUnit": 7.5, "carbsPerUnit": 8.5, "fatPerUnit": 9.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "خورش فسنجان با مرغ",
-    "category": "khoreshMain",
-    "emoji": "🍲",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 240,
-    "proteinPer100g": 8.5,
-    "carbsPer100g": 14.0,
-    "fatPer100g": 16.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 22.0, "kcalPerUnit": 53, "proteinPerUnit": 1.9, "carbsPerUnit": 3.1, "fatPerUnit": 3.6 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 240, "proteinPerUnit": 8.5, "carbsPerUnit": 14.0, "fatPerUnit": 16.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کباب کوبیده گوسفندی",
-    "category": "khoreshMain",
-    "emoji": "🍢",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 280,
-    "proteinPer100g": 17.5,
-    "carbsPer100g": 2.0,
-    "fatPer100g": 22.5,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 100.0, "kcalPerUnit": 280, "proteinPerUnit": 17.5, "carbsPerUnit": 2.0, "fatPerUnit": 22.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "جوجه‌کباب سینه مرغ زعفرانی",
-    "category": "khoreshMain",
-    "emoji": "🍗",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 175,
-    "proteinPer100g": 26.0,
-    "carbsPer100g": 1.5,
-    "fatPer100g": 7.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 180.0, "kcalPerUnit": 315, "proteinPerUnit": 46.8, "carbsPerUnit": 2.7, "fatPerUnit": 12.6 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کباب برگ گوسفندی",
-    "category": "khoreshMain",
-    "emoji": "🥩",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 210,
-    "proteinPer100g": 25.0,
-    "carbsPer100g": 0.5,
-    "fatPer100g": 12.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 160.0, "kcalPerUnit": 336, "proteinPerUnit": 40.0, "carbsPerUnit": 0.8, "fatPerUnit": 19.2 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کباب چنجه",
-    "category": "khoreshMain",
-    "emoji": "🍢",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 225,
-    "proteinPer100g": 24.0,
-    "carbsPer100g": 0.5,
-    "fatPer100g": 14.0,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 150.0 }
-    ]
-  },
-  {
-    "nameFa": "کباب تابه‌ای خانگی",
-    "category": "khoreshMain",
-    "emoji": "🍳",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 230,
-    "proteinPer100g": 18.0,
-    "carbsPer100g": 4.0,
-    "fatPer100g": 15.5,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 80.0, "kcalPerUnit": 184, "proteinPerUnit": 14.4, "carbsPerUnit": 3.2, "fatPerUnit": 12.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کتلت گوشت و سیب‌زمینی",
-    "category": "khoreshMain",
-    "emoji": "🧆",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 240,
-    "proteinPer100g": 14.0,
-    "carbsPer100g": 16.0,
-    "fatPer100g": 13.5,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 60.0, "kcalPerUnit": 144, "proteinPerUnit": 8.4, "carbsPerUnit": 9.6, "fatPerUnit": 8.1 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کوکو سبزی",
-    "category": "khoreshMain",
-    "emoji": "🥬",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 190,
-    "proteinPer100g": 7.5,
-    "carbsPer100g": 6.0,
-    "fatPer100g": 15.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 70.0, "kcalPerUnit": 133, "proteinPerUnit": 5.3, "carbsPerUnit": 4.2, "fatPerUnit": 10.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کوکو سیب‌زمینی",
-    "category": "khoreshMain",
-    "emoji": "🥔",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 210,
-    "proteinPer100g": 6.0,
-    "carbsPer100g": 20.0,
-    "fatPer100g": 12.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 65.0, "kcalPerUnit": 136, "proteinPerUnit": 3.9, "carbsPerUnit": 13.0, "fatPerUnit": 7.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "کشک بادمجان",
-    "category": "khoreshMain",
-    "emoji": "🍆",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 180,
-    "proteinPer100g": 5.5,
-    "carbsPer100g": 10.0,
-    "fatPer100g": 13.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 45, "proteinPerUnit": 1.4, "carbsPerUnit": 2.5, "fatPerUnit": 3.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "میرزاقاسمی",
-    "category": "khoreshMain",
-    "emoji": "🍳",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 145,
-    "proteinPer100g": 5.0,
-    "carbsPer100g": 6.5,
-    "fatPer100g": 11.0,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 36, "proteinPerUnit": 1.2, "carbsPerUnit": 1.6, "fatPerUnit": 2.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "عدسی غلیظ خانگی",
-    "category": "khoreshMain",
-    "emoji": "🍲",
-    "defaultUnitType": "servingSpoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 115,
-    "proteinPer100g": 6.5,
-    "carbsPer100g": 16.5,
-    "fatPer100g": 2.5,
-    "verified": true,
-    "units": [
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 115, "proteinPerUnit": 6.5, "carbsPerUnit": 16.5, "fatPerUnit": 2.5 },
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 29, "proteinPerUnit": 1.6, "carbsPerUnit": 4.1, "fatPerUnit": 0.6 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "آش رشته با کشک و پیازداغ",
-    "category": "khoreshMain",
-    "emoji": "🍲",
-    "defaultUnitType": "servingSpoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 140,
-    "proteinPer100g": 5.0,
-    "carbsPer100g": 18.0,
-    "fatPer100g": 5.2,
-    "verified": true,
-    "units": [
-      { "unitType": "servingSpoon", "gramsPerUnit": 120.0, "kcalPerUnit": 168, "proteinPerUnit": 6.0, "carbsPerUnit": 21.6, "fatPerUnit": 6.2 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "حلیم گندم با گوشت",
-    "category": "khoreshMain",
-    "emoji": "🥣",
-    "defaultUnitType": "servingSpoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 165,
-    "proteinPer100g": 7.0,
-    "carbsPer100g": 21.0,
-    "fatPer100g": 5.5,
-    "verified": true,
-    "units": [
-      { "unitType": "servingSpoon", "gramsPerUnit": 120.0, "kcalPerUnit": 198, "proteinPerUnit": 8.4, "carbsPerUnit": 25.2, "fatPerUnit": 6.6 },
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 41, "proteinPerUnit": 1.8, "carbsPerUnit": 5.3, "fatPerUnit": 1.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "آبگوشت / دیزی (میکس کوبیده با نخود)",
-    "category": "khoreshMain",
-    "emoji": "🍲",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 190,
-    "proteinPer100g": 11.0,
-    "carbsPer100g": 13.0,
-    "fatPer100g": 10.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 48, "proteinPerUnit": 2.8, "carbsPerUnit": 3.3, "fatPerUnit": 2.6 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "املت گوجه‌فرنگی با روغن",
-    "category": "khoreshMain",
-    "emoji": "🍳",
-    "defaultUnitType": "servingSpoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 160,
-    "proteinPer100g": 7.0,
-    "carbsPer100g": 4.5,
-    "fatPer100g": 12.5,
-    "verified": true,
-    "units": [
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 160, "proteinPerUnit": 7.0, "carbsPerUnit": 4.5, "fatPerUnit": 12.5 },
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 40, "proteinPerUnit": 1.8, "carbsPerUnit": 1.1, "fatPerUnit": 3.1 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نیمرو با روغن",
-    "category": "khoreshMain",
-    "emoji": "🍳",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 200,
-    "proteinPer100g": 12.5,
-    "carbsPer100g": 1.0,
-    "fatPer100g": 16.5,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 60.0, "kcalPerUnit": 120, "proteinPerUnit": 7.5, "carbsPerUnit": 0.6, "fatPerUnit": 9.9 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "خوراک لوبیاچیتی با قارچ",
-    "category": "khoreshMain",
-    "emoji": "🫘",
-    "defaultUnitType": "servingSpoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 110,
-    "proteinPer100g": 6.0,
-    "carbsPer100g": 17.0,
-    "fatPer100g": 1.8,
-    "verified": true,
-    "units": [
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 110, "proteinPerUnit": 6.0, "carbsPerUnit": 17.0, "fatPerUnit": 1.8 },
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 28, "proteinPerUnit": 1.5, "carbsPerUnit": 4.2, "fatPerUnit": 0.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "تخم‌مرغ آب‌پز کامل",
-    "category": "proteinDairy",
-    "emoji": "🥚",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 155,
-    "proteinPer100g": 13.0,
-    "carbsPer100g": 1.1,
-    "fatPer100g": 11.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 50.0, "kcalPerUnit": 78, "proteinPerUnit": 6.5, "carbsPerUnit": 0.6, "fatPerUnit": 5.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "سفیده تخم‌مرغ آب‌پز",
-    "category": "proteinDairy",
-    "emoji": "🥚",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 52,
-    "proteinPer100g": 11.0,
-    "carbsPer100g": 0.7,
-    "fatPer100g": 0.2,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 33.0, "kcalPerUnit": 17, "proteinPerUnit": 3.6, "carbsPerUnit": 0.2, "fatPerUnit": 0.1 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "سینه مرغ آب‌پز یا گریل‌شده",
-    "category": "proteinDairy",
-    "emoji": "🍗",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 165,
-    "proteinPer100g": 31.0,
-    "carbsPer100g": 0.0,
-    "fatPer100g": 3.6,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 150.0, "kcalPerUnit": 248, "proteinPerUnit": 46.5, "carbsPerUnit": 0.0, "fatPerUnit": 5.4 }
-    ]
-  },
-  {
-    "nameFa": "فیله مرغ تفت داده‌شده",
-    "category": "proteinDairy",
-    "emoji": "🍗",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 180,
-    "proteinPer100g": 30.0,
-    "carbsPer100g": 0.5,
-    "fatPer100g": 6.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 50.0, "kcalPerUnit": 90, "proteinPerUnit": 15.0, "carbsPerUnit": 0.3, "fatPerUnit": 3.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "گوشت گوسفندی پخته",
-    "category": "proteinDairy",
-    "emoji": "🥩",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 250,
-    "proteinPer100g": 24.0,
-    "carbsPer100g": 0.0,
-    "fatPer100g": 17.0,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 40.0 }
-    ]
-  },
-  {
-    "nameFa": "ماهی قزل‌آلا پخته / کبابی",
-    "category": "proteinDairy",
-    "emoji": "🐟",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 190,
-    "proteinPer100g": 23.5,
-    "carbsPer100g": 0.0,
-    "fatPer100g": 10.5,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 150.0 }
-    ]
-  },
-  {
-    "nameFa": "تن ماهی در روغن (روغن‌گرفته)",
-    "category": "proteinDairy",
-    "emoji": "🥫",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 198,
-    "proteinPer100g": 26.0,
-    "carbsPer100g": 0.0,
-    "fatPer100g": 10.0,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 120.0 }
-    ]
-  },
-  {
-    "nameFa": "ماست کم‌چرب (۱٫۵٪)",
-    "category": "proteinDairy",
-    "emoji": "🥛",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 55,
-    "proteinPer100g": 3.8,
-    "carbsPer100g": 5.5,
-    "fatPer100g": 1.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 14, "proteinPerUnit": 1.0, "carbsPerUnit": 1.4, "fatPerUnit": 0.4 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 55, "proteinPerUnit": 3.8, "carbsPerUnit": 5.5, "fatPerUnit": 1.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "ماست یونانی پروتئینی",
-    "category": "proteinDairy",
-    "emoji": "🥣",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 95,
-    "proteinPer100g": 9.5,
-    "carbsPer100g": 4.0,
-    "fatPer100g": 4.5,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 24, "proteinPerUnit": 2.4, "carbsPerUnit": 1.0, "fatPerUnit": 1.1 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "پنیر صبحانه فتا / تبریز",
-    "category": "proteinDairy",
-    "emoji": "🧀",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 260,
-    "proteinPer100g": 14.5,
-    "carbsPer100g": 3.0,
-    "fatPer100g": 21.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 30.0, "kcalPerUnit": 78, "proteinPerUnit": 4.4, "carbsPerUnit": 0.9, "fatPerUnit": 6.3 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "شیر کم‌چرب (۱٫۵٪)",
-    "category": "proteinDairy",
-    "emoji": "🥛",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 48,
-    "proteinPer100g": 3.2,
-    "carbsPer100g": 4.8,
-    "fatPer100g": 1.5,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 240.0, "kcalPerUnit": 115, "proteinPerUnit": 7.7, "carbsPerUnit": 11.5, "fatPerUnit": 3.6 }
-    ]
-  },
-  {
-    "nameFa": "دوغ بدون گاز",
-    "category": "proteinDairy",
-    "emoji": "🥛",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 30,
-    "proteinPer100g": 1.6,
-    "carbsPer100g": 2.5,
-    "fatPer100g": 1.2,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 250.0, "kcalPerUnit": 75, "proteinPerUnit": 4.0, "carbsPerUnit": 6.3, "fatPerUnit": 3.0 }
-    ]
-  },
-  {
-    "nameFa": "خیار بوته‌ای تازه",
-    "category": "vegetablesSides",
-    "emoji": "🥒",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 15,
-    "proteinPer100g": 0.7,
-    "carbsPer100g": 3.2,
-    "fatPer100g": 0.1,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 60.0, "kcalPerUnit": 9, "proteinPerUnit": 0.4, "carbsPerUnit": 1.9, "fatPerUnit": 0.1 },
-      { "unitType": "sizeM", "gramsPerUnit": 100.0, "kcalPerUnit": 15, "proteinPerUnit": 0.7, "carbsPerUnit": 3.2, "fatPerUnit": 0.1 },
-      { "unitType": "sizeL", "gramsPerUnit": 150.0, "kcalPerUnit": 23, "proteinPerUnit": 1.1, "carbsPerUnit": 4.8, "fatPerUnit": 0.2 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "گوجه‌فرنگی تازه",
-    "category": "vegetablesSides",
-    "emoji": "🍅",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 18,
-    "proteinPer100g": 0.9,
-    "carbsPer100g": 3.9,
-    "fatPer100g": 0.2,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 80.0, "kcalPerUnit": 14, "proteinPerUnit": 0.7, "carbsPerUnit": 3.1, "fatPerUnit": 0.2 },
-      { "unitType": "sizeM", "gramsPerUnit": 120.0, "kcalPerUnit": 22, "proteinPerUnit": 1.1, "carbsPerUnit": 4.7, "fatPerUnit": 0.2 },
-      { "unitType": "sizeL", "gramsPerUnit": 180.0, "kcalPerUnit": 32, "proteinPerUnit": 1.6, "carbsPerUnit": 7.0, "fatPerUnit": 0.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "سالاد شیرازی با آبغوره",
-    "category": "vegetablesSides",
-    "emoji": "🥗",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 25,
-    "proteinPer100g": 1.0,
-    "carbsPer100g": 4.5,
-    "fatPer100g": 0.3,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 25.0, "kcalPerUnit": 6, "proteinPerUnit": 0.3, "carbsPerUnit": 1.1, "fatPerUnit": 0.1 },
-      { "unitType": "servingSpoon", "gramsPerUnit": 100.0, "kcalPerUnit": 25, "proteinPerUnit": 1.0, "carbsPerUnit": 4.5, "fatPerUnit": 0.3 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "سیب‌زمینی آب‌پز",
-    "category": "vegetablesSides",
-    "emoji": "🥔",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 87,
-    "proteinPer100g": 2.0,
-    "carbsPer100g": 20.0,
-    "fatPer100g": 0.1,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 100.0, "kcalPerUnit": 87, "proteinPerUnit": 2.0, "carbsPerUnit": 20.0, "fatPerUnit": 0.1 },
-      { "unitType": "sizeM", "gramsPerUnit": 150.0, "kcalPerUnit": 130, "proteinPerUnit": 3.0, "carbsPerUnit": 30.0, "fatPerUnit": 0.2 },
-      { "unitType": "sizeL", "gramsPerUnit": 220.0, "kcalPerUnit": 191, "proteinPerUnit": 4.4, "carbsPerUnit": 44.0, "fatPerUnit": 0.2 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "سبزی خوردن تازه",
-    "category": "vegetablesSides",
-    "emoji": "🌿",
-    "defaultUnitType": "gram",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 22,
-    "proteinPer100g": 2.5,
-    "carbsPer100g": 3.5,
-    "fatPer100g": 0.3,
-    "verified": true,
-    "units": [
-      { "unitType": "gram", "gramsPerUnit": 1.0 },
-      { "unitType": "piece", "gramsPerUnit": 50.0 }
-    ]
-  },
-  {
-    "nameFa": "زیتون پرورده با گردو و چوچاق",
-    "category": "vegetablesSides",
-    "emoji": "🫒",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 260,
-    "proteinPer100g": 3.5,
-    "carbsPer100g": 12.0,
-    "fatPer100g": 22.0,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 20.0, "kcalPerUnit": 52, "proteinPerUnit": 0.7, "carbsPerUnit": 2.4, "fatPerUnit": 4.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "سیب درختی",
-    "category": "fruits",
-    "emoji": "🍎",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 52,
-    "proteinPer100g": 0.3,
-    "carbsPer100g": 13.8,
-    "fatPer100g": 0.2,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 100.0, "kcalPerUnit": 52, "proteinPerUnit": 0.3, "carbsPerUnit": 13.8, "fatPerUnit": 0.2 },
-      { "unitType": "sizeM", "gramsPerUnit": 150.0, "kcalPerUnit": 78, "proteinPerUnit": 0.5, "carbsPerUnit": 20.7, "fatPerUnit": 0.3 },
-      { "unitType": "sizeL", "gramsPerUnit": 220.0, "kcalPerUnit": 114, "proteinPerUnit": 0.7, "carbsPerUnit": 30.4, "fatPerUnit": 0.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "پرتقال تامسون",
-    "category": "fruits",
-    "emoji": "🍊",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 47,
-    "proteinPer100g": 0.9,
-    "carbsPer100g": 11.8,
-    "fatPer100g": 0.1,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 120.0, "kcalPerUnit": 56, "proteinPerUnit": 1.1, "carbsPerUnit": 14.2, "fatPerUnit": 0.1 },
-      { "unitType": "sizeM", "gramsPerUnit": 180.0, "kcalPerUnit": 85, "proteinPerUnit": 1.6, "carbsPerUnit": 21.2, "fatPerUnit": 0.2 },
-      { "unitType": "sizeL", "gramsPerUnit": 250.0, "kcalPerUnit": 118, "proteinPerUnit": 2.3, "carbsPerUnit": 29.5, "fatPerUnit": 0.3 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نارنگی",
-    "category": "fruits",
-    "emoji": "🍊",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 53,
-    "proteinPer100g": 0.8,
-    "carbsPer100g": 13.3,
-    "fatPer100g": 0.3,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 60.0, "kcalPerUnit": 32, "proteinPerUnit": 0.5, "carbsPerUnit": 8.0, "fatPerUnit": 0.2 },
-      { "unitType": "sizeM", "gramsPerUnit": 90.0, "kcalPerUnit": 48, "proteinPerUnit": 0.7, "carbsPerUnit": 12.0, "fatPerUnit": 0.3 },
-      { "unitType": "sizeL", "gramsPerUnit": 130.0, "kcalPerUnit": 69, "proteinPerUnit": 1.0, "carbsPerUnit": 17.3, "fatPerUnit": 0.4 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "موز",
-    "category": "fruits",
-    "emoji": "🍌",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 89,
-    "proteinPer100g": 1.1,
-    "carbsPer100g": 22.8,
-    "fatPer100g": 0.3,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 80.0, "kcalPerUnit": 71, "proteinPerUnit": 0.9, "carbsPerUnit": 18.2, "fatPerUnit": 0.2 },
-      { "unitType": "sizeM", "gramsPerUnit": 120.0, "kcalPerUnit": 107, "proteinPerUnit": 1.3, "carbsPerUnit": 27.4, "fatPerUnit": 0.4 },
-      { "unitType": "sizeL", "gramsPerUnit": 160.0, "kcalPerUnit": 142, "proteinPerUnit": 1.8, "carbsPerUnit": 36.5, "fatPerUnit": 0.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "هلو زعفرانی",
-    "category": "fruits",
-    "emoji": "🍑",
-    "defaultUnitType": "sizeM",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 39,
-    "proteinPer100g": 0.9,
-    "carbsPer100g": 9.5,
-    "fatPer100g": 0.3,
-    "verified": true,
-    "units": [
-      { "unitType": "sizeS", "gramsPerUnit": 100.0, "kcalPerUnit": 39, "proteinPerUnit": 0.9, "carbsPerUnit": 9.5, "fatPerUnit": 0.3 },
-      { "unitType": "sizeM", "gramsPerUnit": 140.0, "kcalPerUnit": 55, "proteinPerUnit": 1.3, "carbsPerUnit": 13.3, "fatPerUnit": 0.4 },
-      { "unitType": "sizeL", "gramsPerUnit": 190.0, "kcalPerUnit": 74, "proteinPerUnit": 1.7, "carbsPerUnit": 18.1, "fatPerUnit": 0.6 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "انار دانه",
-    "category": "fruits",
-    "emoji": "🫐",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 83,
-    "proteinPer100g": 1.7,
-    "carbsPer100g": 18.7,
-    "fatPer100g": 1.2,
-    "verified": true,
-    "units": [
-      { "unitType": "tablespoon", "gramsPerUnit": 20.0, "kcalPerUnit": 17, "proteinPerUnit": 0.3, "carbsPerUnit": 3.7, "fatPerUnit": 0.2 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "هندوانه قاچ",
-    "category": "fruits",
-    "emoji": "🍉",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 30,
-    "proteinPer100g": 0.6,
-    "carbsPer100g": 7.6,
-    "fatPer100g": 0.2,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 250.0, "kcalPerUnit": 75, "proteinPerUnit": 1.5, "carbsPerUnit": 19.0, "fatPerUnit": 0.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "خرما مضافتی بم",
-    "category": "fruits",
-    "emoji": "🌴",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 277,
-    "proteinPer100g": 1.8,
-    "carbsPer100g": 75.0,
-    "fatPer100g": 0.2,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 12.0, "kcalPerUnit": 33, "proteinPerUnit": 0.2, "carbsPerUnit": 9.0, "fatPerUnit": 0.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "گردو مغز ایرانی",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🥜",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 654,
-    "proteinPer100g": 15.2,
-    "carbsPer100g": 13.7,
-    "fatPer100g": 65.2,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 5.0, "kcalPerUnit": 33, "proteinPerUnit": 0.8, "carbsPerUnit": 0.7, "fatPerUnit": 3.3 },
-      { "unitType": "tablespoon", "gramsPerUnit": 15.0, "kcalPerUnit": 98, "proteinPerUnit": 2.3, "carbsPerUnit": 2.1, "fatPerUnit": 9.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "بادام درختی خام",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🌰",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 579,
-    "proteinPer100g": 21.2,
-    "carbsPer100g": 21.6,
-    "fatPer100g": 49.9,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 1.2, "kcalPerUnit": 7, "proteinPerUnit": 0.3, "carbsPerUnit": 0.3, "fatPerUnit": 0.6 },
-      { "unitType": "tablespoon", "gramsPerUnit": 15.0, "kcalPerUnit": 87, "proteinPerUnit": 3.2, "carbsPerUnit": 3.2, "fatPerUnit": 7.5 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "پسته خام یا شور",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🥜",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 562,
-    "proteinPer100g": 20.2,
-    "carbsPer100g": 27.2,
-    "fatPer100g": 45.3,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 0.7, "kcalPerUnit": 4, "proteinPerUnit": 0.1, "carbsPerUnit": 0.2, "fatPerUnit": 0.3 },
-      { "unitType": "tablespoon", "gramsPerUnit": 15.0, "kcalPerUnit": 84, "proteinPerUnit": 3.0, "carbsPerUnit": 4.1, "fatPerUnit": 6.8 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "عسل طبیعی",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🍯",
-    "defaultUnitType": "tablespoon",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 304,
-    "proteinPer100g": 0.3,
-    "carbsPer100g": 82.4,
-    "fatPer100g": 0.0,
-    "verified": true,
-    "units": [
-      { "unitType": "teaspoon", "gramsPerUnit": 7.0, "kcalPerUnit": 21, "proteinPerUnit": 0.0, "carbsPerUnit": 5.8, "fatPerUnit": 0.0 },
-      { "unitType": "tablespoon", "gramsPerUnit": 21.0, "kcalPerUnit": 64, "proteinPerUnit": 0.1, "carbsPerUnit": 17.3, "fatPerUnit": 0.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "قند حبه‌ای سفید",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🧊",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 400,
-    "proteinPer100g": 0.0,
-    "carbsPer100g": 100.0,
-    "fatPer100g": 0.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 2.5, "kcalPerUnit": 10, "proteinPerUnit": 0.0, "carbsPerUnit": 2.5, "fatPerUnit": 0.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "چای سیاه دم‌کشیده (بدون قند)",
-    "category": "nutsSweetsDrinks",
-    "emoji": "☕",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 1,
-    "proteinPer100g": 0.0,
-    "carbsPer100g": 0.2,
-    "fatPer100g": 0.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 200.0, "kcalPerUnit": 2, "proteinPerUnit": 0.0, "carbsPerUnit": 0.4, "fatPerUnit": 0.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "شکلات تلخ ۷۰٪",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🍫",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 598,
-    "proteinPer100g": 7.8,
-    "carbsPer100g": 45.9,
-    "fatPer100g": 42.6,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 10.0, "kcalPerUnit": 60, "proteinPerUnit": 0.8, "carbsPerUnit": 4.6, "fatPerUnit": 4.3 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نوشابه گازدار معمولی (کولای شیشه‌ای)",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🥤",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 42,
-    "proteinPer100g": 0.0,
-    "carbsPer100g": 10.6,
-    "fatPer100g": 0.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 330.0, "kcalPerUnit": 139, "proteinPerUnit": 0.0, "carbsPerUnit": 35.0, "fatPerUnit": 0.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  },
-  {
-    "nameFa": "نوشابه گازدار رژیمی / زیرو",
-    "category": "nutsSweetsDrinks",
-    "emoji": "🥤",
-    "defaultUnitType": "piece",
-    "nutritionBasis": "per100g",
-    "kcalPer100g": 0,
-    "proteinPer100g": 0.0,
-    "carbsPer100g": 0.0,
-    "fatPer100g": 0.0,
-    "verified": true,
-    "units": [
-      { "unitType": "piece", "gramsPerUnit": 330.0, "kcalPerUnit": 0, "proteinPerUnit": 0.0, "carbsPerUnit": 0.0, "fatPerUnit": 0.0 },
-      { "unitType": "gram", "gramsPerUnit": 1.0 }
-    ]
-  }
-]
+{
+  "version": 2,
+  "description": "Spoonful Iranian Food Database v2 — additive versioned seed with USDA-sourced and household-estimated entries.",
+  "foods": [
+    {
+      "seedKey": "ir_v1_001",
+      "nameFa": "نان سنگک",
+      "category": "breads",
+      "emoji": "🥖",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 250,
+      "proteinPer100g": 9.0,
+      "carbsPer100g": 50.0,
+      "fatPer100g": 1.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 35.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_002",
+      "nameFa": "نان بربری",
+      "category": "breads",
+      "emoji": "🍞",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 265,
+      "proteinPer100g": 8.5,
+      "carbsPer100g": 54.0,
+      "fatPer100g": 1.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 40.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_003",
+      "nameFa": "نان لواش",
+      "category": "breads",
+      "emoji": "🫓",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 280,
+      "proteinPer100g": 8.0,
+      "carbsPer100g": 58.0,
+      "fatPer100g": 1.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 70,
+          "proteinPerUnit": 2.0,
+          "carbsPerUnit": 14.5,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_004",
+      "nameFa": "نان تافتون",
+      "category": "breads",
+      "emoji": "🫓",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 270,
+      "proteinPer100g": 8.2,
+      "carbsPer100g": 55.0,
+      "fatPer100g": 1.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 50.0,
+          "kcalPerUnit": 135,
+          "proteinPerUnit": 4.1,
+          "carbsPerUnit": 27.5,
+          "fatPerUnit": 0.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_005",
+      "nameFa": "نان باگت سفید",
+      "category": "breads",
+      "emoji": "🥖",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 275,
+      "proteinPer100g": 8.5,
+      "carbsPer100g": 56.0,
+      "fatPer100g": 1.6,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 75.0,
+          "kcalPerUnit": 206,
+          "proteinPerUnit": 6.4,
+          "carbsPerUnit": 42.0,
+          "fatPerUnit": 1.2
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_006",
+      "nameFa": "نان تست سفید",
+      "category": "breads",
+      "emoji": "🍞",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 265,
+      "proteinPer100g": 8.0,
+      "carbsPer100g": 50.0,
+      "fatPer100g": 3.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 30.0,
+          "kcalPerUnit": 80,
+          "proteinPerUnit": 2.4,
+          "carbsPerUnit": 15.0,
+          "fatPerUnit": 0.9
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_007",
+      "nameFa": "نان جو",
+      "category": "breads",
+      "emoji": "🌾",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 235,
+      "proteinPer100g": 9.5,
+      "carbsPer100g": 47.0,
+      "fatPer100g": 1.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 35.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_008",
+      "nameFa": "نان سوخاری",
+      "category": "breads",
+      "emoji": "🧇",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 400,
+      "proteinPer100g": 11.0,
+      "carbsPer100g": 72.0,
+      "fatPer100g": 7.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 12.0,
+          "kcalPerUnit": 48,
+          "proteinPerUnit": 1.3,
+          "carbsPerUnit": 8.6,
+          "fatPerUnit": 0.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_009",
+      "nameFa": "برنج پلو کته (با روغن متوسط)",
+      "category": "riceGrains",
+      "emoji": "🍚",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 140,
+      "proteinPer100g": 2.6,
+      "carbsPer100g": 28.0,
+      "fatPer100g": 1.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 20.0,
+          "kcalPerUnit": 28,
+          "proteinPerUnit": 0.5,
+          "carbsPerUnit": 5.6,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 140,
+          "proteinPerUnit": 2.6,
+          "carbsPerUnit": 28.0,
+          "fatPerUnit": 1.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_010",
+      "nameFa": "برنج آبکش سفید (کم‌روغن)",
+      "category": "riceGrains",
+      "emoji": "🍚",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 125,
+      "proteinPer100g": 2.5,
+      "carbsPer100g": 27.5,
+      "fatPer100g": 0.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 20.0,
+          "kcalPerUnit": 25,
+          "proteinPerUnit": 0.5,
+          "carbsPerUnit": 5.5,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 125,
+          "proteinPerUnit": 2.5,
+          "carbsPerUnit": 27.5,
+          "fatPerUnit": 0.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_011",
+      "nameFa": "ته‌دیگ نان زعفرانی",
+      "category": "riceGrains",
+      "emoji": "🫓",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 380,
+      "proteinPer100g": 6.5,
+      "carbsPer100g": 52.0,
+      "fatPer100g": 16.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 30.0,
+          "kcalPerUnit": 114,
+          "proteinPerUnit": 2.0,
+          "carbsPerUnit": 15.6,
+          "fatPerUnit": 5.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_012",
+      "nameFa": "ته‌دیگ سیب‌زمینی زعفرانی",
+      "category": "riceGrains",
+      "emoji": "🥔",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 230,
+      "proteinPer100g": 2.5,
+      "carbsPer100g": 28.0,
+      "fatPer100g": 12.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 40.0,
+          "kcalPerUnit": 92,
+          "proteinPerUnit": 1.0,
+          "carbsPerUnit": 11.2,
+          "fatPerUnit": 4.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_013",
+      "nameFa": "عدس‌پلو با کشمش و پیازداغ",
+      "category": "riceGrains",
+      "emoji": "🍛",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 175,
+      "proteinPer100g": 5.0,
+      "carbsPer100g": 32.0,
+      "fatPer100g": 3.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 38,
+          "proteinPerUnit": 1.1,
+          "carbsPerUnit": 7.0,
+          "fatPerUnit": 0.7
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 110.0,
+          "kcalPerUnit": 192,
+          "proteinPerUnit": 5.5,
+          "carbsPerUnit": 35.2,
+          "fatPerUnit": 3.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_014",
+      "nameFa": "لوبیاپلو با گوشت چرخ‌کرده",
+      "category": "riceGrains",
+      "emoji": "🍛",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 185,
+      "proteinPer100g": 6.5,
+      "carbsPer100g": 26.0,
+      "fatPer100g": 5.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 41,
+          "proteinPerUnit": 1.4,
+          "carbsPerUnit": 5.7,
+          "fatPerUnit": 1.3
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 110.0,
+          "kcalPerUnit": 203,
+          "proteinPerUnit": 7.1,
+          "carbsPerUnit": 28.6,
+          "fatPerUnit": 6.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_015",
+      "nameFa": "باقالی‌پلو با شوید",
+      "category": "riceGrains",
+      "emoji": "🍚",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 160,
+      "proteinPer100g": 4.5,
+      "carbsPer100g": 29.0,
+      "fatPer100g": 2.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 35,
+          "proteinPerUnit": 1.0,
+          "carbsPerUnit": 6.4,
+          "fatPerUnit": 0.6
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 110.0,
+          "kcalPerUnit": 176,
+          "proteinPerUnit": 5.0,
+          "carbsPerUnit": 31.9,
+          "fatPerUnit": 3.1
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_016",
+      "nameFa": "زرشک‌پلو (برنج زعفرانی با زرشک)",
+      "category": "riceGrains",
+      "emoji": "🍚",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 155,
+      "proteinPer100g": 2.8,
+      "carbsPer100g": 31.0,
+      "fatPer100g": 2.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 34,
+          "proteinPerUnit": 0.6,
+          "carbsPerUnit": 6.8,
+          "fatPerUnit": 0.5
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 110.0,
+          "kcalPerUnit": 170,
+          "proteinPerUnit": 3.1,
+          "carbsPerUnit": 34.1,
+          "fatPerUnit": 2.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_017",
+      "nameFa": "ماکارونی ایرانی با گوشت چرخ‌کرده",
+      "category": "riceGrains",
+      "emoji": "🍝",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 195,
+      "proteinPer100g": 7.5,
+      "carbsPer100g": 27.0,
+      "fatPer100g": 6.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 195,
+          "proteinPerUnit": 7.5,
+          "carbsPerUnit": 27.0,
+          "fatPerUnit": 6.5
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 49,
+          "proteinPerUnit": 1.9,
+          "carbsPerUnit": 6.8,
+          "fatPerUnit": 1.6
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_018",
+      "nameFa": "ته‌چین مرغ زعفرانی",
+      "category": "riceGrains",
+      "emoji": "🥧",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 220,
+      "proteinPer100g": 9.5,
+      "carbsPer100g": 26.0,
+      "fatPer100g": 8.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 150.0,
+          "kcalPerUnit": 330,
+          "proteinPerUnit": 14.2,
+          "carbsPerUnit": 39.0,
+          "fatPerUnit": 12.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_019",
+      "nameFa": "جو پرک پخته با آب (اوتمیل)",
+      "category": "riceGrains",
+      "emoji": "🥣",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 70,
+      "proteinPer100g": 2.5,
+      "carbsPer100g": 12.0,
+      "fatPer100g": 1.4,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 18,
+          "proteinPerUnit": 0.6,
+          "carbsPerUnit": 3.0,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_020",
+      "nameFa": "خورش قورمه‌سبزی با گوشت",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 160,
+      "proteinPer100g": 8.0,
+      "carbsPer100g": 6.5,
+      "fatPer100g": 11.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 35,
+          "proteinPerUnit": 1.8,
+          "carbsPerUnit": 1.4,
+          "fatPerUnit": 2.5
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 160,
+          "proteinPerUnit": 8.0,
+          "carbsPerUnit": 6.5,
+          "fatPerUnit": 11.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_021",
+      "nameFa": "خورش قیمه سیب‌زمینی",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 150,
+      "proteinPer100g": 7.5,
+      "carbsPer100g": 8.5,
+      "fatPer100g": 9.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 33,
+          "proteinPerUnit": 1.6,
+          "carbsPerUnit": 1.9,
+          "fatPerUnit": 2.2
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 150,
+          "proteinPerUnit": 7.5,
+          "carbsPerUnit": 8.5,
+          "fatPerUnit": 9.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_022",
+      "nameFa": "خورش فسنجان با مرغ",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 240,
+      "proteinPer100g": 8.5,
+      "carbsPer100g": 14.0,
+      "fatPer100g": 16.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 22.0,
+          "kcalPerUnit": 53,
+          "proteinPerUnit": 1.9,
+          "carbsPerUnit": 3.1,
+          "fatPerUnit": 3.6
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 240,
+          "proteinPerUnit": 8.5,
+          "carbsPerUnit": 14.0,
+          "fatPerUnit": 16.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_023",
+      "nameFa": "کباب کوبیده گوسفندی",
+      "category": "khoreshMain",
+      "emoji": "🍢",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 280,
+      "proteinPer100g": 17.5,
+      "carbsPer100g": 2.0,
+      "fatPer100g": 22.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 280,
+          "proteinPerUnit": 17.5,
+          "carbsPerUnit": 2.0,
+          "fatPerUnit": 22.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_024",
+      "nameFa": "جوجه‌کباب سینه مرغ زعفرانی",
+      "category": "khoreshMain",
+      "emoji": "🍗",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 175,
+      "proteinPer100g": 26.0,
+      "carbsPer100g": 1.5,
+      "fatPer100g": 7.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 180.0,
+          "kcalPerUnit": 315,
+          "proteinPerUnit": 46.8,
+          "carbsPerUnit": 2.7,
+          "fatPerUnit": 12.6
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_025",
+      "nameFa": "کباب برگ گوسفندی",
+      "category": "khoreshMain",
+      "emoji": "🥩",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 210,
+      "proteinPer100g": 25.0,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 12.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 160.0,
+          "kcalPerUnit": 336,
+          "proteinPerUnit": 40.0,
+          "carbsPerUnit": 0.8,
+          "fatPerUnit": 19.2
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_026",
+      "nameFa": "کباب چنجه",
+      "category": "khoreshMain",
+      "emoji": "🍢",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 225,
+      "proteinPer100g": 24.0,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 14.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 150.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_027",
+      "nameFa": "کباب تابه‌ای خانگی",
+      "category": "khoreshMain",
+      "emoji": "🍳",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 230,
+      "proteinPer100g": 18.0,
+      "carbsPer100g": 4.0,
+      "fatPer100g": 15.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 80.0,
+          "kcalPerUnit": 184,
+          "proteinPerUnit": 14.4,
+          "carbsPerUnit": 3.2,
+          "fatPerUnit": 12.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_028",
+      "nameFa": "کتلت گوشت و سیب‌زمینی",
+      "category": "khoreshMain",
+      "emoji": "🧆",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 240,
+      "proteinPer100g": 14.0,
+      "carbsPer100g": 16.0,
+      "fatPer100g": 13.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 60.0,
+          "kcalPerUnit": 144,
+          "proteinPerUnit": 8.4,
+          "carbsPerUnit": 9.6,
+          "fatPerUnit": 8.1
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_029",
+      "nameFa": "کوکو سبزی",
+      "category": "khoreshMain",
+      "emoji": "🥬",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 190,
+      "proteinPer100g": 7.5,
+      "carbsPer100g": 6.0,
+      "fatPer100g": 15.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 70.0,
+          "kcalPerUnit": 133,
+          "proteinPerUnit": 5.3,
+          "carbsPerUnit": 4.2,
+          "fatPerUnit": 10.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_030",
+      "nameFa": "کوکو سیب‌زمینی",
+      "category": "khoreshMain",
+      "emoji": "🥔",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 210,
+      "proteinPer100g": 6.0,
+      "carbsPer100g": 20.0,
+      "fatPer100g": 12.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 65.0,
+          "kcalPerUnit": 136,
+          "proteinPerUnit": 3.9,
+          "carbsPerUnit": 13.0,
+          "fatPerUnit": 7.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_031",
+      "nameFa": "کشک بادمجان",
+      "category": "khoreshMain",
+      "emoji": "🍆",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 180,
+      "proteinPer100g": 5.5,
+      "carbsPer100g": 10.0,
+      "fatPer100g": 13.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 45,
+          "proteinPerUnit": 1.4,
+          "carbsPerUnit": 2.5,
+          "fatPerUnit": 3.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_032",
+      "nameFa": "میرزاقاسمی",
+      "category": "khoreshMain",
+      "emoji": "🍳",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 145,
+      "proteinPer100g": 5.0,
+      "carbsPer100g": 6.5,
+      "fatPer100g": 11.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 36,
+          "proteinPerUnit": 1.2,
+          "carbsPerUnit": 1.6,
+          "fatPerUnit": 2.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_033",
+      "nameFa": "عدسی غلیظ خانگی",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 115,
+      "proteinPer100g": 6.5,
+      "carbsPer100g": 16.5,
+      "fatPer100g": 2.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 115,
+          "proteinPerUnit": 6.5,
+          "carbsPerUnit": 16.5,
+          "fatPerUnit": 2.5
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 29,
+          "proteinPerUnit": 1.6,
+          "carbsPerUnit": 4.1,
+          "fatPerUnit": 0.6
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_034",
+      "nameFa": "آش رشته با کشک و پیازداغ",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 140,
+      "proteinPer100g": 5.0,
+      "carbsPer100g": 18.0,
+      "fatPer100g": 5.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 120.0,
+          "kcalPerUnit": 168,
+          "proteinPerUnit": 6.0,
+          "carbsPerUnit": 21.6,
+          "fatPerUnit": 6.2
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_035",
+      "nameFa": "حلیم گندم با گوشت",
+      "category": "khoreshMain",
+      "emoji": "🥣",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 165,
+      "proteinPer100g": 7.0,
+      "carbsPer100g": 21.0,
+      "fatPer100g": 5.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 120.0,
+          "kcalPerUnit": 198,
+          "proteinPerUnit": 8.4,
+          "carbsPerUnit": 25.2,
+          "fatPerUnit": 6.6
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 41,
+          "proteinPerUnit": 1.8,
+          "carbsPerUnit": 5.3,
+          "fatPerUnit": 1.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_036",
+      "nameFa": "آبگوشت / دیزی (میکس کوبیده با نخود)",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 190,
+      "proteinPer100g": 11.0,
+      "carbsPer100g": 13.0,
+      "fatPer100g": 10.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 48,
+          "proteinPerUnit": 2.8,
+          "carbsPerUnit": 3.3,
+          "fatPerUnit": 2.6
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_037",
+      "nameFa": "املت گوجه‌فرنگی با روغن",
+      "category": "khoreshMain",
+      "emoji": "🍳",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 160,
+      "proteinPer100g": 7.0,
+      "carbsPer100g": 4.5,
+      "fatPer100g": 12.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 160,
+          "proteinPerUnit": 7.0,
+          "carbsPerUnit": 4.5,
+          "fatPerUnit": 12.5
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 40,
+          "proteinPerUnit": 1.8,
+          "carbsPerUnit": 1.1,
+          "fatPerUnit": 3.1
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_038",
+      "nameFa": "نیمرو با روغن",
+      "category": "khoreshMain",
+      "emoji": "🍳",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 200,
+      "proteinPer100g": 12.5,
+      "carbsPer100g": 1.0,
+      "fatPer100g": 16.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 60.0,
+          "kcalPerUnit": 120,
+          "proteinPerUnit": 7.5,
+          "carbsPerUnit": 0.6,
+          "fatPerUnit": 9.9
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_039",
+      "nameFa": "خوراک لوبیاچیتی با قارچ",
+      "category": "khoreshMain",
+      "emoji": "🫘",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 110,
+      "proteinPer100g": 6.0,
+      "carbsPer100g": 17.0,
+      "fatPer100g": 1.8,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 110,
+          "proteinPerUnit": 6.0,
+          "carbsPerUnit": 17.0,
+          "fatPerUnit": 1.8
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 28,
+          "proteinPerUnit": 1.5,
+          "carbsPerUnit": 4.2,
+          "fatPerUnit": 0.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_040",
+      "nameFa": "تخم‌مرغ آب‌پز کامل",
+      "category": "proteinDairy",
+      "emoji": "🥚",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 155,
+      "proteinPer100g": 13.0,
+      "carbsPer100g": 1.1,
+      "fatPer100g": 11.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 50.0,
+          "kcalPerUnit": 78,
+          "proteinPerUnit": 6.5,
+          "carbsPerUnit": 0.6,
+          "fatPerUnit": 5.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_041",
+      "nameFa": "سفیده تخم‌مرغ آب‌پز",
+      "category": "proteinDairy",
+      "emoji": "🥚",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 52,
+      "proteinPer100g": 11.0,
+      "carbsPer100g": 0.7,
+      "fatPer100g": 0.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 33.0,
+          "kcalPerUnit": 17,
+          "proteinPerUnit": 3.6,
+          "carbsPerUnit": 0.2,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_042",
+      "nameFa": "سینه مرغ آب‌پز یا گریل‌شده",
+      "category": "proteinDairy",
+      "emoji": "🍗",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 165,
+      "proteinPer100g": 31.0,
+      "carbsPer100g": 0.0,
+      "fatPer100g": 3.6,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 150.0,
+          "kcalPerUnit": 248,
+          "proteinPerUnit": 46.5,
+          "carbsPerUnit": 0.0,
+          "fatPerUnit": 5.4
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_043",
+      "nameFa": "فیله مرغ تفت داده‌شده",
+      "category": "proteinDairy",
+      "emoji": "🍗",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 180,
+      "proteinPer100g": 30.0,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 6.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 50.0,
+          "kcalPerUnit": 90,
+          "proteinPerUnit": 15.0,
+          "carbsPerUnit": 0.3,
+          "fatPerUnit": 3.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_044",
+      "nameFa": "گوشت گوسفندی پخته",
+      "category": "proteinDairy",
+      "emoji": "🥩",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 250,
+      "proteinPer100g": 24.0,
+      "carbsPer100g": 0.0,
+      "fatPer100g": 17.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 40.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_045",
+      "nameFa": "ماهی قزل‌آلا پخته / کبابی",
+      "category": "proteinDairy",
+      "emoji": "🐟",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 190,
+      "proteinPer100g": 23.5,
+      "carbsPer100g": 0.0,
+      "fatPer100g": 10.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 150.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_046",
+      "nameFa": "تن ماهی در روغن (روغن‌گرفته)",
+      "category": "proteinDairy",
+      "emoji": "🥫",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 198,
+      "proteinPer100g": 26.0,
+      "carbsPer100g": 0.0,
+      "fatPer100g": 10.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 120.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_047",
+      "nameFa": "ماست کم‌چرب (۱٫۵٪)",
+      "category": "proteinDairy",
+      "emoji": "🥛",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 55,
+      "proteinPer100g": 3.8,
+      "carbsPer100g": 5.5,
+      "fatPer100g": 1.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 14,
+          "proteinPerUnit": 1.0,
+          "carbsPerUnit": 1.4,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 55,
+          "proteinPerUnit": 3.8,
+          "carbsPerUnit": 5.5,
+          "fatPerUnit": 1.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_048",
+      "nameFa": "ماست یونانی پروتئینی",
+      "category": "proteinDairy",
+      "emoji": "🥣",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 95,
+      "proteinPer100g": 9.5,
+      "carbsPer100g": 4.0,
+      "fatPer100g": 4.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 24,
+          "proteinPerUnit": 2.4,
+          "carbsPerUnit": 1.0,
+          "fatPerUnit": 1.1
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_049",
+      "nameFa": "پنیر صبحانه فتا / تبریز",
+      "category": "proteinDairy",
+      "emoji": "🧀",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 260,
+      "proteinPer100g": 14.5,
+      "carbsPer100g": 3.0,
+      "fatPer100g": 21.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 30.0,
+          "kcalPerUnit": 78,
+          "proteinPerUnit": 4.4,
+          "carbsPerUnit": 0.9,
+          "fatPerUnit": 6.3
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_050",
+      "nameFa": "شیر کم‌چرب (۱٫۵٪)",
+      "category": "proteinDairy",
+      "emoji": "🥛",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 48,
+      "proteinPer100g": 3.2,
+      "carbsPer100g": 4.8,
+      "fatPer100g": 1.5,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 240.0,
+          "kcalPerUnit": 115,
+          "proteinPerUnit": 7.7,
+          "carbsPerUnit": 11.5,
+          "fatPerUnit": 3.6
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_051",
+      "nameFa": "دوغ بدون گاز",
+      "category": "proteinDairy",
+      "emoji": "🥛",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 30,
+      "proteinPer100g": 1.6,
+      "carbsPer100g": 2.5,
+      "fatPer100g": 1.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 250.0,
+          "kcalPerUnit": 75,
+          "proteinPerUnit": 4.0,
+          "carbsPerUnit": 6.3,
+          "fatPerUnit": 3.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_052",
+      "nameFa": "خیار بوته‌ای تازه",
+      "category": "vegetablesSides",
+      "emoji": "🥒",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 15,
+      "proteinPer100g": 0.7,
+      "carbsPer100g": 3.2,
+      "fatPer100g": 0.1,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 60.0,
+          "kcalPerUnit": 9,
+          "proteinPerUnit": 0.4,
+          "carbsPerUnit": 1.9,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 15,
+          "proteinPerUnit": 0.7,
+          "carbsPerUnit": 3.2,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 150.0,
+          "kcalPerUnit": 23,
+          "proteinPerUnit": 1.1,
+          "carbsPerUnit": 4.8,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_053",
+      "nameFa": "گوجه‌فرنگی تازه",
+      "category": "vegetablesSides",
+      "emoji": "🍅",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 18,
+      "proteinPer100g": 0.9,
+      "carbsPer100g": 3.9,
+      "fatPer100g": 0.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 80.0,
+          "kcalPerUnit": 14,
+          "proteinPerUnit": 0.7,
+          "carbsPerUnit": 3.1,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 120.0,
+          "kcalPerUnit": 22,
+          "proteinPerUnit": 1.1,
+          "carbsPerUnit": 4.7,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 180.0,
+          "kcalPerUnit": 32,
+          "proteinPerUnit": 1.6,
+          "carbsPerUnit": 7.0,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_054",
+      "nameFa": "سالاد شیرازی با آبغوره",
+      "category": "vegetablesSides",
+      "emoji": "🥗",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 25,
+      "proteinPer100g": 1.0,
+      "carbsPer100g": 4.5,
+      "fatPer100g": 0.3,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 25.0,
+          "kcalPerUnit": 6,
+          "proteinPerUnit": 0.3,
+          "carbsPerUnit": 1.1,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "servingSpoon",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 25,
+          "proteinPerUnit": 1.0,
+          "carbsPerUnit": 4.5,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_055",
+      "nameFa": "سیب‌زمینی آب‌پز",
+      "category": "vegetablesSides",
+      "emoji": "🥔",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 87,
+      "proteinPer100g": 2.0,
+      "carbsPer100g": 20.0,
+      "fatPer100g": 0.1,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 87,
+          "proteinPerUnit": 2.0,
+          "carbsPerUnit": 20.0,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 150.0,
+          "kcalPerUnit": 130,
+          "proteinPerUnit": 3.0,
+          "carbsPerUnit": 30.0,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 220.0,
+          "kcalPerUnit": 191,
+          "proteinPerUnit": 4.4,
+          "carbsPerUnit": 44.0,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_056",
+      "nameFa": "سبزی خوردن تازه",
+      "category": "vegetablesSides",
+      "emoji": "🌿",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 22,
+      "proteinPer100g": 2.5,
+      "carbsPer100g": 3.5,
+      "fatPer100g": 0.3,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        },
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 50.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_057",
+      "nameFa": "زیتون پرورده با گردو و چوچاق",
+      "category": "vegetablesSides",
+      "emoji": "🫒",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 260,
+      "proteinPer100g": 3.5,
+      "carbsPer100g": 12.0,
+      "fatPer100g": 22.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 20.0,
+          "kcalPerUnit": 52,
+          "proteinPerUnit": 0.7,
+          "carbsPerUnit": 2.4,
+          "fatPerUnit": 4.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_058",
+      "nameFa": "سیب درختی",
+      "category": "fruits",
+      "emoji": "🍎",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 52,
+      "proteinPer100g": 0.3,
+      "carbsPer100g": 13.8,
+      "fatPer100g": 0.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 52,
+          "proteinPerUnit": 0.3,
+          "carbsPerUnit": 13.8,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 150.0,
+          "kcalPerUnit": 78,
+          "proteinPerUnit": 0.5,
+          "carbsPerUnit": 20.7,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 220.0,
+          "kcalPerUnit": 114,
+          "proteinPerUnit": 0.7,
+          "carbsPerUnit": 30.4,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_059",
+      "nameFa": "پرتقال تامسون",
+      "category": "fruits",
+      "emoji": "🍊",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 47,
+      "proteinPer100g": 0.9,
+      "carbsPer100g": 11.8,
+      "fatPer100g": 0.1,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 120.0,
+          "kcalPerUnit": 56,
+          "proteinPerUnit": 1.1,
+          "carbsPerUnit": 14.2,
+          "fatPerUnit": 0.1
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 180.0,
+          "kcalPerUnit": 85,
+          "proteinPerUnit": 1.6,
+          "carbsPerUnit": 21.2,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 250.0,
+          "kcalPerUnit": 118,
+          "proteinPerUnit": 2.3,
+          "carbsPerUnit": 29.5,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_060",
+      "nameFa": "نارنگی",
+      "category": "fruits",
+      "emoji": "🍊",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 53,
+      "proteinPer100g": 0.8,
+      "carbsPer100g": 13.3,
+      "fatPer100g": 0.3,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 60.0,
+          "kcalPerUnit": 32,
+          "proteinPerUnit": 0.5,
+          "carbsPerUnit": 8.0,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 90.0,
+          "kcalPerUnit": 48,
+          "proteinPerUnit": 0.7,
+          "carbsPerUnit": 12.0,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 130.0,
+          "kcalPerUnit": 69,
+          "proteinPerUnit": 1.0,
+          "carbsPerUnit": 17.3,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_061",
+      "nameFa": "موز",
+      "category": "fruits",
+      "emoji": "🍌",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 89,
+      "proteinPer100g": 1.1,
+      "carbsPer100g": 22.8,
+      "fatPer100g": 0.3,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 80.0,
+          "kcalPerUnit": 71,
+          "proteinPerUnit": 0.9,
+          "carbsPerUnit": 18.2,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 120.0,
+          "kcalPerUnit": 107,
+          "proteinPerUnit": 1.3,
+          "carbsPerUnit": 27.4,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 160.0,
+          "kcalPerUnit": 142,
+          "proteinPerUnit": 1.8,
+          "carbsPerUnit": 36.5,
+          "fatPerUnit": 0.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_062",
+      "nameFa": "هلو زعفرانی",
+      "category": "fruits",
+      "emoji": "🍑",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 39,
+      "proteinPer100g": 0.9,
+      "carbsPer100g": 9.5,
+      "fatPer100g": 0.3,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "sizeS",
+          "gramsPerUnit": 100.0,
+          "kcalPerUnit": 39,
+          "proteinPerUnit": 0.9,
+          "carbsPerUnit": 9.5,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "sizeM",
+          "gramsPerUnit": 140.0,
+          "kcalPerUnit": 55,
+          "proteinPerUnit": 1.3,
+          "carbsPerUnit": 13.3,
+          "fatPerUnit": 0.4
+        },
+        {
+          "unitType": "sizeL",
+          "gramsPerUnit": 190.0,
+          "kcalPerUnit": 74,
+          "proteinPerUnit": 1.7,
+          "carbsPerUnit": 18.1,
+          "fatPerUnit": 0.6
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_063",
+      "nameFa": "انار دانه",
+      "category": "fruits",
+      "emoji": "🫐",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 83,
+      "proteinPer100g": 1.7,
+      "carbsPer100g": 18.7,
+      "fatPer100g": 1.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 20.0,
+          "kcalPerUnit": 17,
+          "proteinPerUnit": 0.3,
+          "carbsPerUnit": 3.7,
+          "fatPerUnit": 0.2
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_064",
+      "nameFa": "هندوانه قاچ",
+      "category": "fruits",
+      "emoji": "🍉",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 30,
+      "proteinPer100g": 0.6,
+      "carbsPer100g": 7.6,
+      "fatPer100g": 0.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 250.0,
+          "kcalPerUnit": 75,
+          "proteinPerUnit": 1.5,
+          "carbsPerUnit": 19.0,
+          "fatPerUnit": 0.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_065",
+      "nameFa": "خرما مضافتی بم",
+      "category": "fruits",
+      "emoji": "🌴",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 277,
+      "proteinPer100g": 1.8,
+      "carbsPer100g": 75.0,
+      "fatPer100g": 0.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 12.0,
+          "kcalPerUnit": 33,
+          "proteinPerUnit": 0.2,
+          "carbsPerUnit": 9.0,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_066",
+      "nameFa": "گردو مغز ایرانی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥜",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 654,
+      "proteinPer100g": 15.2,
+      "carbsPer100g": 13.7,
+      "fatPer100g": 65.2,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 5.0,
+          "kcalPerUnit": 33,
+          "proteinPerUnit": 0.8,
+          "carbsPerUnit": 0.7,
+          "fatPerUnit": 3.3
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 15.0,
+          "kcalPerUnit": 98,
+          "proteinPerUnit": 2.3,
+          "carbsPerUnit": 2.1,
+          "fatPerUnit": 9.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_067",
+      "nameFa": "بادام درختی خام",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🌰",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 579,
+      "proteinPer100g": 21.2,
+      "carbsPer100g": 21.6,
+      "fatPer100g": 49.9,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 1.2,
+          "kcalPerUnit": 7,
+          "proteinPerUnit": 0.3,
+          "carbsPerUnit": 0.3,
+          "fatPerUnit": 0.6
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 15.0,
+          "kcalPerUnit": 87,
+          "proteinPerUnit": 3.2,
+          "carbsPerUnit": 3.2,
+          "fatPerUnit": 7.5
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_068",
+      "nameFa": "پسته خام یا شور",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥜",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 562,
+      "proteinPer100g": 20.2,
+      "carbsPer100g": 27.2,
+      "fatPer100g": 45.3,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 0.7,
+          "kcalPerUnit": 4,
+          "proteinPerUnit": 0.1,
+          "carbsPerUnit": 0.2,
+          "fatPerUnit": 0.3
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 15.0,
+          "kcalPerUnit": 84,
+          "proteinPerUnit": 3.0,
+          "carbsPerUnit": 4.1,
+          "fatPerUnit": 6.8
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_069",
+      "nameFa": "عسل طبیعی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🍯",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 304,
+      "proteinPer100g": 0.3,
+      "carbsPer100g": 82.4,
+      "fatPer100g": 0.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "teaspoon",
+          "gramsPerUnit": 7.0,
+          "kcalPerUnit": 21,
+          "proteinPerUnit": 0.0,
+          "carbsPerUnit": 5.8,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "tablespoon",
+          "gramsPerUnit": 21.0,
+          "kcalPerUnit": 64,
+          "proteinPerUnit": 0.1,
+          "carbsPerUnit": 17.3,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_070",
+      "nameFa": "قند حبه‌ای سفید",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🧊",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 400,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 100.0,
+      "fatPer100g": 0.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 2.5,
+          "kcalPerUnit": 10,
+          "proteinPerUnit": 0.0,
+          "carbsPerUnit": 2.5,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_071",
+      "nameFa": "چای سیاه دم‌کشیده (بدون قند)",
+      "category": "nutsSweetsDrinks",
+      "emoji": "☕",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 1,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 0.2,
+      "fatPer100g": 0.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 200.0,
+          "kcalPerUnit": 2,
+          "proteinPerUnit": 0.0,
+          "carbsPerUnit": 0.4,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_072",
+      "nameFa": "شکلات تلخ ۷۰٪",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🍫",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 598,
+      "proteinPer100g": 7.8,
+      "carbsPer100g": 45.9,
+      "fatPer100g": 42.6,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 10.0,
+          "kcalPerUnit": 60,
+          "proteinPerUnit": 0.8,
+          "carbsPerUnit": 4.6,
+          "fatPerUnit": 4.3
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_073",
+      "nameFa": "نوشابه گازدار معمولی (کولای شیشه‌ای)",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥤",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 42,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 10.6,
+      "fatPer100g": 0.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 330.0,
+          "kcalPerUnit": 139,
+          "proteinPerUnit": 0.0,
+          "carbsPerUnit": 35.0,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v1_074",
+      "nameFa": "نوشابه گازدار رژیمی / زیرو",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥤",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 0,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 0.0,
+      "fatPer100g": 0.0,
+      "source": "تخمین خانگی غذاهای ایرانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 330.0,
+          "kcalPerUnit": 0,
+          "proteinPerUnit": 0.0,
+          "carbsPerUnit": 0.0,
+          "fatPerUnit": 0.0
+        },
+        {
+          "unitType": "gram",
+          "gramsPerUnit": 1.0
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_001",
+      "nameFa": "خرما مضافتی",
+      "category": "fruits",
+      "emoji": "🌴",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 28,
+      "proteinPer100g": 0.3,
+      "carbsPer100g": 7.2,
+      "fatPer100g": 0.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 0.0,
+          "carbsPerUnit": 7.2,
+          "kcalPerUnit": 28,
+          "proteinPerUnit": 0.3,
+          "gramsPerUnit": 10
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_002",
+      "nameFa": "گردو مغز شده",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🌰",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 33,
+      "proteinPer100g": 0.8,
+      "carbsPer100g": 0.7,
+      "fatPer100g": 3.3,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 3.3,
+          "carbsPerUnit": 0.7,
+          "kcalPerUnit": 33,
+          "proteinPerUnit": 0.8,
+          "gramsPerUnit": 5
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_003",
+      "nameFa": "بادام درختی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥜",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 7,
+      "proteinPer100g": 0.25,
+      "carbsPer100g": 0.25,
+      "fatPer100g": 0.6,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 0.6,
+          "carbsPerUnit": 0.25,
+          "kcalPerUnit": 7,
+          "proteinPerUnit": 0.25,
+          "gramsPerUnit": 1.2
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_004",
+      "nameFa": "پسته خام",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🟢",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 560,
+      "proteinPer100g": 20,
+      "carbsPer100g": 27,
+      "fatPer100g": 45,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 10,
+          "unitType": "tablespoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_005",
+      "nameFa": "تخم مرغ آب‌پز",
+      "category": "proteinDairy",
+      "emoji": "🥚",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 78,
+      "proteinPer100g": 6.3,
+      "carbsPer100g": 0.6,
+      "fatPer100g": 5.3,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 5.3,
+          "carbsPerUnit": 0.6,
+          "kcalPerUnit": 78,
+          "proteinPerUnit": 6.3,
+          "gramsPerUnit": 50
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_006",
+      "nameFa": "املت گوجه خانگی",
+      "category": "proteinDairy",
+      "emoji": "🍳",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 165,
+      "proteinPer100g": 8.5,
+      "carbsPer100g": 4.0,
+      "fatPer100g": 13.0,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 75,
+          "unitType": "servingSpoon"
+        },
+        {
+          "gramsPerUnit": 22,
+          "unitType": "tablespoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_007",
+      "nameFa": "نیمرو با کره",
+      "category": "proteinDairy",
+      "emoji": "🍳",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 115,
+      "proteinPer100g": 6.3,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 9.8,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 9.8,
+          "carbsPerUnit": 0.5,
+          "kcalPerUnit": 115,
+          "proteinPerUnit": 6.3,
+          "gramsPerUnit": 55
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_008",
+      "nameFa": "حلیم گندم با گوشت",
+      "category": "khoreshMain",
+      "emoji": "🥣",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 145,
+      "proteinPer100g": 7.0,
+      "carbsPer100g": 18.0,
+      "fatPer100g": 5.0,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 80,
+          "unitType": "servingSpoon"
+        },
+        {
+          "gramsPerUnit": 250,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_009",
+      "nameFa": "کله پاچه (آبگوشت و گوشت)",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 215,
+      "proteinPer100g": 18.0,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 15.5,
+      "source": "تخمین رستورانی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 250,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_010",
+      "nameFa": "عدسی خانگی",
+      "category": "khoreshMain",
+      "emoji": "🥣",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 105,
+      "proteinPer100g": 7.5,
+      "carbsPer100g": 16.5,
+      "fatPer100g": 1.2,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 75,
+          "unitType": "servingSpoon"
+        },
+        {
+          "gramsPerUnit": 250,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_011",
+      "nameFa": "خوراک لوبیا چیتی",
+      "category": "khoreshMain",
+      "emoji": "🫘",
+      "defaultUnitType": "servingSpoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 125,
+      "proteinPer100g": 6.8,
+      "carbsPer100g": 17.5,
+      "fatPer100g": 3.2,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 75,
+          "unitType": "servingSpoon"
+        },
+        {
+          "gramsPerUnit": 250,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_012",
+      "nameFa": "دیزی / آبگوشت سنتی",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 155,
+      "proteinPer100g": 9.5,
+      "carbsPer100g": 11.0,
+      "fatPer100g": 8.0,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 350,
+          "unitType": "sizeM"
+        },
+        {
+          "gramsPerUnit": 480,
+          "unitType": "sizeL"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_013",
+      "nameFa": "چلو کباب کوبیده (یک سیخ با برنج)",
+      "category": "khoreshMain",
+      "emoji": "🍢",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 195,
+      "proteinPer100g": 8.5,
+      "carbsPer100g": 19.5,
+      "fatPer100g": 9.0,
+      "source": "تخمین رستورانی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 380,
+          "unitType": "sizeM"
+        },
+        {
+          "gramsPerUnit": 520,
+          "unitType": "sizeL"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_014",
+      "nameFa": "جوجه کباب بدون استخوان",
+      "category": "proteinDairy",
+      "emoji": "🍗",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 175,
+      "proteinPer100g": 27.0,
+      "carbsPer100g": 1.0,
+      "fatPer100g": 7.0,
+      "source": "تخمین رستورانی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 35,
+          "unitType": "piece"
+        },
+        {
+          "gramsPerUnit": 200,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_015",
+      "nameFa": "کباب برگ گوسفندی",
+      "category": "proteinDairy",
+      "emoji": "🥩",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 215,
+      "proteinPer100g": 25.0,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 12.5,
+      "source": "تخمین رستورانی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 180,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_016",
+      "nameFa": "فلافل سرخ شده",
+      "category": "khoreshMain",
+      "emoji": "🧆",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 85,
+      "proteinPer100g": 3.2,
+      "carbsPer100g": 8.0,
+      "fatPer100g": 4.5,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 4.5,
+          "carbsPerUnit": 8.0,
+          "kcalPerUnit": 85,
+          "proteinPerUnit": 3.2,
+          "gramsPerUnit": 25
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_017",
+      "nameFa": "ساندویچ بندری",
+      "category": "khoreshMain",
+      "emoji": "🌭",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 235,
+      "proteinPer100g": 8.5,
+      "carbsPer100g": 25.0,
+      "fatPer100g": 11.0,
+      "source": "تخمین رستورانی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 280,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_018",
+      "nameFa": "سمبوسه سیب زمینی",
+      "category": "khoreshMain",
+      "emoji": "🥟",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 185,
+      "proteinPer100g": 3.5,
+      "carbsPer100g": 22.0,
+      "fatPer100g": 9.5,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 9.5,
+          "carbsPerUnit": 22.0,
+          "kcalPerUnit": 185,
+          "proteinPerUnit": 3.5,
+          "gramsPerUnit": 70
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_019",
+      "nameFa": "اشکنه تخم مرغ و پیاز",
+      "category": "khoreshMain",
+      "emoji": "🍲",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 115,
+      "proteinPer100g": 5.0,
+      "carbsPer100g": 10.5,
+      "fatPer100g": 5.8,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 280,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_020",
+      "nameFa": "کوکو سیب زمینی",
+      "category": "khoreshMain",
+      "emoji": "🥔",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 145,
+      "proteinPer100g": 3.5,
+      "carbsPer100g": 14.0,
+      "fatPer100g": 8.5,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 8.5,
+          "carbsPerUnit": 14.0,
+          "kcalPerUnit": 145,
+          "proteinPerUnit": 3.5,
+          "gramsPerUnit": 65
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_021",
+      "nameFa": "کوکو سبزی",
+      "category": "khoreshMain",
+      "emoji": "🌿",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 120,
+      "proteinPer100g": 4.5,
+      "carbsPer100g": 5.5,
+      "fatPer100g": 9.0,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 9.0,
+          "carbsPerUnit": 5.5,
+          "kcalPerUnit": 120,
+          "proteinPerUnit": 4.5,
+          "gramsPerUnit": 60
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_022",
+      "nameFa": "پیتزا مخلوط ایرانی (برش)",
+      "category": "khoreshMain",
+      "emoji": "🍕",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 270,
+      "proteinPer100g": 12.0,
+      "carbsPer100g": 28.0,
+      "fatPer100g": 12.5,
+      "source": "تخمین رستورانی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 12.5,
+          "carbsPerUnit": 28.0,
+          "kcalPerUnit": 270,
+          "proteinPerUnit": 12.0,
+          "gramsPerUnit": 105
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_023",
+      "nameFa": "نان پنیر و گردو (یک لقمه)",
+      "category": "breads",
+      "emoji": "🧀",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 185,
+      "proteinPer100g": 6.5,
+      "carbsPer100g": 19.0,
+      "fatPer100g": 9.5,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 9.5,
+          "carbsPerUnit": 19.0,
+          "kcalPerUnit": 185,
+          "proteinPerUnit": 6.5,
+          "gramsPerUnit": 65
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_024",
+      "nameFa": "نان روغنی / شیرمال",
+      "category": "breads",
+      "emoji": "🥐",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 340,
+      "proteinPer100g": 7.5,
+      "carbsPer100g": 52.0,
+      "fatPer100g": 11.0,
+      "source": "تخمین خانگی",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 60,
+          "unitType": "piece"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_025",
+      "nameFa": "جو دوسر پرک خشک",
+      "category": "riceGrains",
+      "emoji": "🌾",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 379,
+      "proteinPer100g": 13.2,
+      "carbsPer100g": 67.7,
+      "fatPer100g": 6.5,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 10,
+          "unitType": "tablespoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_026",
+      "nameFa": "پروتئین وی (یک اسکوپ)",
+      "category": "proteinDairy",
+      "emoji": "🥤",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 120,
+      "proteinPer100g": 24.0,
+      "carbsPer100g": 3.0,
+      "fatPer100g": 1.5,
+      "source": "تخمین برچسب",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 1.5,
+          "carbsPerUnit": 3.0,
+          "kcalPerUnit": 120,
+          "proteinPerUnit": 24.0,
+          "gramsPerUnit": 30
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_027",
+      "nameFa": "ماست یونانی ساده",
+      "category": "proteinDairy",
+      "emoji": "🥛",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 97,
+      "proteinPer100g": 9.0,
+      "carbsPer100g": 3.6,
+      "fatPer100g": 5.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 20,
+          "unitType": "tablespoon"
+        },
+        {
+          "gramsPerUnit": 60,
+          "unitType": "servingSpoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_028",
+      "nameFa": "پنیر کاتیج / کلبه کم چرب",
+      "category": "proteinDairy",
+      "emoji": "🧀",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 82,
+      "proteinPer100g": 11.0,
+      "carbsPer100g": 3.4,
+      "fatPer100g": 2.3,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 20,
+          "unitType": "tablespoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_029",
+      "nameFa": "شیر بادام بدون شکر",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥛",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 15,
+      "proteinPer100g": 0.5,
+      "carbsPer100g": 0.3,
+      "fatPer100g": 1.2,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 240,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_030",
+      "nameFa": "چای سیاه بدون شکر",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🍵",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 2,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 0.4,
+      "fatPer100g": 0.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 0.0,
+          "carbsPerUnit": 0.4,
+          "kcalPerUnit": 2,
+          "proteinPerUnit": 0.0,
+          "gramsPerUnit": 200
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_031",
+      "nameFa": "دوغ سنتی کم چرب",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥛",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 28,
+      "proteinPer100g": 1.6,
+      "carbsPer100g": 2.4,
+      "fatPer100g": 1.3,
+      "source": "تخمین لبنیات",
+      "verified": false,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 250,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_032",
+      "nameFa": "قهوه اسپرسو ساده",
+      "category": "nutsSweetsDrinks",
+      "emoji": "☕",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 3,
+      "proteinPer100g": 0.1,
+      "carbsPer100g": 0.5,
+      "fatPer100g": 0.1,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 0.1,
+          "carbsPerUnit": 0.5,
+          "kcalPerUnit": 3,
+          "proteinPerUnit": 0.1,
+          "gramsPerUnit": 30
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_033",
+      "nameFa": "کاپوچینو بدون شکر",
+      "category": "nutsSweetsDrinks",
+      "emoji": "☕",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 75,
+      "proteinPer100g": 4.0,
+      "carbsPer100g": 6.0,
+      "fatPer100g": 4.0,
+      "source": "تخمین کافی‌شاپ",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 4.0,
+          "carbsPerUnit": 6.0,
+          "kcalPerUnit": 75,
+          "proteinPerUnit": 4.0,
+          "gramsPerUnit": 180
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_034",
+      "nameFa": "لته بدون شکر",
+      "category": "nutsSweetsDrinks",
+      "emoji": "☕",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 120,
+      "proteinPer100g": 6.5,
+      "carbsPer100g": 9.5,
+      "fatPer100g": 6.2,
+      "source": "تخمین کافی‌شاپ",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 6.2,
+          "carbsPerUnit": 9.5,
+          "kcalPerUnit": 120,
+          "proteinPerUnit": 6.5,
+          "gramsPerUnit": 240
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_035",
+      "nameFa": "نوشابه قوطی معمولی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥤",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 140,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 35.0,
+      "fatPer100g": 0.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 0.0,
+          "carbsPerUnit": 35.0,
+          "kcalPerUnit": 140,
+          "proteinPerUnit": 0.0,
+          "gramsPerUnit": 330
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_036",
+      "nameFa": "آب پرتقال طبیعی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🧃",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 45,
+      "proteinPer100g": 0.7,
+      "carbsPer100g": 10.4,
+      "fatPer100g": 0.2,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 240,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_037",
+      "nameFa": "زولبیا و بامیه",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🍯",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 125,
+      "proteinPer100g": 1.2,
+      "carbsPer100g": 19.0,
+      "fatPer100g": 5.0,
+      "source": "تخمین قنادی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 5.0,
+          "carbsPerUnit": 19.0,
+          "kcalPerUnit": 125,
+          "proteinPerUnit": 1.2,
+          "gramsPerUnit": 30
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_038",
+      "nameFa": "باقلوا ایرانی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥮",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 175,
+      "proteinPer100g": 2.5,
+      "carbsPer100g": 21.0,
+      "fatPer100g": 9.5,
+      "source": "تخمین قنادی",
+      "verified": false,
+      "units": [
+        {
+          "unitType": "piece",
+          "fatPerUnit": 9.5,
+          "carbsPerUnit": 21.0,
+          "kcalPerUnit": 175,
+          "proteinPerUnit": 2.5,
+          "gramsPerUnit": 38
+        },
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_039",
+      "nameFa": "کره بادام زمینی طبیعی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🥜",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 588,
+      "proteinPer100g": 25.0,
+      "carbsPer100g": 20.0,
+      "fatPer100g": 50.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 16,
+          "unitType": "tablespoon"
+        },
+        {
+          "gramsPerUnit": 6,
+          "unitType": "teaspoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_040",
+      "nameFa": "عسل طبیعی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🍯",
+      "defaultUnitType": "teaspoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 304,
+      "proteinPer100g": 0.3,
+      "carbsPer100g": 82.4,
+      "fatPer100g": 0.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 7,
+          "unitType": "teaspoon"
+        },
+        {
+          "gramsPerUnit": 21,
+          "unitType": "tablespoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_041",
+      "nameFa": "روغن زیتون",
+      "category": "vegetablesSides",
+      "emoji": "🫒",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 884,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 0.0,
+      "fatPer100g": 100.0,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 14,
+          "unitType": "tablespoon"
+        },
+        {
+          "gramsPerUnit": 5,
+          "unitType": "teaspoon"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_042",
+      "nameFa": "خیار تازه",
+      "category": "vegetablesSides",
+      "emoji": "🥒",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 15,
+      "proteinPer100g": 0.7,
+      "carbsPer100g": 3.6,
+      "fatPer100g": 0.1,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 100,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_043",
+      "nameFa": "گوجه فرنگی تازه",
+      "category": "vegetablesSides",
+      "emoji": "🍅",
+      "defaultUnitType": "sizeM",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 18,
+      "proteinPer100g": 0.9,
+      "carbsPer100g": 3.9,
+      "fatPer100g": 0.2,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 120,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_044",
+      "nameFa": "آووکادو",
+      "category": "fruits",
+      "emoji": "🥑",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 160,
+      "proteinPer100g": 2.0,
+      "carbsPer100g": 8.5,
+      "fatPer100g": 14.7,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 75,
+          "unitType": "piece"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_045",
+      "nameFa": "انار دانه شده",
+      "category": "fruits",
+      "emoji": "🫐",
+      "defaultUnitType": "tablespoon",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 83,
+      "proteinPer100g": 1.7,
+      "carbsPer100g": 18.7,
+      "fatPer100g": 1.2,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 15,
+          "unitType": "tablespoon"
+        },
+        {
+          "gramsPerUnit": 150,
+          "unitType": "sizeM"
+        }
+      ]
+    },
+    {
+      "seedKey": "ir_v2_046",
+      "nameFa": "هندوانه",
+      "category": "fruits",
+      "emoji": "🍉",
+      "defaultUnitType": "gram",
+      "nutritionBasis": "per100g",
+      "kcalPer100g": 30,
+      "proteinPer100g": 0.6,
+      "carbsPer100g": 7.6,
+      "fatPer100g": 0.2,
+      "source": "USDA",
+      "verified": true,
+      "units": [
+        {
+          "gramsPerUnit": 1,
+          "unitType": "gram"
+        },
+        {
+          "gramsPerUnit": 200,
+          "unitType": "piece"
+        }
+      ]
+    }
+  ]
+}

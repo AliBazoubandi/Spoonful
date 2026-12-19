@@ -136,6 +136,62 @@ class SettingsRepository {
     );
   }
 
+  /// Updates onboarding / TDEE preferences and marks onboarding completed.
+  Future<void> updateOnboardingResult({
+    required double dailyKcalGoal,
+    required double proteinGoalG,
+    required double carbsGoalG,
+    required double fatGoalG,
+    String? userName,
+    int? userAge,
+    String? userSex,
+    double? userHeightCm,
+    double? goalWeightKg,
+    String? activityLevel,
+    double? goalRateKgPerWeek,
+  }) async {
+    await getSettings();
+
+    await (db.update(db.settings)..where((s) => s.id.equals(_settingsId))).write(
+      SettingsCompanion(
+        dailyKcalGoal: Value(dailyKcalGoal),
+        proteinGoalG: Value(proteinGoalG),
+        carbsGoalG: Value(carbsGoalG),
+        fatGoalG: Value(fatGoalG),
+        userName: userName != null ? Value(userName) : const Value.absent(),
+        userAge: userAge != null ? Value(userAge) : const Value.absent(),
+        userSex: userSex != null ? Value(userSex) : const Value.absent(),
+        userHeightCm:
+            userHeightCm != null ? Value(userHeightCm) : const Value.absent(),
+        goalWeightKg:
+            goalWeightKg != null ? Value(goalWeightKg) : const Value.absent(),
+        activityLevel:
+            activityLevel != null ? Value(activityLevel) : const Value.absent(),
+        goalRateKgPerWeek: goalRateKgPerWeek != null
+            ? Value(goalRateKgPerWeek)
+            : const Value.absent(),
+        onboardingCompleted: const Value(true),
+      ),
+    );
+  }
+
+  /// Updates local reminder preferences.
+  Future<void> updateReminders({
+    required bool enabled,
+    String? time1,
+    String? time2,
+  }) async {
+    await getSettings();
+
+    await (db.update(db.settings)..where((s) => s.id.equals(_settingsId))).write(
+      SettingsCompanion(
+        remindersEnabled: Value(enabled),
+        reminderTime1: time1 != null ? Value(time1) : const Value.absent(),
+        reminderTime2: time2 != null ? Value(time2) : const Value.absent(),
+      ),
+    );
+  }
+
   UserSettingsEntity _mapRowToEntity(Setting row) {
     return UserSettingsEntity(
       id: row.id,
@@ -148,8 +204,16 @@ class SettingsRepository {
       userSex: row.userSex,
       userHeightCm: row.userHeightCm,
       goalWeightKg: row.goalWeightKg,
+      activityLevel: row.activityLevel,
+      goalRateKgPerWeek: row.goalRateKgPerWeek,
       defaultSpoonKind: row.defaultSpoonKind,
       themeMode: row.themeMode,
+      seedVersion: row.seedVersion,
+      lastAutoBackupAt: row.lastAutoBackupAt,
+      remindersEnabled: row.remindersEnabled,
+      reminderTime1: row.reminderTime1,
+      reminderTime2: row.reminderTime2,
+      onboardingCompleted: row.onboardingCompleted,
     );
   }
 }

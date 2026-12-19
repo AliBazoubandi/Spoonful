@@ -1,7 +1,7 @@
 name: spoonful
 description: "Spoonful (اسپونفول) — Persian calorie & macro tracker"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.2.0+2
 
 environment:
   sdk: ^3.13.0

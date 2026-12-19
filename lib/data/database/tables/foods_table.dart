@@ -1,9 +1,13 @@
 import 'package:drift/drift.dart';
 
 @TableIndex(name: 'food_name_fa_idx', columns: {#nameFa})
+@TableIndex(name: 'food_name_fa_norm_idx', columns: {#nameFaNorm})
 class Foods extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get nameFa => text()();
+  TextColumn get nameFaNorm => text().withDefault(const Constant(''))();
+  TextColumn get seedKey => text().nullable()();
+  TextColumn get source => text().nullable()();
   TextColumn get category => text()();
   TextColumn get defaultUnitType => text()();
   TextColumn get nutritionBasis => text()();

@@ -182,6 +182,9 @@ class NutritionValues {
 class FoodEntity {
   final int id;
   final String nameFa;
+  final String? nameFaNorm;
+  final String? seedKey;
+  final String? source;
   final FoodCategory category;
   final FoodUnitType defaultUnitType;
   final NutritionBasis nutritionBasis;
@@ -194,11 +197,15 @@ class FoodEntity {
   final bool isFavorite;
   final bool isHidden;
   final bool verified;
+  final bool hasOverride;
   final DateTime createdAt;
 
   const FoodEntity({
     required this.id,
     required this.nameFa,
+    this.nameFaNorm,
+    this.seedKey,
+    this.source,
     required this.category,
     required this.defaultUnitType,
     required this.nutritionBasis,
@@ -211,12 +218,16 @@ class FoodEntity {
     required this.isFavorite,
     required this.isHidden,
     required this.verified,
+    this.hasOverride = false,
     required this.createdAt,
   });
 
   FoodEntity copyWith({
     int? id,
     String? nameFa,
+    String? nameFaNorm,
+    String? seedKey,
+    String? source,
     FoodCategory? category,
     FoodUnitType? defaultUnitType,
     NutritionBasis? nutritionBasis,
@@ -229,11 +240,15 @@ class FoodEntity {
     bool? isFavorite,
     bool? isHidden,
     bool? verified,
+    bool? hasOverride,
     DateTime? createdAt,
   }) {
     return FoodEntity(
       id: id ?? this.id,
       nameFa: nameFa ?? this.nameFa,
+      nameFaNorm: nameFaNorm ?? this.nameFaNorm,
+      seedKey: seedKey ?? this.seedKey,
+      source: source ?? this.source,
       category: category ?? this.category,
       defaultUnitType: defaultUnitType ?? this.defaultUnitType,
       nutritionBasis: nutritionBasis ?? this.nutritionBasis,
@@ -246,6 +261,7 @@ class FoodEntity {
       isFavorite: isFavorite ?? this.isFavorite,
       isHidden: isHidden ?? this.isHidden,
       verified: verified ?? this.verified,
+      hasOverride: hasOverride ?? this.hasOverride,
       createdAt: createdAt ?? this.createdAt,
     );
   }

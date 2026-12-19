@@ -12,8 +12,16 @@ class UserSettingsEntity {
   final String? userSex; // 'male', 'female', 'other'
   final double? userHeightCm;
   final double? goalWeightKg;
+  final String? activityLevel;
+  final double? goalRateKgPerWeek;
   final String defaultSpoonKind;
   final String themeMode; // 'system', 'light', 'dark'
+  final int seedVersion;
+  final DateTime? lastAutoBackupAt;
+  final bool remindersEnabled;
+  final String reminderTime1;
+  final String reminderTime2;
+  final bool onboardingCompleted;
 
   const UserSettingsEntity({
     this.id = 1,
@@ -26,8 +34,16 @@ class UserSettingsEntity {
     this.userSex,
     this.userHeightCm,
     this.goalWeightKg,
+    this.activityLevel,
+    this.goalRateKgPerWeek,
     this.defaultSpoonKind = 'tablespoon',
     this.themeMode = 'system',
+    this.seedVersion = 0,
+    this.lastAutoBackupAt,
+    this.remindersEnabled = false,
+    this.reminderTime1 = '12:30',
+    this.reminderTime2 = '19:30',
+    this.onboardingCompleted = false,
   });
 
   /// True if user has configured at least a daily calorie goal
@@ -66,8 +82,16 @@ class UserSettingsEntity {
     Object? userSex = _sentinel,
     Object? userHeightCm = _sentinel,
     Object? goalWeightKg = _sentinel,
+    Object? activityLevel = _sentinel,
+    Object? goalRateKgPerWeek = _sentinel,
     String? defaultSpoonKind,
     String? themeMode,
+    int? seedVersion,
+    Object? lastAutoBackupAt = _sentinel,
+    bool? remindersEnabled,
+    String? reminderTime1,
+    String? reminderTime2,
+    bool? onboardingCompleted,
   }) {
     return UserSettingsEntity(
       id: id ?? this.id,
@@ -98,8 +122,22 @@ class UserSettingsEntity {
       goalWeightKg: identical(goalWeightKg, _sentinel)
           ? this.goalWeightKg
           : goalWeightKg as double?,
+      activityLevel: identical(activityLevel, _sentinel)
+          ? this.activityLevel
+          : activityLevel as String?,
+      goalRateKgPerWeek: identical(goalRateKgPerWeek, _sentinel)
+          ? this.goalRateKgPerWeek
+          : goalRateKgPerWeek as double?,
       defaultSpoonKind: defaultSpoonKind ?? this.defaultSpoonKind,
       themeMode: themeMode ?? this.themeMode,
+      seedVersion: seedVersion ?? this.seedVersion,
+      lastAutoBackupAt: identical(lastAutoBackupAt, _sentinel)
+          ? this.lastAutoBackupAt
+          : lastAutoBackupAt as DateTime?,
+      remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+      reminderTime1: reminderTime1 ?? this.reminderTime1,
+      reminderTime2: reminderTime2 ?? this.reminderTime2,
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-@TableIndex(name: 'weight_date_idx', columns: {#date})
+@TableIndex(name: 'weight_date_uidx', columns: {#date}, unique: true)
 class WeightEntries extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get date => text()(); // Gregorian ISO string: YYYY-MM-DD
