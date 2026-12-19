@@ -64,7 +64,9 @@ class ResponsiveShell extends ConsumerWidget {
           ),
           ToggleThemeIntent: CallbackAction<ToggleThemeIntent>(
             onInvoke: (_) {
-              ref.read(themeModeProvider.notifier).toggleTheme();
+              ref.read(themeModeProvider.notifier).toggleTheme(
+                    currentBrightness: Theme.of(context).brightness,
+                  );
               return null;
             },
           ),

@@ -54,8 +54,18 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
     await _settingsRepo.updateThemeMode(_themeModeToString(mode));
   }
 
-  Future<void> toggleTheme() async {
-    final next = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+  Future<void> toggleTheme({Brightness? currentBrightness}) async {
+    final bool currentlyDark;
+    if (currentBrightness != null) {
+      currentlyDark = currentBrightness == Brightness.dark;
+    } else if (state == ThemeMode.system) {
+      currentlyDark =
+          WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+              Brightness.dark;
+    } else {
+      currentlyDark = state == ThemeMode.dark;
+    }
+    final next = currentlyDark ? ThemeMode.light : ThemeMode.dark;
     await setThemeMode(next);
   }
 

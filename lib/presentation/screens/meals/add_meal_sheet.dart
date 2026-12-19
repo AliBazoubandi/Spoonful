@@ -334,7 +334,11 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const Spacer(),
-                    const Icon(Icons.chevron_left_rounded, size: 20),
+                    const Icon(
+                      Icons.chevron_left_rounded,
+                      size: 20,
+                      textDirection: TextDirection.ltr,
+                    ),
                   ],
                 ),
               ),

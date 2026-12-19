@@ -267,7 +267,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
             ),
             onPressed: () {
-              ref.read(themeModeProvider.notifier).toggleTheme();
+              ref.read(themeModeProvider.notifier).toggleTheme(
+                    currentBrightness: Theme.of(context).brightness,
+                  );
             },
           ),
           const SizedBox(width: AppDimensions.sm),

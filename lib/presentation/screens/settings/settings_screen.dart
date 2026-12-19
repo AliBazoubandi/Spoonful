@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -126,7 +128,10 @@ class SettingsScreen extends ConsumerWidget {
                 'محاسبه علمی کالری و ماکرو بر اساس قد، وزن، سن و فعالیت',
                 style: TextStyle(fontSize: 12),
               ),
-              trailing: const Icon(Icons.chevron_left_rounded),
+              trailing: const Icon(
+                Icons.chevron_left_rounded,
+                textDirection: TextDirection.ltr,
+              ),
               onTap: () => TdeeCalculatorScreen.show(context),
             ),
           ),
@@ -144,7 +149,10 @@ class SettingsScreen extends ConsumerWidget {
                 _formatProfileSubtitle(settings),
                 style: const TextStyle(fontSize: 12),
               ),
-              trailing: const Icon(Icons.chevron_left_rounded),
+              trailing: const Icon(
+                Icons.chevron_left_rounded,
+                textDirection: TextDirection.ltr,
+              ),
               onTap: () => ProfileEditorDialog.show(context, settings),
             ),
           ),
@@ -162,7 +170,10 @@ class SettingsScreen extends ConsumerWidget {
                 'افزودن و ویرایش خوراکی‌های محلی با واحدهای دلخواه',
                 style: TextStyle(fontSize: 12),
               ),
-              trailing: const Icon(Icons.chevron_left_rounded),
+              trailing: const Icon(
+                Icons.chevron_left_rounded,
+                textDirection: TextDirection.ltr,
+              ),
               onTap: () => context.push('/foods/custom'),
             ),
           ),
@@ -189,21 +200,41 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppDimensions.md),
                   SegmentedButton<ThemeMode>(
+                    showSelectedIcon: false,
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return AppColors.primaryLight;
+                        }
+                        return Colors.transparent;
+                      }),
+                      foregroundColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return AppColors.primaryDark;
+                        }
+                        return Theme.of(context).colorScheme.onSurface;
+                      }),
+                      side: WidgetStateProperty.all(
+                        BorderSide(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                        ),
+                      ),
+                    ),
                     segments: const [
                       ButtonSegment(
                         value: ThemeMode.system,
-                        label: Text(AppStrings.themeSystem),
-                        icon: Icon(Icons.brightness_auto_rounded),
+                        label: Text('سیستم', maxLines: 1),
+                        icon: Icon(Icons.brightness_auto_rounded, size: 18),
                       ),
                       ButtonSegment(
                         value: ThemeMode.light,
-                        label: Text(AppStrings.themeLight),
-                        icon: Icon(Icons.light_mode_rounded),
+                        label: Text('روشن', maxLines: 1),
+                        icon: Icon(Icons.light_mode_rounded, size: 18),
                       ),
                       ButtonSegment(
                         value: ThemeMode.dark,
-                        label: Text(AppStrings.themeDark),
-                        icon: Icon(Icons.dark_mode_rounded),
+                        label: Text('تیره', maxLines: 1),
+                        icon: Icon(Icons.dark_mode_rounded, size: 18),
                       ),
                     ],
                     selected: {themeMode},
@@ -324,7 +355,10 @@ class SettingsScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_left_rounded),
+                    const Icon(
+                      Icons.chevron_left_rounded,
+                      textDirection: TextDirection.ltr,
+                    ),
                   ],
                 ),
               ),
@@ -373,7 +407,10 @@ class SettingsScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_left_rounded),
+                    const Icon(
+                      Icons.chevron_left_rounded,
+                      textDirection: TextDirection.ltr,
+                    ),
                   ],
                 ),
               ),
@@ -381,54 +418,60 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppDimensions.md),
 
-          // 7.5 Keyboard Shortcuts Card
-          Card(
-            child: InkWell(
-              onTap: () => AppShortcuts.showHelpDialog(context),
-              borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
-              child: Padding(
-                padding: const EdgeInsets.all(AppDimensions.lg),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(AppDimensions.sm),
-                      decoration: BoxDecoration(
-                        color: Colors.amber.shade50,
-                        borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+          // 7.5 Keyboard Shortcuts Card (Desktop only)
+          if (!kIsWeb &&
+              (Platform.isWindows || Platform.isMacOS || Platform.isLinux)) ...[
+            Card(
+              child: InkWell(
+                onTap: () => AppShortcuts.showHelpDialog(context),
+                borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppDimensions.lg),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(AppDimensions.sm),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.shade50,
+                          borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+                        ),
+                        child: Icon(
+                          Icons.keyboard_rounded,
+                          color: Colors.amber.shade800,
+                        ),
                       ),
-                      child: Icon(
-                        Icons.keyboard_rounded,
-                        color: Colors.amber.shade800,
+                      const SizedBox(width: AppDimensions.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'کلیدهای میانبر کیبورد (دسکتاپ)',
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'مشاهده کلیدهای میانبر سریع برای کنترل برنامه در کامپیوتر',
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                  ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: AppDimensions.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'کلیدهای میانبر کیبورد (دسکتاپ)',
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'مشاهده کلیدهای میانبر سریع برای کنترل برنامه در کامپیوتر',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                ),
-                          ),
-                        ],
+                      const Icon(
+                        Icons.chevron_left_rounded,
+                        textDirection: TextDirection.ltr,
                       ),
-                    ),
-                    const Icon(Icons.chevron_left_rounded),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: AppDimensions.lg),
+            const SizedBox(height: AppDimensions.lg),
+          ],
 
           // 8. About Card
           Card(
