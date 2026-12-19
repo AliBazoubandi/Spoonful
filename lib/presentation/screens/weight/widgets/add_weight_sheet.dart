@@ -182,12 +182,12 @@ class _AddWeightSheetState extends ConsumerState<AddWeightSheet> {
                   padding: const EdgeInsets.all(AppDimensions.sm),
                   decoration: BoxDecoration(
                     color: AppColors.primaryContainerLight
-                        .withValues(alpha: 0.5),
+                        .withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
                   ),
                   child: const Icon(
                     Icons.monitor_weight_rounded,
-                    color: AppColors.primaryLight,
+                    color: AppColors.primaryDark,
                   ),
                 ),
                 const SizedBox(width: AppDimensions.md),

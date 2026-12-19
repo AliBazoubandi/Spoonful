@@ -86,12 +86,35 @@ class WeightChartCard extends StatelessWidget {
     // Add padding to chart bounds
     final minY = (minWeight - 1.5).floorToDouble();
     final maxY = (maxWeight + 1.5).ceilToDouble();
+    final yRange = (maxY - minY).clamp(1.0, double.infinity);
+    final yInterval = (yRange / 4).ceilToDouble().clamp(0.5, 20.0);
 
-    // Map entries to spots
+    // Map entries to date-proportional spots (days elapsed from first entry)
+    final baseDate = DateTime.parse(entries.first.date);
+    final xValues = entries
+        .map((e) => DateTime.parse(e.date).difference(baseDate).inDays.toDouble())
+        .toList();
     final spots = List.generate(
       entries.length,
-      (index) => FlSpot(index.toDouble(), entries[index].weightKg),
+      (index) => FlSpot(xValues[index], entries[index].weightKg),
     );
+    final maxXValue = xValues.last;
+    final xInterval = maxXValue > 0
+        ? (maxXValue / 4).ceilToDouble().clamp(1.0, double.infinity)
+        : 1.0;
+
+    int nearestIndexForX(double x) {
+      int best = 0;
+      double bestDist = (xValues[0] - x).abs();
+      for (int i = 1; i < xValues.length; i++) {
+        final dist = (xValues[i] - x).abs();
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      }
+      return best;
+    }
 
     return Card(
       elevation: 0,
@@ -157,11 +180,11 @@ class WeightChartCard extends StatelessWidget {
                   minY: minY,
                   maxY: maxY,
                   minX: entries.length == 1 ? -0.5 : 0,
-                  maxX: entries.length == 1 ? 0.5 : (entries.length - 1).toDouble(),
+                  maxX: entries.length == 1 ? 0.5 : maxXValue,
                   gridData: FlGridData(
                     show: true,
                     drawVerticalLine: false,
-                    horizontalInterval: 1.0,
+                    horizontalInterval: yInterval,
                     getDrawingHorizontalLine: (val) => FlLine(
                       color: theme.colorScheme.outlineVariant
                           .withValues(alpha: 0.3),
@@ -201,7 +224,7 @@ class WeightChartCard extends StatelessWidget {
                       tooltipRoundedRadius: AppDimensions.radiusSm,
                       getTooltipItems: (touchedSpots) {
                         return touchedSpots.map((spot) {
-                          final idx = spot.x.round().clamp(0, entries.length - 1);
+                          final idx = nearestIndexForX(spot.x);
                           final entry = entries[idx];
                           return LineTooltipItem(
                             '${entry.formattedDate}\n${PersianDigits.formatWeight(spot.y)}',
@@ -227,7 +250,7 @@ class WeightChartCard extends StatelessWidget {
                       sideTitles: SideTitles(
                         showTitles: true,
                         reservedSize: 42,
-                        interval: ((maxY - minY) / 4).clamp(0.5, 5.0),
+                        interval: yInterval,
                         getTitlesWidget: (val, meta) {
                           return Text(
                             PersianDigits.format(val.toStringAsFixed(1)),
@@ -244,16 +267,27 @@ class WeightChartCard extends StatelessWidget {
                       sideTitles: SideTitles(
                         showTitles: true,
                         reservedSize: 26,
-                        interval: entries.length > 5
-                            ? (entries.length / 4).ceilToDouble()
-                            : 1,
+                        interval: xInterval,
                         getTitlesWidget: (val, meta) {
-                          final idx = val.toInt();
-                          if (idx < 0 || idx >= entries.length) {
-                            return const SizedBox.shrink();
+                          if (entries.length == 1) {
+                            if ((val - 0).abs() > 0.01) {
+                              return const SizedBox.shrink();
+                            }
+                            final jd = entries.first.jalaliDate;
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                '${PersianDigits.format(jd.day)} ${JalaliUtils.monthNames[jd.month - 1]}',
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                  fontFamily: 'Mikhak',
+                                ),
+                              ),
+                            );
                           }
-                          final entry = entries[idx];
-                          final jd = entry.jalaliDate;
+                          final labelDate = baseDate.add(Duration(days: val.round()));
+                          final jd = JalaliUtils.fromDateTime(labelDate);
                           return Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(

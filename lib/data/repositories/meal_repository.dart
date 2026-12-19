@@ -181,28 +181,35 @@ class MealRepository {
   }) async {
     final cleanTitle = title.trim();
 
-    // Determine sortOrder if not provided
-    int order = sortOrder ?? 0;
-    if (sortOrder == null) {
-      final existingMeals = await (db.select(db.meals)
-            ..where((m) => m.date.equals(date)))
-          .get();
-      order = existingMeals.length;
-    }
+    return db.transaction(() async {
+      // Determine sortOrder from max existing sortOrder + 1 to avoid collisions after deletes
+      int order = sortOrder ?? 0;
+      if (sortOrder == null) {
+        final existingMeals = await (db.select(db.meals)
+              ..where((m) => m.date.equals(date)))
+            .get();
+        if (existingMeals.isNotEmpty) {
+          order = existingMeals
+                  .map((m) => m.sortOrder)
+                  .reduce((a, b) => a > b ? a : b) +
+              1;
+        }
+      }
 
-    final mealId = await db.into(db.meals).insert(
-          MealsCompanion.insert(
-            date: date,
-            title: cleanTitle,
-            sortOrder: Value(order),
-            time: Value(time),
-          ),
-        );
+      final mealId = await db.into(db.meals).insert(
+            MealsCompanion.insert(
+              date: date,
+              title: cleanTitle,
+              sortOrder: Value(order),
+              time: Value(time),
+            ),
+          );
 
-    // Record to title history
-    await _recordTitleHistory(cleanTitle);
+      // Record to title history inside the same transaction
+      await _recordTitleHistory(cleanTitle);
 
-    return mealId;
+      return mealId;
+    });
   }
 
   /// Renames a meal and records the title in history.

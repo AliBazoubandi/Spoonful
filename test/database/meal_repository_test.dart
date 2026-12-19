@@ -211,5 +211,17 @@ void main() {
       final itemsAfter = await (db.select(db.mealItems)..where((i) => i.mealId.equals(mealId))).get();
       expect(itemsAfter, isEmpty);
     });
+    test('Creating a meal after deleting an earlier meal avoids sortOrder collision', () async {
+      final id1 = await mealRepo.createMeal(date: '2026-10-05', title: 'صبحانه');
+      final id2 = await mealRepo.createMeal(date: '2026-10-05', title: 'ناهار');
+      await mealRepo.deleteMeal(id1);
+      final id3 = await mealRepo.createMeal(date: '2026-10-05', title: 'شام');
+
+      final meals = await mealRepo.getMealsForDate('2026-10-05');
+      expect(meals.length, 2);
+      final meal2 = meals.firstWhere((m) => m.id == id2);
+      final meal3 = meals.firstWhere((m) => m.id == id3);
+      expect(meal3.sortOrder, greaterThan(meal2.sortOrder));
+    });
   });
 }

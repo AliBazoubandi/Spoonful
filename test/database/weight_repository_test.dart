@@ -157,5 +157,25 @@ void main() {
       expect(stats.totalChange, -1.0);
       expect(stats.change7Days, isNull); // Must not fallback to totalChange
     });
+    test('Upserting same date collapses legacy duplicates instead of throwing', () async {
+      await db.into(db.weightEntries).insert(
+            WeightEntriesCompanion.insert(date: '2026-09-15', weightKg: 80.0),
+          );
+      await db.into(db.weightEntries).insert(
+            WeightEntriesCompanion.insert(date: '2026-09-15', weightKg: 79.5),
+          );
+
+      await weightRepo.upsertWeightEntry(
+        date: '2026-09-15',
+        weightKg: 79.2,
+        note: 'تصحیح شده',
+      );
+
+      final entries = await weightRepo.getWeightEntries();
+      final onDate = entries.where((e) => e.date == '2026-09-15').toList();
+      expect(onDate.length, 1);
+      expect(onDate.first.weightKg, 79.2);
+      expect(onDate.first.note, 'تصحیح شده');
+    });
   });
 }

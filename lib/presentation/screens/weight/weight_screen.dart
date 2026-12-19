@@ -6,7 +6,7 @@ import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/utils/persian_digits.dart';
 import 'package:spoonful/domain/models/settings_models.dart';
 import 'package:spoonful/domain/models/weight_models.dart';
-import 'package:spoonful/presentation/screens/settings/widgets/goals_editor_dialog.dart';
+import 'package:spoonful/presentation/screens/settings/widgets/profile_editor_dialog.dart';
 import 'package:spoonful/presentation/screens/weight/widgets/add_weight_sheet.dart';
 import 'package:spoonful/presentation/screens/weight/widgets/weight_chart_card.dart';
 import 'package:spoonful/presentation/state/settings_providers.dart';
@@ -146,7 +146,8 @@ class WeightScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  if (stats.count > 0)
+                  if (historyAsync.valueOrNull != null &&
+                      historyAsync.valueOrNull!.isNotEmpty)
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
@@ -157,7 +158,7 @@ class WeightScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        '${PersianDigits.format(stats.count)} ثبت',
+                        '${PersianDigits.format(historyAsync.valueOrNull!.length)} ثبت',
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -308,7 +309,7 @@ class WeightScreen extends ConsumerWidget {
                 : 'کلیک برای تعیین',
             icon: Icons.flag_rounded,
             iconColor: Colors.teal,
-            onTap: () => GoalsEditorDialog.show(context, settings),
+            onTap: () => ProfileEditorDialog.show(context, settings),
           ),
         ),
         const SizedBox(width: 6),
@@ -448,12 +449,12 @@ class WeightScreen extends ConsumerWidget {
         ),
         leading: CircleAvatar(
           backgroundColor:
-              AppColors.primaryContainerLight.withValues(alpha: 0.5),
+              AppColors.primaryContainerLight.withValues(alpha: 0.7),
           radius: 18,
           child: const Icon(
             Icons.scale_rounded,
             size: 18,
-            color: AppColors.primaryLight,
+            color: AppColors.primaryDark,
           ),
         ),
         title: Row(
@@ -466,15 +467,19 @@ class WeightScreen extends ConsumerWidget {
             ),
             if (item.note != null && item.note!.isNotEmpty) ...[
               const SizedBox(width: AppDimensions.sm),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  item.note!,
-                  style: theme.textTheme.bodySmall?.copyWith(fontSize: 10),
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    item.note!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 10),
+                  ),
                 ),
               ),
             ],

@@ -18,11 +18,16 @@ class WeightRepository {
     );
   }
 
-  /// Calculates the ISO start date string for a given filter.
+  /// Calculates the ISO start date string for an inclusive N-day filter.
   String? _getStartDateIso(WeightPeriodFilter filter) {
     if (filter.days == null) return null;
-    final cutoff = DateTime.now().subtract(Duration(days: filter.days!));
-    return cutoff.toIso8601String().substring(0, 10);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final cutoff = DateTime(today.year, today.month, today.day - (filter.days! - 1));
+    final y = cutoff.year.toString().padLeft(4, '0');
+    final m = cutoff.month.toString().padLeft(2, '0');
+    final d = cutoff.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
   }
 
   /// Watches all weight entries sorted chronologically (ascending date) for charts.
@@ -80,35 +85,46 @@ class WeightRepository {
     return rows.map(_mapRowToEntity).toList();
   }
 
-  /// Upserts a weight entry for a given ISO date.
-  /// If an entry already exists for that date, updates its weight and note.
+  /// Upserts a weight entry for a given ISO date atomically.
+  /// If duplicate entries ever exist for the same date, updates the newest
+  /// and removes stale duplicates.
   Future<int> upsertWeightEntry({
     required String date,
     required double weightKg,
     String? note,
   }) async {
-    final existing = await (db.select(db.weightEntries)
-          ..where((w) => w.date.equals(date)))
-        .getSingleOrNull();
+    return db.transaction(() async {
+      final existingRows = await (db.select(db.weightEntries)
+            ..where((w) => w.date.equals(date))
+            ..orderBy([(w) => OrderingTerm.desc(w.id)]))
+          .get();
 
-    if (existing != null) {
-      await (db.update(db.weightEntries)..where((w) => w.id.equals(existing.id)))
-          .write(
-        WeightEntriesCompanion(
-          weightKg: Value(weightKg),
-          note: Value(note),
-        ),
-      );
-      return existing.id;
-    } else {
-      return await db.into(db.weightEntries).insert(
-            WeightEntriesCompanion.insert(
-              date: date,
-              weightKg: weightKg,
-              note: Value(note),
-            ),
-          );
-    }
+      if (existingRows.isNotEmpty) {
+        final primary = existingRows.first;
+        await (db.update(db.weightEntries)
+              ..where((w) => w.id.equals(primary.id)))
+            .write(
+          WeightEntriesCompanion(
+            weightKg: Value(weightKg),
+            note: Value(note),
+          ),
+        );
+        if (existingRows.length > 1) {
+          final dupIds = existingRows.skip(1).map((r) => r.id).toList();
+          await (db.delete(db.weightEntries)..where((w) => w.id.isIn(dupIds)))
+              .go();
+        }
+        return primary.id;
+      } else {
+        return await db.into(db.weightEntries).insert(
+              WeightEntriesCompanion.insert(
+                date: date,
+                weightKg: weightKg,
+                note: Value(note),
+              ),
+            );
+      }
+    });
   }
 
   /// Deletes a weight entry by its ID.
@@ -169,7 +185,7 @@ class WeightRepository {
     if (entries.length > 1) {
       final latestDate = DateTime.parse(entries.last.date);
       final sevenDaysAgo = latestDate.subtract(const Duration(days: 7));
-      // Look for the closest entry on or before 7 days ago, or the earliest entry within the 7-day window
+      // Look for the closest entry on or before 7 days ago
       WeightEntryEntity? entryNear7Days;
       for (final e in entries.reversed) {
         final d = DateTime.parse(e.date);
