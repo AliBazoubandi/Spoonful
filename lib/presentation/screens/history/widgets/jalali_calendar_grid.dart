@@ -40,7 +40,10 @@ class JalaliCalendarGrid extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
-                  icon: const Icon(Icons.chevron_right_rounded),
+                  icon: const Icon(
+                    Icons.chevron_right_rounded,
+                    textDirection: TextDirection.ltr,
+                  ),
                   tooltip: 'ماه قبل',
                   onPressed: () {
                     final prev = selectedMonth.addMonths(-1);
@@ -97,7 +100,10 @@ class JalaliCalendarGrid extends ConsumerWidget {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.chevron_left_rounded),
+                  icon: const Icon(
+                    Icons.chevron_left_rounded,
+                    textDirection: TextDirection.ltr,
+                  ),
                   tooltip: 'ماه بعد',
                   onPressed: () {
                     final next = selectedMonth.addMonths(1);

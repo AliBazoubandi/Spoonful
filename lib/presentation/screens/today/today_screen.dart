@@ -301,7 +301,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   child: Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.chevron_right_rounded),
+                        icon: const Icon(
+                          Icons.chevron_right_rounded,
+                          textDirection: TextDirection.ltr,
+                        ),
                         tooltip: 'روز قبل',
                         onPressed: _previousDay,
                       ),
@@ -361,7 +364,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.chevron_left_rounded),
+                        icon: const Icon(
+                          Icons.chevron_left_rounded,
+                          textDirection: TextDirection.ltr,
+                        ),
                         tooltip: 'روز بعد',
                         onPressed: _nextDay,
                       ),

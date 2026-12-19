@@ -127,7 +127,10 @@ class _JalaliDatePickerDialogState extends State<JalaliDatePickerDialog> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
-                  icon: const Icon(Icons.chevron_right_rounded),
+                  icon: const Icon(
+                    Icons.chevron_right_rounded,
+                    textDirection: TextDirection.ltr,
+                  ),
                   tooltip: 'ماه قبل',
                   onPressed: canGoPrev ? _previousMonth : null,
                 ),
@@ -138,7 +141,10 @@ class _JalaliDatePickerDialogState extends State<JalaliDatePickerDialog> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.chevron_left_rounded),
+                  icon: const Icon(
+                    Icons.chevron_left_rounded,
+                    textDirection: TextDirection.ltr,
+                  ),
                   tooltip: 'ماه بعد',
                   onPressed: canGoNext ? _nextMonth : null,
                 ),

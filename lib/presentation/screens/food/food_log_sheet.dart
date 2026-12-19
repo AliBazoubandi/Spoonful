@@ -351,6 +351,7 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
                   label: Text(u.labelFa),
                   selected: isSelected,
                   selectedColor: AppColors.primaryLight,
+                  checkmarkColor: AppColors.primaryDark,
                   onSelected: (selected) {
                     if (selected && _selectedUnitType != u) {
                       setState(() {

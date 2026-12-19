@@ -46,7 +46,7 @@ class WeeklyInsightsCard extends ConsumerWidget {
                     const SizedBox(width: AppDimensions.xs),
                     Expanded(
                       child: Text(
-                        'بینش ۷ روز گذشته',
+                        'آنالیز ۷ روز گذشته',
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),

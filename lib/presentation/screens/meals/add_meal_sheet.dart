@@ -240,6 +240,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                             });
                           },
                           selectedColor: AppColors.primaryLight,
+                          checkmarkColor: AppColors.primaryDark,
                           labelStyle: TextStyle(
                             color: isSelected
                                 ? AppColors.primaryDark
