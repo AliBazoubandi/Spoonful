@@ -53,25 +53,64 @@ class FoodLogSheet extends ConsumerStatefulWidget {
 
 class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
   late FoodUnitType _selectedUnitType;
-  late double _quantity;
+  late List<FoodUnitType> _availableUnits;
+  double? _parsedQuantity;
   late final TextEditingController _quantityController;
   bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    final item = widget.existingItem;
-    if (item != null) {
-      _quantity = item.quantity;
-      _selectedUnitType = item.parsedUnitType ?? widget.food.food.defaultUnitType;
-    } else {
-      _quantity = 1.0;
-      _selectedUnitType = widget.food.food.defaultUnitType;
+    _initUnitAndQuantity();
+    _quantityController = TextEditingController(
+      text: _parsedQuantity != null
+          ? PersianDigits.formatQuantity(_parsedQuantity!)
+          : '',
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant FoodLogSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.food.food.id != widget.food.food.id ||
+        oldWidget.existingItem?.id != widget.existingItem?.id) {
+      _initUnitAndQuantity();
+      _quantityController.text = _parsedQuantity != null
+          ? PersianDigits.formatQuantity(_parsedQuantity!)
+          : '';
+    }
+  }
+
+  void _initUnitAndQuantity() {
+    final available = <FoodUnitType>{};
+    if (widget.food.food.nutritionBasis == NutritionBasis.per100g) {
+      available.add(FoodUnitType.gram);
+    }
+    for (final u in widget.food.units) {
+      available.add(u.unitType);
+    }
+    if (available.isEmpty) {
+      available.add(widget.food.food.defaultUnitType);
     }
 
-    _quantityController = TextEditingController(
-      text: PersianDigits.formatQuantity(_quantity),
-    );
+    final item = widget.existingItem;
+    if (item != null) {
+      _parsedQuantity = item.quantity > 0 ? item.quantity : null;
+      final existingUnit = item.parsedUnitType;
+      if (existingUnit != null) {
+        available.add(existingUnit);
+        _selectedUnitType = existingUnit;
+      } else {
+        _selectedUnitType = available.first;
+      }
+    } else {
+      _selectedUnitType = available.contains(widget.food.food.defaultUnitType)
+          ? widget.food.food.defaultUnitType
+          : available.first;
+      _parsedQuantity = _selectedUnitType == FoodUnitType.gram ? 100.0 : 1.0;
+    }
+
+    _availableUnits = available.toList();
   }
 
   @override
@@ -80,26 +119,30 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
     super.dispose();
   }
 
+  bool get _hasValidQuantity => _parsedQuantity != null && _parsedQuantity! > 0;
+
   void _updateQuantity(double newQty) {
     if (newQty <= 0) return;
     final rounded = (newQty * 10).round() / 10.0;
     setState(() {
-      _quantity = rounded;
-      _quantityController.text = PersianDigits.formatQuantity(_quantity);
+      _parsedQuantity = rounded;
+      _quantityController.text = PersianDigits.formatQuantity(rounded);
     });
   }
 
   void _onTextChanged(String text) {
     final parsed = PersianDigits.parsePersianDouble(text);
-    if (parsed != null && parsed > 0) {
-      setState(() {
-        _quantity = parsed;
-      });
-    }
+    setState(() {
+      _parsedQuantity = (parsed != null && parsed > 0) ? parsed : null;
+    });
   }
 
   Future<void> _submit({bool addAnother = false}) async {
-    if (_quantity <= 0) return;
+    final parsed = PersianDigits.parsePersianDouble(_quantityController.text);
+    if (parsed == null || parsed <= 0) {
+      setState(() => _parsedQuantity = null);
+      return;
+    }
 
     setState(() => _isLoading = true);
     final repo = ref.read(mealRepositoryProvider);
@@ -107,14 +150,14 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
     final computed = NutritionCalculator.calculateNutrition(
       food: widget.food,
       unitType: _selectedUnitType,
-      quantity: _quantity,
+      quantity: parsed,
     );
 
     try {
       if (widget.existingItem != null) {
         await repo.updateMealItem(
           itemId: widget.existingItem!.id,
-          quantity: _quantity,
+          quantity: parsed,
           unitType: _selectedUnitType.name,
           grams: computed.grams,
           kcal: computed.kcal,
@@ -127,7 +170,7 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
           mealId: widget.mealId,
           foodId: widget.food.food.id,
           foodNameSnapshot: widget.food.food.nameFa,
-          quantity: _quantity,
+          quantity: parsed,
           unitType: _selectedUnitType.name,
           grams: computed.grams,
           kcal: computed.kcal,
@@ -139,14 +182,18 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
 
       if (mounted) {
         if (addAnother) {
-          // Reset quantity and notify user with quick feedback
+          final nextDefault =
+              _selectedUnitType == FoodUnitType.gram ? 100.0 : 1.0;
+          setState(() {
+            _parsedQuantity = nextDefault;
+            _quantityController.text = PersianDigits.formatQuantity(nextDefault);
+          });
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('«${widget.food.food.nameFa}» ثبت شد.'),
               duration: const Duration(milliseconds: 1500),
             ),
           );
-          Navigator.of(context).pop(false); // Pop sheet, stay on search
         } else {
           Navigator.of(context).pop(true);
         }
@@ -162,28 +209,19 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final isEditing = widget.existingItem != null;
 
-    // Available units: union of configured units and gram (if 100g basis)
-    final availableUnits = <FoodUnitType>{};
-    if (widget.food.food.nutritionBasis == NutritionBasis.per100g) {
-      availableUnits.add(FoodUnitType.gram);
-    }
-    for (final u in widget.food.units) {
-      availableUnits.add(u.unitType);
-    }
-    if (availableUnits.isEmpty) {
-      availableUnits.add(widget.food.food.defaultUnitType);
-    }
-
-    // Ensure selected unit is in available list
-    if (!availableUnits.contains(_selectedUnitType)) {
-      _selectedUnitType = availableUnits.first;
-    }
+    final effectiveQuantity = _parsedQuantity ?? 0.0;
+    final isGramMode = _selectedUnitType == FoodUnitType.gram;
+    final stepLarge = isGramMode ? 10.0 : 1.0;
+    final stepSmall = isGramMode ? 5.0 : 0.5;
+    final presets = isGramMode
+        ? const [50.0, 100.0, 150.0, 200.0, 250.0]
+        : const [0.5, 1.0, 1.5, 2.0, 3.0];
 
     // Live calculation
     final computed = NutritionCalculator.calculateNutrition(
       food: widget.food,
       unitType: _selectedUnitType,
-      quantity: _quantity,
+      quantity: effectiveQuantity,
     );
 
     return Container(
@@ -277,15 +315,25 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
             Wrap(
               spacing: AppDimensions.xs,
               runSpacing: AppDimensions.xs,
-              children: availableUnits.map((u) {
+              children: _availableUnits.map((u) {
                 final isSelected = _selectedUnitType == u;
                 return ChoiceChip(
                   label: Text(u.labelFa),
                   selected: isSelected,
                   selectedColor: AppColors.primaryLight,
                   onSelected: (selected) {
-                    if (selected) {
-                      setState(() => _selectedUnitType = u);
+                    if (selected && _selectedUnitType != u) {
+                      setState(() {
+                        final wasGram = _selectedUnitType == FoodUnitType.gram;
+                        _selectedUnitType = u;
+                        final isNowGram = u == FoodUnitType.gram;
+                        if (wasGram != isNowGram) {
+                          final defaultQty = isNowGram ? 100.0 : 1.0;
+                          _parsedQuantity = defaultQty;
+                          _quantityController.text =
+                              PersianDigits.formatQuantity(defaultQty);
+                        }
+                      });
                     }
                   },
                   labelStyle: TextStyle(
@@ -313,13 +361,13 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
               children: [
                 // Decrement buttons
                 _buildStepButton(
-                  label: '-۱',
-                  onTap: () => _updateQuantity(_quantity - 1.0),
+                  label: '-${PersianDigits.formatQuantity(stepLarge)}',
+                  onTap: () => _updateQuantity(effectiveQuantity - stepLarge),
                 ),
                 const SizedBox(width: AppDimensions.xs),
                 _buildStepButton(
-                  label: '-۰٫۵',
-                  onTap: () => _updateQuantity(_quantity - 0.5),
+                  label: '-${PersianDigits.formatQuantity(stepSmall)}',
+                  onTap: () => _updateQuantity(effectiveQuantity - stepSmall),
                 ),
                 const SizedBox(width: AppDimensions.sm),
 
@@ -347,44 +395,48 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
 
                 // Increment buttons
                 _buildStepButton(
-                  label: '+۰٫۵',
-                  onTap: () => _updateQuantity(_quantity + 0.5),
+                  label: '+${PersianDigits.formatQuantity(stepSmall)}',
+                  onTap: () => _updateQuantity(effectiveQuantity + stepSmall),
                 ),
                 const SizedBox(width: AppDimensions.xs),
                 _buildStepButton(
-                  label: '+۱',
-                  onTap: () => _updateQuantity(_quantity + 1.0),
+                  label: '+${PersianDigits.formatQuantity(stepLarge)}',
+                  onTap: () => _updateQuantity(effectiveQuantity + stepLarge),
                 ),
               ],
             ),
             const SizedBox(height: AppDimensions.sm),
 
-            // Preset Chips (0.5, 1, 1.5, 2, 3)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [0.5, 1.0, 1.5, 2.0, 3.0].map((preset) {
-                final isSelected = (_quantity - preset).abs() < 0.05;
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: ActionChip(
-                    label: Text(PersianDigits.formatQuantity(preset)),
-                    backgroundColor: isSelected
-                        ? AppColors.primaryLight
-                        : (isDark ? AppColors.surfaceSubtleDark : AppColors.surfaceLight),
-                    side: BorderSide(
-                      color: isSelected
-                          ? AppColors.primaryDark
-                          : (isDark ? AppColors.borderDark : AppColors.borderLight),
+            // Preset Chips (gram-aware or unit-aware)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: presets.map((preset) {
+                  final isSelected = _parsedQuantity != null &&
+                      (_parsedQuantity! - preset).abs() < 0.05;
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: ActionChip(
+                      label: Text(PersianDigits.formatQuantity(preset)),
+                      backgroundColor: isSelected
+                          ? AppColors.primaryLight
+                          : (isDark ? AppColors.surfaceSubtleDark : AppColors.surfaceLight),
+                      side: BorderSide(
+                        color: isSelected
+                            ? AppColors.primaryDark
+                            : (isDark ? AppColors.borderDark : AppColors.borderLight),
+                      ),
+                      onPressed: () => _updateQuantity(preset),
+                      labelStyle: TextStyle(
+                        fontSize: 12,
+                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.normal,
+                        color: isSelected ? AppColors.primaryDark : null,
+                      ),
                     ),
-                    onPressed: () => _updateQuantity(preset),
-                    labelStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.normal,
-                      color: isSelected ? AppColors.primaryDark : null,
-                    ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
             const SizedBox(height: AppDimensions.lg),
 
@@ -494,7 +546,7 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
                             context,
                             label: AppStrings.protein,
                             value: computed.protein,
-                            color: const Color(0xFF4A90E2),
+                            color: AppColors.protein,
                           ),
                         ),
                         const SizedBox(width: AppDimensions.xs),
@@ -525,7 +577,7 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
 
             // 4. Action Buttons
             FilledButton(
-              onPressed: _quantity <= 0 || _isLoading ? null : () => _submit(),
+              onPressed: !_hasValidQuantity || _isLoading ? null : () => _submit(),
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(50),
               ),
@@ -545,7 +597,7 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
             if (!isEditing) ...[
               const SizedBox(height: AppDimensions.sm),
               OutlinedButton(
-                onPressed: _quantity <= 0 || _isLoading
+                onPressed: !_hasValidQuantity || _isLoading
                     ? null
                     : () => _submit(addAnother: true),
                 child: const Text(AppStrings.addAnotherItem),

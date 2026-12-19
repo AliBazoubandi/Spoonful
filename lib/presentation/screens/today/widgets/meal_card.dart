@@ -66,11 +66,15 @@ class _MealCardState extends State<MealCard> {
                   Expanded(
                     child: Row(
                       children: [
-                        Text(
-                          meal.title,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
+                        Flexible(
+                          child: Text(
+                            meal.title,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                         if (meal.time != null && meal.time!.isNotEmpty) ...[
                           const SizedBox(width: AppDimensions.xs),

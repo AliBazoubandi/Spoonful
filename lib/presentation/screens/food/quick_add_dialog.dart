@@ -251,7 +251,10 @@ class _QuickAddDialogState extends ConsumerState<QuickAddDialog> {
           child: const Text('انصراف'),
         ),
         FilledButton(
-          onPressed: PersianDigits.parsePersianDouble(_kcalController.text) == null || _isLoading
+          onPressed: () {
+            final parsed = PersianDigits.parsePersianDouble(_kcalController.text);
+            return parsed == null || parsed <= 0 || _isLoading;
+          }()
               ? null
               : _submit,
           child: _isLoading
