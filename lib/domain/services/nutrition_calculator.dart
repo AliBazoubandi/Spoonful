@@ -63,11 +63,15 @@ class NutritionCalculator {
           );
         }
         final factor = grams / defaultGrams;
+        final baseKcal = unitEntity?.kcalPerUnit ?? food.kcalPer100g ?? 0;
+        final baseProtein = unitEntity?.proteinPerUnit ?? food.proteinPer100g ?? 0;
+        final baseCarbs = unitEntity?.carbsPerUnit ?? food.carbsPer100g ?? 0;
+        final baseFat = unitEntity?.fatPerUnit ?? food.fatPer100g ?? 0;
         return NutritionValues(
-          kcal: _round1((unitEntity?.kcalPerUnit ?? 0) * factor),
-          protein: _round1((unitEntity?.proteinPerUnit ?? 0) * factor),
-          carbs: _round1((unitEntity?.carbsPerUnit ?? 0) * factor),
-          fat: _round1((unitEntity?.fatPerUnit ?? 0) * factor),
+          kcal: _round1(baseKcal * factor),
+          protein: _round1(baseProtein * factor),
+          carbs: _round1(baseCarbs * factor),
+          fat: _round1(baseFat * factor),
           grams: grams,
         );
       }
@@ -103,7 +107,25 @@ class NutritionCalculator {
       );
     }
 
-    // 3. Fallback perUnit without overrides
+    // 3. Fallback perUnit without unit-level overrides: use base food fields
+    // (CustomFoodEditorScreen stores per-unit values in the base columns).
+    if (food.nutritionBasis == NutritionBasis.perUnit &&
+        (food.kcalPer100g != null ||
+            food.proteinPer100g != null ||
+            food.carbsPer100g != null ||
+            food.fatPer100g != null)) {
+      final grams =
+          unit?.gramsPerUnit != null ? _round1(unit!.gramsPerUnit! * quantity) : null;
+      return NutritionValues(
+        kcal: _round1((food.kcalPer100g ?? 0) * quantity),
+        protein: _round1((food.proteinPer100g ?? 0) * quantity),
+        carbs: _round1((food.carbsPer100g ?? 0) * quantity),
+        fat: _round1((food.fatPer100g ?? 0) * quantity),
+        grams: grams,
+      );
+    }
+
+    // 4. Missing nutrition information
     return const NutritionValues(
       kcal: 0,
       protein: 0,

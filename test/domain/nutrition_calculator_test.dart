@@ -133,5 +133,78 @@ void main() {
 
       expect(warning, isNull);
     });
+
+    test('Calculates perUnit food without unit-level overrides using base fields', () {
+      final dateItem = FoodEntity(
+        id: 10,
+        nameFa: 'خرما مضافتی',
+        category: FoodCategory.fruits,
+        defaultUnitType: FoodUnitType.piece,
+        nutritionBasis: NutritionBasis.perUnit,
+        kcalPer100g: 220,
+        proteinPer100g: 14,
+        carbsPer100g: 3,
+        fatPer100g: 16,
+        emoji: '🌴',
+        isCustom: true,
+        isFavorite: false,
+        isHidden: false,
+        verified: true,
+        createdAt: DateTime(2026, 1, 1),
+      );
+
+      const pieceUnit = FoodUnitEntity(
+        id: 10,
+        foodId: 10,
+        unitType: FoodUnitType.piece,
+        gramsPerUnit: 80,
+      );
+
+      final one = NutritionCalculator.calculate(
+        food: dateItem,
+        unitType: FoodUnitType.piece,
+        quantity: 1,
+        unitEntity: pieceUnit,
+      );
+      expect(one.warning, isNull);
+      expect(one.kcal, 220.0);
+      expect(one.protein, 14.0);
+      expect(one.carbs, 3.0);
+      expect(one.fat, 16.0);
+      expect(one.grams, 80.0);
+
+      final oneAndHalf = NutritionCalculator.calculate(
+        food: dateItem,
+        unitType: FoodUnitType.piece,
+        quantity: 1.5,
+        unitEntity: pieceUnit,
+      );
+      expect(oneAndHalf.kcal, 330.0);
+      expect(oneAndHalf.grams, 120.0);
+    });
+
+    test('Returns warning when perUnit food has no nutrition values anywhere', () {
+      final emptyFood = FoodEntity(
+        id: 11,
+        nameFa: 'غذای خالی',
+        category: FoodCategory.custom,
+        defaultUnitType: FoodUnitType.piece,
+        nutritionBasis: NutritionBasis.perUnit,
+        emoji: '🥄',
+        isCustom: true,
+        isFavorite: false,
+        isHidden: false,
+        verified: true,
+        createdAt: DateTime(2026, 1, 1),
+      );
+
+      final result = NutritionCalculator.calculate(
+        food: emptyFood,
+        unitType: FoodUnitType.piece,
+        quantity: 1,
+      );
+      expect(result.kcal, 0.0);
+      expect(result.warning, isNotNull);
+    });
   });
 }

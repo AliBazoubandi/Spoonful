@@ -324,11 +324,25 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
     final food = item.food;
 
     // Nutrition summary text
+    final defaultUnit = item.defaultUnit;
+    final displayKcal = food.nutritionBasis == NutritionBasis.perUnit
+        ? (defaultUnit?.kcalPerUnit ?? food.kcalPer100g)
+        : food.kcalPer100g;
+    final displayProtein = food.nutritionBasis == NutritionBasis.perUnit
+        ? (defaultUnit?.proteinPerUnit ?? food.proteinPer100g)
+        : food.proteinPer100g;
+    final displayCarbs = food.nutritionBasis == NutritionBasis.perUnit
+        ? (defaultUnit?.carbsPerUnit ?? food.carbsPer100g)
+        : food.carbsPer100g;
+    final displayFat = food.nutritionBasis == NutritionBasis.perUnit
+        ? (defaultUnit?.fatPerUnit ?? food.fatPer100g)
+        : food.fatPer100g;
+
     String calorieText = '';
     if (food.nutritionBasis == NutritionBasis.per100g) {
-      calorieText = '${PersianDigits.formatCalories(food.kcalPer100g)} کالری در ۱۰۰ گرم';
+      calorieText = '${PersianDigits.formatCalories(displayKcal)} کالری در ۱۰۰ گرم';
     } else {
-      calorieText = '${PersianDigits.formatCalories(food.kcalPer100g)} کالری در هر واحد';
+      calorieText = '${PersianDigits.formatCalories(displayKcal)} کالری در هر ${food.defaultUnitType.labelFa}';
     }
 
     return Card(
@@ -418,7 +432,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                         _buildMacroBadge(
                           context,
                           label: 'پروتئین',
-                          value: PersianDigits.formatMacro(food.proteinPer100g, showUnit: true),
+                          value: PersianDigits.formatMacro(displayProtein, showUnit: true),
                           color: AppColors.protein,
                           bgColor: isDark ? const Color(0xFF2A2842) : AppColors.proteinLight,
                         ),
@@ -426,7 +440,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                         _buildMacroBadge(
                           context,
                           label: 'کربوهیدرات',
-                          value: PersianDigits.formatMacro(food.carbsPer100g, showUnit: true),
+                          value: PersianDigits.formatMacro(displayCarbs, showUnit: true),
                           color: AppColors.carbs,
                           bgColor: isDark ? const Color(0xFF383120) : AppColors.carbsLight,
                         ),
@@ -434,7 +448,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                         _buildMacroBadge(
                           context,
                           label: 'چربی',
-                          value: PersianDigits.formatMacro(food.fatPer100g, showUnit: true),
+                          value: PersianDigits.formatMacro(displayFat, showUnit: true),
                           color: AppColors.fat,
                           bgColor: isDark ? const Color(0xFF3D232A) : AppColors.fatLight,
                         ),

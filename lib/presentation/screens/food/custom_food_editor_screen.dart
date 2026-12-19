@@ -70,7 +70,10 @@ class _CustomFoodEditorScreenState extends ConsumerState<CustomFoodEditorScreen>
     _selectedBasis = initial?.nutritionBasis ?? NutritionBasis.per100g;
 
     if (widget.initialFood != null) {
-      _additionalUnits.addAll(widget.initialFood!.units);
+      _additionalUnits.addAll(
+        widget.initialFood!.units
+            .where((u) => u.unitType != _selectedDefaultUnit),
+      );
     }
 
     _kcalController.addListener(_onMacroInputsChanged);
@@ -140,24 +143,33 @@ class _CustomFoodEditorScreenState extends ConsumerState<CustomFoodEditorScreen>
       createdAt: widget.initialFood?.food.createdAt ?? DateTime.now(),
     );
 
-    // Build units list (ensure default unit is included)
-    final units = List<FoodUnitEntity>.from(_additionalUnits);
-    final hasDefault = units.any((u) => u.unitType == _selectedDefaultUnit);
-    if (!hasDefault) {
-      units.add(
-        FoodUnitEntity(
-          id: 0,
-          foodId: foodEntity.id,
-          unitType: _selectedDefaultUnit,
-          gramsPerUnit: _selectedDefaultUnit == FoodUnitType.gram ? 1.0 : null,
-        ),
-      );
-    }
+    // Build units list (ensure default unit is included without duplicates)
+    final units = _additionalUnits
+        .where((u) => u.unitType != _selectedDefaultUnit)
+        .toList();
+    final existingDefault = widget.initialFood?.units
+        .where((u) => u.unitType == _selectedDefaultUnit)
+        .firstOrNull;
+    units.add(
+      FoodUnitEntity(
+        id: 0,
+        foodId: foodEntity.id,
+        unitType: _selectedDefaultUnit,
+        gramsPerUnit: _selectedDefaultUnit == FoodUnitType.gram
+            ? 1.0
+            : existingDefault?.gramsPerUnit,
+        kcalPerUnit: _selectedBasis == NutritionBasis.perUnit ? kcal : null,
+        proteinPerUnit: _selectedBasis == NutritionBasis.perUnit ? protein : null,
+        carbsPerUnit: _selectedBasis == NutritionBasis.perUnit ? carbs : null,
+        fatPerUnit: _selectedBasis == NutritionBasis.perUnit ? fat : null,
+      ),
+    );
 
     final repo = ref.read(foodRepositoryProvider);
     await repo.saveCustomFood(food: foodEntity, units: units);
 
     ref.invalidate(foodsListProvider);
+    ref.invalidate(customFoodsListProvider);
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -173,18 +185,31 @@ class _CustomFoodEditorScreenState extends ConsumerState<CustomFoodEditorScreen>
     }
   }
 
-  void _showAddUnitDialog() {
-    FoodUnitType newUnitType = FoodUnitType.tablespoon;
+  Future<void> _showAddUnitDialog() async {
+    final existingTypes = {
+      _selectedDefaultUnit,
+      ..._additionalUnits.map((u) => u.unitType),
+    };
+    final availableTypes = FoodUnitType.values
+        .where((u) => !existingTypes.contains(u))
+        .toList();
+    if (availableTypes.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('همه واحدهای مصرف اضافه شده‌اند.')),
+      );
+      return;
+    }
+
+    FoodUnitType newUnitType = availableTypes.first;
     final gramsController = TextEditingController();
 
-    showDialog(
-      context: context,
-      builder: (dialogCtx) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return Directionality(
-              textDirection: TextDirection.rtl,
-              child: AlertDialog(
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogCtx) {
+          return StatefulBuilder(
+            builder: (context, setDialogState) {
+              return AlertDialog(
                 title: const Text('افزودن واحد مصرف'),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -192,7 +217,7 @@ class _CustomFoodEditorScreenState extends ConsumerState<CustomFoodEditorScreen>
                     DropdownButtonFormField<FoodUnitType>(
                       initialValue: newUnitType,
                       decoration: const InputDecoration(labelText: 'نوع واحد'),
-                      items: FoodUnitType.values.map((u) {
+                      items: availableTypes.map((u) {
                         return DropdownMenuItem(
                           value: u,
                           child: Text(u.labelFa),
@@ -224,6 +249,7 @@ class _CustomFoodEditorScreenState extends ConsumerState<CustomFoodEditorScreen>
                     onPressed: () {
                       final grams = PersianDigits.parseDouble(gramsController.text);
                       setState(() {
+                        _additionalUnits.removeWhere((u) => u.unitType == newUnitType);
                         _additionalUnits.add(
                           FoodUnitEntity(
                             id: 0,
@@ -238,12 +264,14 @@ class _CustomFoodEditorScreenState extends ConsumerState<CustomFoodEditorScreen>
                     child: const Text(AppStrings.confirm),
                   ),
                 ],
-              ),
-            );
-          },
-        );
-      },
-    );
+              );
+            },
+          );
+        },
+      );
+    } finally {
+      gramsController.dispose();
+    }
   }
 
   @override

@@ -389,6 +389,40 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
             const SizedBox(height: AppDimensions.lg),
 
             // 3. Live Nutrition Preview Card
+            if (computed.warning != null) ...[
+              Container(
+                padding: const EdgeInsets.all(AppDimensions.sm),
+                margin: const EdgeInsets.only(bottom: AppDimensions.sm),
+                decoration: BoxDecoration(
+                  color: isDark ? const Color(0xFF332A15) : AppColors.hintSoftBg,
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+                  border: Border.all(
+                    color: AppColors.warning.withValues(alpha: 0.5),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.warning_amber_rounded,
+                      size: 18,
+                      color: AppColors.warning,
+                    ),
+                    const SizedBox(width: AppDimensions.xs),
+                    Expanded(
+                      child: Text(
+                        computed.warning!,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: isDark
+                                  ? const Color(0xFFFFD54F)
+                                  : const Color(0xFF8D6E00),
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             Card(
               color: isDark ? AppColors.surfaceSubtleDark : AppColors.primaryLight.withValues(alpha: 0.35),
               shape: RoundedRectangleBorder(
