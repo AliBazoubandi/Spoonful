@@ -2524,29 +2524,29 @@
     },
     {
       "seedKey": "ir_v2_008",
-      "nameFa": "حلیم گندم با گوشت",
-      "category": "khoreshMain",
-      "emoji": "🥣",
-      "defaultUnitType": "servingSpoon",
-      "nutritionBasis": "per100g",
-      "kcalPer100g": 145,
-      "proteinPer100g": 7.0,
-      "carbsPer100g": 18.0,
-      "fatPer100g": 5.0,
+      "nameFa": "ته دیگ سیب زمینی",
+      "category": "riceGrains",
+      "emoji": "🥔",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 120,
+      "proteinPer100g": 1.6,
+      "carbsPer100g": 16.0,
+      "fatPer100g": 5.5,
       "source": "تخمین خانگی",
       "verified": false,
       "units": [
         {
+          "unitType": "piece",
+          "gramsPerUnit": 45,
+          "carbsPerUnit": 16.0,
+          "fatPerUnit": 5.5,
+          "kcalPerUnit": 120,
+          "proteinPerUnit": 1.6
+        },
+        {
           "gramsPerUnit": 1,
           "unitType": "gram"
-        },
-        {
-          "gramsPerUnit": 80,
-          "unitType": "servingSpoon"
-        },
-        {
-          "gramsPerUnit": 250,
-          "unitType": "sizeM"
         }
       ]
     },
@@ -2716,15 +2716,15 @@
     },
     {
       "seedKey": "ir_v2_015",
-      "nameFa": "کباب برگ گوسفندی",
+      "nameFa": "شیشلیک شاندیزی",
       "category": "proteinDairy",
       "emoji": "🥩",
       "defaultUnitType": "sizeM",
       "nutritionBasis": "per100g",
-      "kcalPer100g": 215,
-      "proteinPer100g": 25.0,
+      "kcalPer100g": 240,
+      "proteinPer100g": 22.0,
       "carbsPer100g": 0.5,
-      "fatPer100g": 12.5,
+      "fatPer100g": 16.5,
       "source": "تخمین رستورانی",
       "verified": false,
       "units": [
@@ -2733,7 +2733,7 @@
           "unitType": "gram"
         },
         {
-          "gramsPerUnit": 180,
+          "gramsPerUnit": 220,
           "unitType": "sizeM"
         }
       ]
@@ -2872,25 +2872,25 @@
     },
     {
       "seedKey": "ir_v2_021",
-      "nameFa": "کوکو سبزی",
-      "category": "khoreshMain",
-      "emoji": "🌿",
+      "nameFa": "کیک یزدی",
+      "category": "nutsSweetsDrinks",
+      "emoji": "🧁",
       "defaultUnitType": "piece",
       "nutritionBasis": "perUnit",
-      "kcalPer100g": 120,
-      "proteinPer100g": 4.5,
-      "carbsPer100g": 5.5,
-      "fatPer100g": 9.0,
-      "source": "تخمین خانگی",
+      "kcalPer100g": 195,
+      "proteinPer100g": 3.2,
+      "carbsPer100g": 28.0,
+      "fatPer100g": 7.8,
+      "source": "تخمین قنادی",
       "verified": false,
       "units": [
         {
           "unitType": "piece",
-          "fatPerUnit": 9.0,
-          "carbsPerUnit": 5.5,
-          "kcalPerUnit": 120,
-          "proteinPerUnit": 4.5,
-          "gramsPerUnit": 60
+          "gramsPerUnit": 55,
+          "carbsPerUnit": 28.0,
+          "fatPerUnit": 7.8,
+          "kcalPerUnit": 195,
+          "proteinPerUnit": 3.2
         },
         {
           "gramsPerUnit": 1,
@@ -3380,29 +3380,29 @@
     },
     {
       "seedKey": "ir_v2_040",
-      "nameFa": "عسل طبیعی",
+      "nameFa": "گز اصفهانی",
       "category": "nutsSweetsDrinks",
-      "emoji": "🍯",
-      "defaultUnitType": "teaspoon",
-      "nutritionBasis": "per100g",
-      "kcalPer100g": 304,
-      "proteinPer100g": 0.3,
-      "carbsPer100g": 82.4,
-      "fatPer100g": 0.0,
-      "source": "USDA",
-      "verified": true,
+      "emoji": "🍬",
+      "defaultUnitType": "piece",
+      "nutritionBasis": "perUnit",
+      "kcalPer100g": 95,
+      "proteinPer100g": 1.8,
+      "carbsPer100g": 16.0,
+      "fatPer100g": 2.6,
+      "source": "تخمین قنادی",
+      "verified": false,
       "units": [
+        {
+          "unitType": "piece",
+          "gramsPerUnit": 22,
+          "carbsPerUnit": 16.0,
+          "fatPerUnit": 2.6,
+          "kcalPerUnit": 95,
+          "proteinPerUnit": 1.8
+        },
         {
           "gramsPerUnit": 1,
           "unitType": "gram"
-        },
-        {
-          "gramsPerUnit": 7,
-          "unitType": "teaspoon"
-        },
-        {
-          "gramsPerUnit": 21,
-          "unitType": "tablespoon"
         }
       ]
     },

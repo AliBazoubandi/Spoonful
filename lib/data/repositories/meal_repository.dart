@@ -439,7 +439,7 @@ class MealRepository {
       } else {
         await db.into(db.foodUsage).insert(
               FoodUsageCompanion.insert(
-                foodId: foodId,
+                foodId: Value(foodId),
                 lastQuantity: quantity,
                 lastUnitType: unitType,
                 useCount: const Value(1),

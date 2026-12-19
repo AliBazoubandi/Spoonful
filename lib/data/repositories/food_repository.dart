@@ -169,7 +169,7 @@ class FoodRepository {
   }) async {
     await db.into(db.foodOverrides).insertOnConflictUpdate(
           FoodOverridesCompanion.insert(
-            foodId: foodId,
+            foodId: Value(foodId),
             kcalPer100g: Value(kcalPer100g),
             proteinPer100g: Value(proteinPer100g),
             carbsPer100g: Value(carbsPer100g),

@@ -82,8 +82,9 @@ class PersianNlParser {
     if (cleaned.isEmpty) return const [];
 
     // Split on Persian comma, English comma, newline, "+", or standalone "و"
+    // (preserving "و نیم" / "و نصف" fractional quantities; \b doesn't match Persian chars).
     final parts = cleaned
-        .split(RegExp(r'\s*(?:،|,|\+|\n|\s+و\s+)\s*'))
+        .split(RegExp(r'\s*(?:،|,|\+|\n|\s+و\s+(?!(?:نیم|نصف)(?:\s|$)))\s*'))
         .map((p) => p.trim())
         .where((p) => p.isNotEmpty)
         .toList();

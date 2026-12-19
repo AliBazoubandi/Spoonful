@@ -169,9 +169,15 @@ class BackupRestoreService {
               .map((r) => r['name']?.toString())
               .whereType<String>()
               .toSet();
+          // Abort before Drift runs any migration or modifies PRAGMA user_version.
+          throw const _ProbeComplete();
         },
       );
-      await probeDb.ensureOpen(_ReadOnlyProbeUser());
+      try {
+        await probeDb.ensureOpen(_ReadOnlyProbeUser());
+      } on _ProbeComplete {
+        // Expected: we collected all read-only metadata in setup().
+      }
 
       if (integrity != 'ok') {
         return const BackupValidationResult.invalid(
@@ -352,6 +358,10 @@ class RestoreResult {
   const RestoreResult.failure(this.errorMessage)
       : success = false,
         cancelled = false;
+}
+
+class _ProbeComplete implements Exception {
+  const _ProbeComplete();
 }
 
 class _ReadOnlyProbeUser extends QueryExecutorUser {
