@@ -5,7 +5,10 @@ import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/domain/services/backup_restore_service.dart';
 import 'package:spoonful/presentation/state/food_providers.dart';
+import 'package:spoonful/presentation/state/history_providers.dart';
+import 'package:spoonful/presentation/state/meal_providers.dart';
 import 'package:spoonful/presentation/state/settings_providers.dart';
+import 'package:spoonful/presentation/state/theme_provider.dart';
 import 'package:spoonful/presentation/state/weight_providers.dart';
 
 class BackupRestoreDialog extends ConsumerWidget {
@@ -22,19 +25,31 @@ class BackupRestoreDialog extends ConsumerWidget {
     final db = ref.read(databaseProvider);
     final service = BackupRestoreService(db);
 
-    final result = await service.createBackup();
-    if (context.mounted && result != null) {
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            result == 'shared'
-                ? 'فایل پشتیبان پایگاه داده با موفقیت به اشتراک گذاشته شد.'
-                : 'فایل پشتیبان با موفقیت در مسیر زیر ذخیره شد:\n$result',
+    try {
+      final result = await service.createBackup();
+      if (context.mounted && result != null) {
+        Navigator.of(context).pop();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              result == 'shared'
+                  ? 'فایل پشتیبان پایگاه داده با موفقیت به اشتراک گذاشته شد.'
+                  : 'فایل پشتیبان با موفقیت در مسیر زیر ذخیره شد:\n$result',
+            ),
+            behavior: SnackBarBehavior.floating,
           ),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('خطا در ایجاد فایل پشتیبان: $e'),
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: Colors.red.shade800,
+          ),
+        );
+      }
     }
   }
 
@@ -75,16 +90,28 @@ class BackupRestoreDialog extends ConsumerWidget {
     final result = await service.restoreBackup();
     if (context.mounted) {
       if (result.success) {
-        // Invalidate all reactive providers so UI reloads fresh data
+        // Invalidate database and all reactive providers so UI reloads cleanly
         ref.invalidate(databaseProvider);
+        ref.invalidate(databaseInitProvider);
+        ref.invalidate(foodRepositoryProvider);
+        ref.invalidate(foodsListProvider);
+        ref.invalidate(customFoodsListProvider);
+        ref.invalidate(mealRepositoryProvider);
+        ref.invalidate(mealsForSelectedDateProvider);
+        ref.invalidate(mealTitleSuggestionsProvider);
+        ref.invalidate(historyMonthDaysStreamProvider);
+        ref.invalidate(historySelectedDateMealsProvider);
+        ref.invalidate(settingsRepositoryProvider);
         ref.invalidate(userSettingsStreamProvider);
+        ref.invalidate(themeModeProvider);
+        ref.invalidate(weightRepositoryProvider);
         ref.invalidate(weightEntriesStreamProvider);
         ref.invalidate(weightHistoryStreamProvider);
 
         Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('اطلاعات با موفقیت بازیابی شد. برای اعمال کامل، برنامه را مجدداً باز نمایید.'),
+            content: Text('اطلاعات با موفقیت بازیابی شد.'),
             behavior: SnackBarBehavior.floating,
           ),
         );
