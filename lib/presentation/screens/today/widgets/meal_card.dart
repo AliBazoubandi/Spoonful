@@ -14,6 +14,9 @@ class MealCard extends StatefulWidget {
   final VoidCallback onDeleteMeal;
   final Function(MealItemEntity item) onDeleteItem;
   final Function(MealItemEntity item) onEditItem;
+  final VoidCallback? onSaveTemplate;
+  final VoidCallback? onNlQuickAdd;
+  final Function(MealItemEntity item)? onMoveItem;
 
   const MealCard({
     super.key,
@@ -24,6 +27,9 @@ class MealCard extends StatefulWidget {
     required this.onDeleteMeal,
     required this.onDeleteItem,
     required this.onEditItem,
+    this.onSaveTemplate,
+    this.onNlQuickAdd,
+    this.onMoveItem,
   });
 
   @override
@@ -143,9 +149,26 @@ class _MealCardState extends State<MealCard> {
                         case 'quick_add':
                           widget.onQuickAdd();
                           break;
+                        case 'nl_add':
+                          widget.onNlQuickAdd?.call();
+                          break;
+                        case 'save_template':
+                          widget.onSaveTemplate?.call();
+                          break;
                       }
                     },
                     itemBuilder: (context) => [
+                      if (widget.onNlQuickAdd != null)
+                        const PopupMenuItem(
+                          value: 'nl_add',
+                          child: Row(
+                            children: [
+                              Icon(Icons.auto_fix_high_rounded, size: 18, color: AppColors.primary),
+                              SizedBox(width: 8),
+                              Text('ثبت متنی سریع'),
+                            ],
+                          ),
+                        ),
                       PopupMenuItem(
                         value: 'quick_add',
                         child: Row(
@@ -156,6 +179,17 @@ class _MealCardState extends State<MealCard> {
                           ],
                         ),
                       ),
+                      if (widget.onSaveTemplate != null && meal.items.isNotEmpty)
+                        const PopupMenuItem(
+                          value: 'save_template',
+                          child: Row(
+                            children: [
+                              Icon(Icons.bookmark_add_outlined, size: 18),
+                              SizedBox(width: 8),
+                              Text('ذخیره به عنوان الگو'),
+                            ],
+                          ),
+                        ),
                       const PopupMenuItem(
                         value: 'rename',
                         child: Row(
@@ -330,6 +364,13 @@ class _MealCardState extends State<MealCard> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (widget.onMoveItem != null)
+                    IconButton(
+                      icon: const Icon(Icons.drive_file_move_outlined, size: 18),
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'انتقال به وعده دیگر',
+                      onPressed: () => widget.onMoveItem!(item),
+                    ),
                   IconButton(
                     icon: const Icon(Icons.edit_outlined, size: 18),
                     visualDensity: VisualDensity.compact,

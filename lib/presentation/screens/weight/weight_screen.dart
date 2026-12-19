@@ -8,6 +8,7 @@ import 'package:spoonful/domain/models/settings_models.dart';
 import 'package:spoonful/domain/models/weight_models.dart';
 import 'package:spoonful/presentation/screens/settings/widgets/profile_editor_dialog.dart';
 import 'package:spoonful/presentation/screens/weight/widgets/add_weight_sheet.dart';
+import 'package:spoonful/presentation/screens/weight/widgets/body_measurements_sheet.dart';
 import 'package:spoonful/presentation/screens/weight/widgets/weight_chart_card.dart';
 import 'package:spoonful/presentation/state/settings_providers.dart';
 import 'package:spoonful/presentation/state/weight_providers.dart';
@@ -29,6 +30,11 @@ class WeightScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text(AppStrings.weightTracking),
         actions: [
+          IconButton(
+            tooltip: 'اندازه‌گیری سایز بدن',
+            icon: const Icon(Icons.straighten_rounded),
+            onPressed: () => BodyMeasurementsSheet.show(context),
+          ),
           IconButton(
             tooltip: AppStrings.addWeight,
             icon: const Icon(Icons.add_rounded),

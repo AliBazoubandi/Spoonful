@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/utils/jalali_utils.dart';
 import 'package:spoonful/core/utils/persian_digits.dart';
+import 'package:spoonful/domain/models/insights_models.dart';
 import 'package:spoonful/domain/models/weight_models.dart';
 import 'package:spoonful/presentation/screens/weight/widgets/add_weight_sheet.dart';
 
@@ -97,6 +98,11 @@ class WeightChartCard extends StatelessWidget {
     final spots = List.generate(
       entries.length,
       (index) => FlSpot(xValues[index], entries[index].weightKg),
+    );
+    final emaValues = WeightTrendHelper.computeEma(entries);
+    final emaSpots = List.generate(
+      entries.length,
+      (index) => FlSpot(xValues[index], emaValues[index]),
     );
     final maxXValue = xValues.last;
     final xInterval = maxXValue > 0
@@ -304,6 +310,16 @@ class WeightChartCard extends StatelessWidget {
                     ),
                   ),
                   lineBarsData: [
+                    if (entries.length >= 3)
+                      LineChartBarData(
+                        spots: emaSpots,
+                        isCurved: true,
+                        curveSmoothness: 0.4,
+                        color: Colors.teal.withValues(alpha: 0.75),
+                        barWidth: 2,
+                        dashArray: const [6, 4],
+                        dotData: const FlDotData(show: false),
+                      ),
                     LineChartBarData(
                       spots: spots,
                       isCurved: entries.length > 2,

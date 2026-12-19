@@ -5,6 +5,7 @@ import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/presentation/screens/history/widgets/day_detail_card.dart';
 import 'package:spoonful/presentation/screens/history/widgets/jalali_calendar_grid.dart';
+import 'package:spoonful/presentation/screens/history/widgets/weekly_insights_card.dart';
 import 'package:spoonful/presentation/state/history_providers.dart';
 
 class HistoryScreen extends ConsumerWidget {
@@ -30,7 +31,11 @@ class HistoryScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Monthly Overview Stats Card
+              // 1. Weekly Insights Card (F-09)
+              const WeeklyInsightsCard(),
+              const SizedBox(height: AppDimensions.md),
+
+              // 2. Monthly Overview Stats Card
               Card(
                 elevation: 0,
                 shape: RoundedRectangleBorder(

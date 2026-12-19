@@ -5,6 +5,7 @@ import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/utils/persian_digits.dart';
 import 'package:spoonful/domain/models/meal_models.dart';
+import 'package:spoonful/presentation/state/feature_providers.dart';
 import 'package:spoonful/presentation/state/meal_providers.dart';
 
 /// Modal bottom sheet for adding a new meal or renaming an existing one.
@@ -52,7 +53,19 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     _titleController = TextEditingController(
       text: widget.existingMeal?.title ?? '',
     );
-    _selectedTime = TimeOfDay.now();
+    final existingTime = widget.existingMeal?.time;
+    if (existingTime != null && existingTime.contains(':')) {
+      final parts = existingTime.split(':');
+      final h = int.tryParse(parts[0]);
+      final m = int.tryParse(parts[1]);
+      if (h != null && m != null && h >= 0 && h < 24 && m >= 0 && m < 60) {
+        _selectedTime = TimeOfDay(hour: h, minute: m);
+      } else {
+        _selectedTime = TimeOfDay.now();
+      }
+    } else {
+      _selectedTime = TimeOfDay.now();
+    }
   }
 
   @override
@@ -91,11 +104,15 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     final repo = ref.read(mealRepositoryProvider);
 
     try {
+      final timeStr = _formatTimeOfDay(_selectedTime);
       if (widget.existingMeal != null) {
-        await repo.updateMealTitle(widget.existingMeal!.id, title);
+        await repo.updateMeal(
+          mealId: widget.existingMeal!.id,
+          title: title,
+          time: timeStr,
+        );
         if (mounted) Navigator.of(context).pop(widget.existingMeal!.id);
       } else {
-        final timeStr = _formatTimeOfDay(_selectedTime);
         final mealId = await repo.createMeal(
           date: widget.dateIso,
           title: title,
@@ -242,38 +259,86 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
               error: (_, __) => const SizedBox.shrink(),
             ),
 
-            // Time Picker Row (only for new meals)
-            if (!isEditing) ...[
-              InkWell(
-                onTap: _pickTime,
-                borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppDimensions.md,
-                    vertical: AppDimensions.sm,
+            // Saved Meal Templates Section (F-03, create mode)
+            if (!isEditing)
+              ref.watch(mealTemplatesStreamProvider).when(
+                    data: (templates) {
+                      if (templates.isEmpty) return const SizedBox.shrink();
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'الگوهای ذخیره‌شده:',
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                          const SizedBox(height: AppDimensions.xs),
+                          Wrap(
+                            spacing: AppDimensions.xs,
+                            runSpacing: AppDimensions.xs,
+                            children: templates.map((t) {
+                              return InputChip(
+                                avatar: const Icon(Icons.bookmark_rounded, size: 16),
+                                label: Text('${t.name} (${t.formattedTotalKcal})'),
+                                onPressed: () async {
+                                  final mealId = await ref
+                                      .read(templateRepositoryProvider)
+                                      .applyTemplateToDate(
+                                        template: t,
+                                        dateIso: widget.dateIso,
+                                        time: _formatTimeOfDay(_selectedTime),
+                                      );
+                                  if (context.mounted) {
+                                    Navigator.of(context).pop(mealId);
+                                  }
+                                },
+                                onDeleted: () {
+                                  ref
+                                      .read(templateRepositoryProvider)
+                                      .deleteTemplate(t.id);
+                                },
+                              );
+                            }).toList(),
+                          ),
+                          const SizedBox(height: AppDimensions.md),
+                        ],
+                      );
+                    },
+                    loading: () => const SizedBox.shrink(),
+                    error: (_, __) => const SizedBox.shrink(),
                   ),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: isDark ? AppColors.borderDark : AppColors.borderLight,
+
+            // Time Picker Row (available for both create and edit)
+            InkWell(
+              onTap: _pickTime,
+              borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimensions.md,
+                  vertical: AppDimensions.sm,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                  ),
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.access_time_rounded, size: 20),
+                    const SizedBox(width: AppDimensions.sm),
+                    Text(
+                      'زمان وعده: ${PersianDigits.toPersian(_formatTimeOfDay(_selectedTime))}',
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.access_time_rounded, size: 20),
-                      const SizedBox(width: AppDimensions.sm),
-                      Text(
-                        'زمان وعده: ${PersianDigits.toPersian(_formatTimeOfDay(_selectedTime))}',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const Spacer(),
-                      const Icon(Icons.chevron_left_rounded, size: 20),
-                    ],
-                  ),
+                    const Spacer(),
+                    const Icon(Icons.chevron_left_rounded, size: 20),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppDimensions.lg),
-            ],
+            ),
+            const SizedBox(height: AppDimensions.lg),
 
             // Submit Button
             FilledButton(

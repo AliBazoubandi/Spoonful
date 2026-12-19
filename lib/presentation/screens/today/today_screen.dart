@@ -7,11 +7,14 @@ import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/utils/jalali_utils.dart';
 import 'package:spoonful/domain/models/meal_models.dart';
 import 'package:spoonful/presentation/screens/food/food_log_sheet.dart';
+import 'package:spoonful/presentation/screens/food/persian_nl_quick_add_sheet.dart';
 import 'package:spoonful/presentation/screens/food/quick_add_dialog.dart';
 import 'package:spoonful/presentation/screens/meals/add_meal_sheet.dart';
 import 'package:spoonful/presentation/screens/settings/widgets/goals_editor_dialog.dart';
 import 'package:spoonful/presentation/screens/today/widgets/goals_summary_card.dart';
 import 'package:spoonful/presentation/screens/today/widgets/meal_card.dart';
+import 'package:spoonful/presentation/screens/today/widgets/water_card.dart';
+import 'package:spoonful/presentation/state/feature_providers.dart';
 import 'package:spoonful/presentation/state/food_providers.dart';
 import 'package:spoonful/presentation/state/meal_providers.dart';
 import 'package:spoonful/presentation/state/settings_providers.dart';
@@ -44,6 +47,98 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   Future<void> _openAddMeal() async {
     final isoDate = ref.read(selectedIsoDateProvider);
     await AddMealSheet.show(context, dateIso: isoDate);
+  }
+
+  Future<void> _repeatYesterday() async {
+    final selected = ref.read(selectedDateProvider);
+    final sourceIso = JalaliUtils.toIsoDateFromJalali(selected.addDays(-1));
+    final targetIso = JalaliUtils.toIsoDateFromJalali(selected);
+    final count = await ref.read(mealRepositoryProvider).copyMealsFromDate(
+          sourceIso: sourceIso,
+          targetIso: targetIso,
+        );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          count > 0
+              ? 'وعده‌های روز قبل کپی شدند.'
+              : 'در روز قبل وعده‌ای برای کپی وجود ندارد.',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _saveMealAsTemplate(MealEntity meal) async {
+    await ref.read(templateRepositoryProvider).saveMealAsTemplate(
+          name: meal.title,
+          items: meal.items,
+        );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('الگوی «${meal.title}» ذخیره شد.')),
+    );
+  }
+
+  Future<void> _moveItemToAnotherMeal(
+    MealEntity currentMeal,
+    MealItemEntity item,
+    List<MealEntity> allMeals,
+  ) async {
+    final others = allMeals.where((m) => m.id != currentMeal.id).toList();
+    if (others.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('وعده دیگری در این روز وجود ندارد.')),
+      );
+      return;
+    }
+
+    final targetId = await showModalBottomSheet<int>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(AppDimensions.md),
+              child: Text(
+                'انتقال «${item.foodNameSnapshot}» به:',
+                style: Theme.of(ctx).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+            ),
+            ...others.map(
+              (m) => ListTile(
+                leading: const Icon(Icons.restaurant_menu_rounded),
+                title: Text(m.title),
+                onTap: () => Navigator.of(ctx).pop(m.id),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (targetId != null) {
+      final repo = ref.read(mealRepositoryProvider);
+      await repo.moveMealItem(itemId: item.id, targetMealId: targetId);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('«${item.foodNameSnapshot}» منتقل شد.'),
+            action: SnackBarAction(
+              label: AppStrings.undo,
+              onPressed: () => repo.moveMealItem(
+                itemId: item.id,
+                targetMealId: currentMeal.id,
+              ),
+            ),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> _deleteMeal(MealEntity meal) async {
@@ -286,7 +381,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               ),
               const SizedBox(height: AppDimensions.md),
 
-              // 2.5 Mascot Companion Card
+              // 2.5 Water / Hydration Tracker Card (F-10)
+              const WaterCard(),
+              const SizedBox(height: AppDimensions.md),
+
+              // 2.6 Mascot Companion Card
               MascotCompanionCard(
                 totals: totals,
                 settings: settings,
@@ -294,15 +393,26 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               ),
               const SizedBox(height: AppDimensions.lg),
 
-              // 3. Meals List
+              // 3. Meals List (drag-to-reorder enabled)
               mealsAsync.when(
                 data: (meals) {
                   if (meals.isEmpty) {
                     return _buildEmptyState(context, isDark);
                   }
 
-                  return Column(
-                    children: meals.map((meal) {
+                  return ReorderableListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    buildDefaultDragHandles: true,
+                    itemCount: meals.length,
+                    onReorderItem: (oldIndex, newIndex) {
+                      final ids = meals.map((m) => m.id).toList();
+                      final moved = ids.removeAt(oldIndex);
+                      ids.insert(newIndex, moved);
+                      ref.read(mealRepositoryProvider).reorderMeals(ids);
+                    },
+                    itemBuilder: (context, index) {
+                      final meal = meals[index];
                       return MealCard(
                         key: ValueKey(meal.id),
                         meal: meal,
@@ -322,6 +432,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                             mealTitle: meal.title,
                           );
                         },
+                        onNlQuickAdd: () {
+                          PersianNlQuickAddSheet.show(
+                            context,
+                            mealId: meal.id,
+                            mealTitle: meal.title,
+                          );
+                        },
+                        onSaveTemplate: () => _saveMealAsTemplate(meal),
+                        onMoveItem: (item) =>
+                            _moveItemToAnotherMeal(meal, item, meals),
                         onRename: () {
                           AddMealSheet.show(
                             context,
@@ -333,7 +453,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                         onDeleteItem: (item) => _deleteItem(item),
                         onEditItem: (item) => _editItem(meal, item),
                       );
-                    }).toList(),
+                    },
                   );
                 },
                 loading: () => const Padding(
@@ -402,6 +522,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               onPressed: _openAddMeal,
               icon: const Icon(Icons.add_rounded),
               label: const Text('افزودن اولین وعده'),
+            ),
+            const SizedBox(height: AppDimensions.xs),
+            OutlinedButton.icon(
+              onPressed: _repeatYesterday,
+              icon: const Icon(Icons.copy_all_rounded),
+              label: const Text('کپی وعده‌ها از دیروز'),
             ),
           ],
         ),

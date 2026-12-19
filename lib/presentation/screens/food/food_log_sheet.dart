@@ -7,7 +7,9 @@ import 'package:spoonful/core/utils/persian_digits.dart';
 import 'package:spoonful/domain/models/food_models.dart';
 import 'package:spoonful/domain/models/meal_models.dart';
 import 'package:spoonful/domain/services/nutrition_calculator.dart';
+import 'package:spoonful/presentation/state/food_providers.dart';
 import 'package:spoonful/presentation/state/meal_providers.dart';
+import 'package:spoonful/presentation/state/settings_providers.dart';
 
 /// Interactive modal sheet for configuring quantity, unit, and logging a food item.
 class FoodLogSheet extends ConsumerStatefulWidget {
@@ -104,13 +106,41 @@ class _FoodLogSheetState extends ConsumerState<FoodLogSheet> {
         _selectedUnitType = available.first;
       }
     } else {
-      _selectedUnitType = available.contains(widget.food.food.defaultUnitType)
-          ? widget.food.food.defaultUnitType
-          : available.first;
+      // Wire user's defaultSpoonKind preference when food supports that spoon unit
+      final preferredSpoon = FoodUnitType.tryFromString(
+        ref.read(userSettingsProvider).defaultSpoonKind,
+      );
+      if (preferredSpoon != null &&
+          preferredSpoon.isSpoon &&
+          available.contains(preferredSpoon)) {
+        _selectedUnitType = preferredSpoon;
+      } else {
+        _selectedUnitType = available.contains(widget.food.food.defaultUnitType)
+            ? widget.food.food.defaultUnitType
+            : available.first;
+      }
       _parsedQuantity = _selectedUnitType == FoodUnitType.gram ? 100.0 : 1.0;
+      _loadLastUsageIfAny(available);
     }
 
     _availableUnits = available.toList();
+  }
+
+  Future<void> _loadLastUsageIfAny(Set<FoodUnitType> available) async {
+    try {
+      final usage = await ref
+          .read(foodRepositoryProvider)
+          .getFoodUsage(widget.food.food.id);
+      if (!mounted || usage == null || widget.existingItem != null) return;
+      if (available.contains(usage.lastUnitType) && usage.lastQuantity > 0) {
+        setState(() {
+          _selectedUnitType = usage.lastUnitType;
+          _parsedQuantity = usage.lastQuantity;
+          _quantityController.text =
+              PersianDigits.formatQuantity(usage.lastQuantity);
+        });
+      }
+    } catch (_) {}
   }
 
   @override

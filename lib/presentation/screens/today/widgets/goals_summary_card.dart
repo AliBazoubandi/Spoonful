@@ -4,6 +4,7 @@ import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/domain/models/meal_models.dart';
 import 'package:spoonful/domain/models/settings_models.dart';
+import 'package:spoonful/presentation/screens/onboarding/tdee_calculator_screen.dart';
 import 'package:spoonful/presentation/widgets/calorie_ring.dart';
 import 'package:spoonful/presentation/widgets/macro_progress_bar.dart';
 
@@ -215,8 +216,14 @@ class GoalsSummaryCard extends StatelessWidget {
             ),
             const SizedBox(height: AppDimensions.md),
             FilledButton.icon(
+              onPressed: () => TdeeCalculatorScreen.show(context),
+              icon: const Icon(Icons.calculate_rounded, size: 18),
+              label: const Text('محاسبه هوشمند کالری (TDEE)'),
+            ),
+            const SizedBox(height: AppDimensions.xs),
+            TextButton.icon(
               onPressed: onOpenGoalsEditor,
-              icon: const Icon(Icons.flag_rounded, size: 18),
+              icon: const Icon(Icons.flag_rounded, size: 16),
               label: const Text(AppStrings.setGoalButton),
             ),
           ],

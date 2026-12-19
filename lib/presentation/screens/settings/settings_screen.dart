@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spoonful/core/constants/app_colors.dart';
+import 'package:spoonful/core/constants/app_constants.dart';
 import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/utils/persian_digits.dart';
 import 'package:spoonful/domain/models/settings_models.dart';
+import 'package:spoonful/presentation/screens/onboarding/tdee_calculator_screen.dart';
 import 'package:spoonful/presentation/screens/settings/widgets/ai_export_dialog.dart';
 import 'package:spoonful/presentation/screens/settings/widgets/backup_restore_dialog.dart';
 import 'package:spoonful/presentation/screens/settings/widgets/goals_editor_dialog.dart';
@@ -108,6 +110,24 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: AppDimensions.md),
+
+          // 1.5 TDEE Smart Goal Calculator (F-01)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.calculate_rounded, color: AppColors.primary),
+              title: const Text(
+                'محاسبه‌گر هوشمند کالری (TDEE)',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text(
+                'محاسبه علمی کالری و ماکرو بر اساس قد، وزن، سن و فعالیت',
+                style: TextStyle(fontSize: 12),
+              ),
+              trailing: const Icon(Icons.chevron_left_rounded),
+              onTap: () => TdeeCalculatorScreen.show(context),
             ),
           ),
           const SizedBox(height: AppDimensions.md),
@@ -239,6 +259,26 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: AppDimensions.md),
+
+          // 5.5 Local Reminders Preferences (F-11, opt-in)
+          Card(
+            child: SwitchListTile(
+              secondary: const Icon(Icons.notifications_outlined, color: AppColors.primary),
+              title: const Text(
+                'یادآوری ملایم ثبت وعده',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                'ذخیره زمان‌های یادآوری (${PersianDigits.toPersian(settings.reminderTime1)} و ${PersianDigits.toPersian(settings.reminderTime2)}) — بدون فشار یا سرزنش',
+                style: const TextStyle(fontSize: 12),
+              ),
+              value: settings.remindersEnabled,
+              onChanged: (enabled) {
+                ref.read(settingsRepositoryProvider).updateReminders(enabled: enabled);
+              },
             ),
           ),
           const SizedBox(height: AppDimensions.md),
@@ -409,7 +449,7 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(width: AppDimensions.md),
                       Text(
-                        '${AppStrings.appName} — نسخه ۱٫۰',
+                        '${AppStrings.appName} — نسخه ${PersianDigits.toPersian(AppConstants.appVersion)}',
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),

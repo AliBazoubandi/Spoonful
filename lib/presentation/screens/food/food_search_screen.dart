@@ -7,7 +7,11 @@ import 'package:spoonful/core/constants/app_dimensions.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
 import 'package:spoonful/core/utils/persian_digits.dart';
 import 'package:spoonful/domain/models/food_models.dart';
+import 'package:spoonful/domain/services/nutrition_calculator.dart';
+import 'package:spoonful/presentation/screens/food/barcode_lookup_dialog.dart';
 import 'package:spoonful/presentation/screens/food/food_log_sheet.dart';
+import 'package:spoonful/presentation/screens/food/food_override_dialog.dart';
+import 'package:spoonful/presentation/screens/food/persian_nl_quick_add_sheet.dart';
 import 'package:spoonful/presentation/screens/food/quick_add_dialog.dart';
 import 'package:spoonful/presentation/screens/meals/add_meal_sheet.dart';
 import 'package:spoonful/presentation/state/food_providers.dart';
@@ -29,7 +33,71 @@ class FoodSearchScreen extends ConsumerStatefulWidget {
 
 class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final Map<int, FoodWithUnits> _tray = {};
   Timer? _debounce;
+  bool _committingTray = false;
+
+  Future<void> _commitTray() async {
+    if (_tray.isEmpty || widget.mealId == null) return;
+    setState(() => _committingTray = true);
+    try {
+      final batch = <({
+        int? foodId,
+        String foodNameSnapshot,
+        double quantity,
+        String unitType,
+        double? grams,
+        double kcal,
+        double protein,
+        double carbs,
+        double fat,
+      })>[];
+      final foodRepo = ref.read(foodRepositoryProvider);
+      for (final item in _tray.values) {
+        final usage = await foodRepo.getFoodUsage(item.food.id);
+        final unit = usage?.lastUnitType ?? item.food.defaultUnitType;
+        final qty = usage != null && usage.lastQuantity > 0
+            ? usage.lastQuantity
+            : (unit == FoodUnitType.gram ? 100.0 : 1.0);
+        final calc = NutritionCalculator.calculateNutrition(
+          food: item,
+          unitType: unit,
+          quantity: qty,
+        );
+        batch.add((
+          foodId: item.food.id,
+          foodNameSnapshot: item.food.nameFa,
+          quantity: qty,
+          unitType: unit.name,
+          grams: calc.grams,
+          kcal: calc.kcal,
+          protein: calc.protein,
+          carbs: calc.carbs,
+          fat: calc.fat,
+        ));
+      }
+
+      await ref.read(mealRepositoryProvider).addMealItemsBatch(
+            mealId: widget.mealId!,
+            items: batch,
+          );
+      ref.invalidate(recentFoodsProvider);
+      if (mounted) {
+        final count = batch.length;
+        setState(() => _tray.clear());
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${PersianDigits.toPersian(count)} خوراکی در «${widget.mealTitle ?? "وعده"}» ثبت شد.',
+            ),
+          ),
+        );
+        Navigator.of(context).pop(true);
+      }
+    } finally {
+      if (mounted) setState(() => _committingTray = false);
+    }
+  }
 
   @override
   void initState() {
@@ -169,7 +237,43 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
               : 'بانک خوراکی‌ها',
         ),
         actions: [
-          if (widget.mealId != null)
+          IconButton(
+            tooltip: 'جستجوی بارکد (آفلاین)',
+            icon: const Icon(Icons.qr_code_2_rounded),
+            onPressed: () async {
+              final found = await BarcodeLookupDialog.show(context);
+              if (found != null && context.mounted) {
+                if (widget.mealId != null) {
+                  final logged = await FoodLogSheet.show(
+                    context,
+                    food: found,
+                    mealId: widget.mealId!,
+                    mealTitle: widget.mealTitle ?? 'وعده',
+                  );
+                  if (logged == true && context.mounted) {
+                    Navigator.of(context).pop();
+                  }
+                } else {
+                  await _selectOrCreateMealAndLog(context, found);
+                }
+              }
+            },
+          ),
+          if (widget.mealId != null) ...[
+            IconButton(
+              tooltip: 'ثبت متنی سریع',
+              icon: const Icon(Icons.auto_fix_high_rounded),
+              onPressed: () async {
+                final added = await PersianNlQuickAddSheet.show(
+                  context,
+                  mealId: widget.mealId!,
+                  mealTitle: widget.mealTitle ?? 'وعده',
+                );
+                if (added == true && context.mounted) {
+                  Navigator.of(context).pop();
+                }
+              },
+            ),
             IconButton(
               tooltip: AppStrings.quickAdd,
               icon: Icon(Icons.flash_on_rounded, color: AppColors.accentSaffron),
@@ -184,6 +288,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                 }
               },
             ),
+          ],
           IconButton(
             tooltip: AppStrings.addCustomFood,
             icon: const Icon(Icons.add_circle_outline_rounded),
@@ -272,10 +377,85 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                     ),
                   );
                 }),
+                // Hidden foods toggle chip (F-07)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppDimensions.sm),
+                  child: FilterChip(
+                    label: const Text('نمایش پنهان‌ها'),
+                    selected: ref.watch(foodShowHiddenProvider),
+                    onSelected: (sel) {
+                      ref.read(foodShowHiddenProvider.notifier).state = sel;
+                    },
+                  ),
+                ),
               ],
             ),
           ),
-          const SizedBox(height: AppDimensions.sm),
+          const SizedBox(height: AppDimensions.xs),
+
+          // Recent / Frequently Used Foods Strip (F-04)
+          if (_searchController.text.trim().isEmpty && selectedCategory == null)
+            ref.watch(recentFoodsProvider).when(
+                  data: (recents) {
+                    if (recents.isEmpty) return const SizedBox.shrink();
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppDimensions.lg,
+                            vertical: 2,
+                          ),
+                          child: Text(
+                            AppStrings.recentFoods,
+                            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 40,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppDimensions.lg,
+                            ),
+                            itemCount: recents.length,
+                            separatorBuilder: (_, __) => const SizedBox(width: 6),
+                            itemBuilder: (ctx, i) {
+                              final r = recents[i];
+                              return ActionChip(
+                                label: Text(
+                                  '${r.food.emoji} ${r.food.nameFa}',
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                                onPressed: () async {
+                                  if (widget.mealId != null) {
+                                    final logged = await FoodLogSheet.show(
+                                      context,
+                                      food: r,
+                                      mealId: widget.mealId!,
+                                      mealTitle: widget.mealTitle ?? 'وعده',
+                                    );
+                                    if (logged == true && context.mounted) {
+                                      Navigator.of(context).pop();
+                                    }
+                                  } else {
+                                    await _selectOrCreateMealAndLog(context, r);
+                                  }
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(height: AppDimensions.xs),
+                      ],
+                    );
+                  },
+                  loading: () => const SizedBox.shrink(),
+                  error: (_, __) => const SizedBox.shrink(),
+                ),
+          const SizedBox(height: AppDimensions.xs),
 
           // Food List or Loading / Empty States (keep previous results visible while reloading)
           if (foodsAsync.isLoading && foodsAsync.hasValue)
@@ -310,9 +490,57 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
               },
             ),
           ),
+          // Multi-add Tray Bar (F-05)
+          if (_tray.isNotEmpty && widget.mealId != null)
+            SafeArea(
+              top: false,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimensions.lg,
+                  vertical: AppDimensions.sm,
+                ),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.12),
+                      blurRadius: 10,
+                      offset: const Offset(0, -2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${PersianDigits.toPersian(_tray.length)} خوراکی در سبد انتخاب شده',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Theme.of(context).colorScheme.onPrimaryContainer,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _committingTray
+                          ? null
+                          : () => setState(() => _tray.clear()),
+                      child: const Text('پاک کردن'),
+                    ),
+                    const SizedBox(width: 6),
+                    FilledButton.icon(
+                      onPressed: _committingTray ? null : _commitTray,
+                      icon: const Icon(Icons.check_rounded, size: 18),
+                      label: const Text('ثبت همه'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: _tray.isNotEmpty
+          ? null
+          : FloatingActionButton.extended(
         onPressed: () async {
           await context.push('/foods/custom/edit');
           ref.invalidate(foodsListProvider);
@@ -411,7 +639,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        if (food.isCustom)
+                        if (food.isCustom || food.hasOverride)
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
@@ -419,7 +647,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              AppStrings.customFood,
+                              food.hasOverride ? 'نسخه من' : AppStrings.customFood,
                               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                     color: AppColors.secondaryDark,
                                     fontWeight: FontWeight.w700,
@@ -470,6 +698,31 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                 ),
               ),
 
+              // Multi-add tray toggle (F-05)
+              if (widget.mealId != null)
+                IconButton(
+                  tooltip: _tray.containsKey(food.id)
+                      ? 'حذف از سبد'
+                      : 'افزودن به سبد',
+                  icon: Icon(
+                    _tray.containsKey(food.id)
+                        ? Icons.check_circle_rounded
+                        : Icons.add_circle_outline_rounded,
+                    color: _tray.containsKey(food.id)
+                        ? AppColors.primary
+                        : AppColors.textMutedLight,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      if (_tray.containsKey(food.id)) {
+                        _tray.remove(food.id);
+                      } else {
+                        _tray[food.id] = item;
+                      }
+                    });
+                  },
+                ),
+
               // Favorite toggle button
               IconButton(
                 icon: Icon(
@@ -482,6 +735,34 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                       .toggleFavorite(food.id, !food.isFavorite);
                   ref.invalidate(foodsListProvider);
                 },
+              ),
+
+              // Seed/custom food override & hide menu (F-07)
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert_rounded, size: 18),
+                onSelected: (action) async {
+                  if (action == 'override') {
+                    await FoodOverrideDialog.show(context, item);
+                  } else if (action == 'toggle_hide') {
+                    await ref
+                        .read(foodRepositoryProvider)
+                        .toggleHidden(food.id, !food.isHidden);
+                    ref.invalidate(foodsListProvider);
+                    ref.invalidate(recentFoodsProvider);
+                  }
+                },
+                itemBuilder: (_) => [
+                  const PopupMenuItem(
+                    value: 'override',
+                    child: Text('ویرایش مقدار برای من'),
+                  ),
+                  PopupMenuItem(
+                    value: 'toggle_hide',
+                    child: Text(
+                      food.isHidden ? 'نمایش مجدد در جستجو' : 'پنهان کردن از جستجو',
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

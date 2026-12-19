@@ -90,6 +90,21 @@ class _HamsterMascotState extends State<HamsterMascot>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disableAnimations = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final isTest = !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+    if (widget.animate && !isTest && !disableAnimations) {
+      if (!_animController.isAnimating) {
+        _animController.repeat(reverse: true);
+      }
+    } else if (_animController.isAnimating) {
+      _animController.stop();
+      _animController.value = 0.5;
+    }
+  }
+
+  @override
   void didUpdateWidget(covariant HamsterMascot oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.showSpeechBubble != oldWidget.showSpeechBubble) {
