@@ -1,16 +1,26 @@
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spoonful/core/l10n/app_strings.dart';
+import 'package:spoonful/data/database/app_database.dart';
 import 'package:spoonful/main.dart';
 import 'package:spoonful/presentation/routes/app_router.dart';
+import 'package:spoonful/presentation/state/food_providers.dart';
 import 'package:spoonful/presentation/widgets/hamster/hamster_mascot.dart';
 
 void main() {
   testWidgets('Full app lifecycle: launches, renders mascot, and navigates tabs smoothly', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(() async => db.close());
+
     await tester.pumpWidget(
-      const ProviderScope(
-        child: SpoonfulApp(),
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          databaseInitProvider.overrideWith((ref) async {}),
+        ],
+        child: const SpoonfulApp(),
       ),
     );
     await tester.pump();
