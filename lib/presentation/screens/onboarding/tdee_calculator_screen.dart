@@ -14,7 +14,7 @@ class TdeeCalculatorScreen extends ConsumerStatefulWidget {
   const TdeeCalculatorScreen({super.key});
 
   static Future<bool?> show(BuildContext context) {
-    return Navigator.of(context).push<bool>(
+    return Navigator.of(context, rootNavigator: true).push<bool>(
       MaterialPageRoute(builder: (_) => const TdeeCalculatorScreen()),
     );
   }
@@ -25,6 +25,12 @@ class TdeeCalculatorScreen extends ConsumerStatefulWidget {
 }
 
 class _TdeeCalculatorScreenState extends ConsumerState<TdeeCalculatorScreen> {
+  static const List<String> _stepTitles = [
+    'مشخصات پایه',
+    'سطح فعالیت',
+    'هدف و نتیجه',
+  ];
+
   int _step = 0;
   final _nameController = TextEditingController();
   final _ageController = TextEditingController(text: '۲۸');
@@ -147,253 +153,521 @@ class _TdeeCalculatorScreenState extends ConsumerState<TdeeCalculatorScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final result = _computeResult();
+    final isLast = _step == 2;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('محاسبه‌گر هوشمند کالری (TDEE)'),
-      ),
-      body: Stepper(
-        currentStep: _step,
-        onStepTapped: (i) => setState(() => _step = i),
-        onStepContinue: () {
-          if (_step < 2) {
-            setState(() => _step++);
-          } else if (result != null && !_saving) {
-            _save(result);
-          }
-        },
-        onStepCancel: () {
-          if (_step > 0) {
-            setState(() => _step--);
-          } else {
-            Navigator.of(context).pop(false);
-          }
-        },
-        controlsBuilder: (context, details) {
-          final isLast = _step == 2;
-          return Padding(
-            padding: const EdgeInsets.only(top: AppDimensions.md),
-            child: Row(
-              children: [
-                FilledButton(
-                  onPressed: isLast && (result == null || _saving)
-                      ? null
-                      : details.onStepContinue,
-                  child: _saving
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(isLast ? 'ذخیره اهداف' : 'مرحله بعد'),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('محاسبه‌گر هوشمند کالری'),
+        ),
+        body: Column(
+          children: [
+            // Clean 3-step horizontal indicator
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppDimensions.lg,
+                AppDimensions.sm,
+                AppDimensions.lg,
+                AppDimensions.md,
+              ),
+              child: Row(
+                children: List.generate(3, (i) {
+                  final isActive = i == _step;
+                  final isDone = i < _step;
+                  return Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+                      onTap: () => setState(() => _step = i),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                        child: Column(
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: isActive || isDone
+                                    ? AppColors.primary
+                                    : (isDark
+                                        ? AppColors.borderDark
+                                        : AppColors.borderLight),
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (isDone) ...[
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+                                    size: 14,
+                                    color: AppColors.primary,
+                                  ),
+                                  const SizedBox(width: 3),
+                                ],
+                                Flexible(
+                                  child: Text(
+                                    _stepTitles[i],
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      fontSize: 11,
+                                      fontWeight: isActive || isDone
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                      color: isActive
+                                          ? AppColors.primary
+                                          : (isDone
+                                              ? theme.colorScheme.onSurface
+                                              : theme.colorScheme.onSurfaceVariant),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+
+            // Step Content
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.lg,
+                  AppDimensions.sm,
+                  AppDimensions.lg,
+                  AppDimensions.xl,
                 ),
-                const SizedBox(width: AppDimensions.sm),
-                TextButton(
-                  onPressed: details.onStepCancel,
-                  child: Text(_step == 0 ? AppStrings.cancel : 'قبلی'),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: KeyedSubtree(
+                    key: ValueKey(_step),
+                    child: switch (_step) {
+                      0 => _buildBasicsStep(theme, isDark),
+                      1 => _buildActivityStep(theme, isDark),
+                      _ => _buildGoalStep(theme, isDark, result),
+                    },
+                  ),
+                ),
+              ),
+            ),
+
+            // Pinned bottom navigation bar for steps
+            SafeArea(
+              top: false,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.lg,
+                  AppDimensions.md,
+                  AppDimensions.lg,
+                  AppDimensions.md,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  border: Border(
+                    top: BorderSide(color: theme.colorScheme.outlineVariant),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _saving
+                            ? null
+                            : () {
+                                if (_step > 0) {
+                                  setState(() => _step--);
+                                } else {
+                                  Navigator.of(context).pop(false);
+                                }
+                              },
+                        child: Text(_step == 0 ? AppStrings.cancel : 'مرحله قبل'),
+                      ),
+                    ),
+                    const SizedBox(width: AppDimensions.md),
+                    Expanded(
+                      flex: 2,
+                      child: FilledButton(
+                        onPressed: isLast && (result == null || _saving)
+                            ? null
+                            : () {
+                                if (_step < 2) {
+                                  setState(() => _step++);
+                                } else if (result != null) {
+                                  _save(result);
+                                }
+                              },
+                        style: FilledButton.styleFrom(
+                          minimumSize:
+                              const Size.fromHeight(AppDimensions.buttonHeight),
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.circular(AppDimensions.radiusMd),
+                          ),
+                        ),
+                        child: _saving
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(
+                                isLast ? 'ذخیره اهداف' : 'مرحله بعد',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 15,
+                                ),
+                              ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBasicsStep(ThemeData theme, bool isDark) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppDimensions.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'مشخصات فردی',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'برای محاسبه دقیق‌تر کالری روزانه مورد نیاز بدنت، این اطلاعات فقط روی دستگاه خودت ذخیره می‌شوند.',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: AppDimensions.lg),
+            TextField(
+              controller: _nameController,
+              decoration: const InputDecoration(
+                labelText: 'نام (اختیاری)',
+                prefixIcon: Icon(Icons.badge_outlined),
+              ),
+            ),
+            const SizedBox(height: AppDimensions.lg),
+            Text(
+              'جنسیت',
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppDimensions.xs),
+            SegmentedButton<String>(
+              style: ButtonStyle(
+                backgroundColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return AppColors.primaryLight;
+                  }
+                  return Colors.transparent;
+                }),
+                foregroundColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return AppColors.primaryDark;
+                  }
+                  return theme.colorScheme.onSurface;
+                }),
+                side: WidgetStateProperty.all(
+                  BorderSide(color: theme.colorScheme.outlineVariant),
+                ),
+              ),
+              segments: const [
+                ButtonSegment(value: 'male', label: Text(AppStrings.male)),
+                ButtonSegment(value: 'female', label: Text(AppStrings.female)),
+              ],
+              selected: {_sex},
+              onSelectionChanged: (s) => setState(() => _sex = s.first),
+            ),
+            const SizedBox(height: AppDimensions.lg),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _ageController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'سن (سال)'),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+                const SizedBox(width: AppDimensions.md),
+                Expanded(
+                  child: TextField(
+                    controller: _heightController,
+                    keyboardType: TextInputType.number,
+                    decoration:
+                        const InputDecoration(labelText: 'قد (سانتی‌متر)'),
+                    onChanged: (_) => setState(() {}),
+                  ),
                 ),
               ],
+            ),
+            const SizedBox(height: AppDimensions.lg),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _weightController,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration:
+                        const InputDecoration(labelText: 'وزن فعلی (ک‌گ)'),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+                const SizedBox(width: AppDimensions.md),
+                Expanded(
+                  child: TextField(
+                    controller: _goalWeightController,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration:
+                        const InputDecoration(labelText: 'وزن هدف (اختیاری)'),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActivityStep(ThemeData theme, bool isDark) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppDimensions.md),
+          child: Text(
+            'میزان تحرک هفتگی خودت را انتخاب کن:',
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        ...ActivityLevel.values.map((level) {
+          final selected = _activity == level;
+          return Card(
+            margin: const EdgeInsets.only(bottom: AppDimensions.sm),
+            color: selected
+                ? (isDark ? const Color(0xFF3A291B) : AppColors.primaryLight)
+                : theme.colorScheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+              side: BorderSide(
+                color: selected
+                    ? AppColors.primary
+                    : theme.colorScheme.outlineVariant,
+                width: selected ? 1.5 : 1,
+              ),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.md,
+                vertical: AppDimensions.xs,
+              ),
+              title: Text(
+                level.labelFa,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: selected && !isDark ? AppColors.primaryDark : null,
+                ),
+              ),
+              subtitle: Text(
+                level.descriptionFa,
+                style: theme.textTheme.bodySmall,
+              ),
+              leading: Icon(
+                selected
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
+                color: selected
+                    ? AppColors.primary
+                    : theme.colorScheme.onSurfaceVariant,
+              ),
+              onTap: () => setState(() => _activity = level),
             ),
           );
-        },
-        steps: [
-          Step(
-            title: const Text('مشخصات پایه'),
-            isActive: _step >= 0,
-            content: Column(
+        }),
+      ],
+    );
+  }
+
+  Widget _buildGoalStep(
+    ThemeData theme,
+    bool isDark,
+    TdeeResult? result,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppDimensions.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'نام (اختیاری)',
-                    prefixIcon: Icon(Icons.badge_outlined),
+                Text(
+                  'هدفت چیست؟',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: AppDimensions.sm),
-                SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'male', label: Text(AppStrings.male)),
-                    ButtonSegment(value: 'female', label: Text(AppStrings.female)),
-                  ],
-                  selected: {_sex},
-                  onSelectionChanged: (s) => setState(() => _sex = s.first),
-                ),
-                const SizedBox(height: AppDimensions.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _ageController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'سن (سال)'),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                    ),
-                    const SizedBox(width: AppDimensions.sm),
-                    Expanded(
-                      child: TextField(
-                        controller: _heightController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'قد (سانتی‌متر)'),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppDimensions.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _weightController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        decoration: const InputDecoration(labelText: 'وزن فعلی (ک‌گ)'),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                    ),
-                    const SizedBox(width: AppDimensions.sm),
-                    Expanded(
-                      child: TextField(
-                        controller: _goalWeightController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        decoration: const InputDecoration(labelText: 'وزن هدف (اختیاری)'),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          Step(
-            title: const Text('سطح فعالیت روزانه'),
-            isActive: _step >= 1,
-            content: Column(
-              children: ActivityLevel.values.map((level) {
-                final selected = _activity == level;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: AppDimensions.xs),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                      side: BorderSide(
-                        color: selected
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.outlineVariant,
-                      ),
-                    ),
-                    selected: selected,
-                    title: Text(
-                      level.labelFa,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    subtitle: Text(level.descriptionFa),
-                    leading: Icon(
-                      selected
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_off,
-                      color: selected ? theme.colorScheme.primary : null,
-                    ),
-                    onTap: () => setState(() => _activity = level),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-          Step(
-            title: const Text('هدف و پیش‌نمایش برنامه'),
-            isActive: _step >= 2,
-            content: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
                 Wrap(
                   spacing: AppDimensions.xs,
+                  runSpacing: AppDimensions.xs,
                   children: GoalDirection.values.map((dir) {
+                    final selected = _direction == dir;
                     return ChoiceChip(
                       label: Text(dir.labelFa),
-                      selected: _direction == dir,
+                      selected: selected,
+                      selectedColor: AppColors.primaryLight,
+                      checkmarkColor: AppColors.primaryDark,
+                      labelStyle: TextStyle(
+                        color: selected
+                            ? AppColors.primaryDark
+                            : theme.colorScheme.onSurface,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w500,
+                      ),
                       onSelected: (_) => setState(() => _direction = dir),
                     );
                   }).toList(),
                 ),
                 if (_direction != GoalDirection.maintain) ...[
-                  const SizedBox(height: AppDimensions.md),
+                  const SizedBox(height: AppDimensions.lg),
                   Text(
                     'سرعت پیشنهادی (کیلوگرم در هفته):',
-                    style: theme.textTheme.labelMedium,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: AppDimensions.xs),
                   Wrap(
                     spacing: AppDimensions.xs,
                     children: [0.25, 0.5, 0.75].map((r) {
+                      final selected = (_rate - r).abs() < 0.01;
                       return ChoiceChip(
                         label: Text('${PersianDigits.formatQuantity(r)} ک‌گ'),
-                        selected: (_rate - r).abs() < 0.01,
+                        selected: selected,
+                        selectedColor: AppColors.primaryLight,
+                        checkmarkColor: AppColors.primaryDark,
+                        labelStyle: TextStyle(
+                          color: selected
+                              ? AppColors.primaryDark
+                              : theme.colorScheme.onSurface,
+                          fontWeight:
+                              selected ? FontWeight.w700 : FontWeight.w500,
+                        ),
                         onSelected: (_) => setState(() => _rate = r),
                       );
                     }).toList(),
                   ),
                 ],
-                const SizedBox(height: AppDimensions.md),
-                if (result == null)
-                  Text(
-                    'لطفاً سن (۱۲ تا ۱۱۰)، قد (۱۰۰ تا ۲۵۰) و وزن معتبر وارد کنید.',
-                    style: TextStyle(color: theme.colorScheme.error),
-                  )
-                else
-                  Card(
-                    color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppDimensions.md),
-                      child: Column(
-                        children: [
-                          Text(
-                            'هدف پیشنهادی روزانه',
-                            style: theme.textTheme.labelMedium,
-                          ),
-                          Text(
-                            PersianDigits.formatCalories(result.targetKcal, showUnit: true),
-                            style: theme.textTheme.headlineMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: theme.colorScheme.primary,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'BMR: ${PersianDigits.formatCalories(result.bmr)} • TDEE: ${PersianDigits.formatCalories(result.tdee)}',
-                            style: theme.textTheme.bodySmall,
-                          ),
-                          const SizedBox(height: AppDimensions.sm),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              _macroPill('پروتئین', result.proteinG, AppColors.protein),
-                              _macroPill('کربو', result.carbsG, AppColors.carbs),
-                              _macroPill('چربی', result.fatG, AppColors.fat),
-                            ],
-                          ),
-                          const SizedBox(height: AppDimensions.sm),
-                          Text(
-                            result.explanationFa,
-                            style: theme.textTheme.bodySmall,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: AppDimensions.md),
+        if (result == null)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(AppDimensions.lg),
+              child: Text(
+                'لطفاً در مرحله اول، سن (۱۲ تا ۱۱۰)، قد (۱۰۰ تا ۲۵۰) و وزن معتبر وارد کنید.',
+                style: TextStyle(color: theme.colorScheme.error),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          )
+        else
+          Card(
+            color: isDark ? const Color(0xFF33261B) : AppColors.primaryLight,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
+              side: BorderSide(
+                color: AppColors.primary.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppDimensions.lg),
+              child: Column(
+                children: [
+                  Text(
+                    'هدف پیشنهادی روزانه',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: AppDimensions.xs),
+                  Text(
+                    PersianDigits.formatCalories(result.targetKcal,
+                        showUnit: true),
+                    style: theme.textTheme.displayMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'متابولیسم پایه: ${PersianDigits.formatCalories(result.bmr)} • کالری نگهدارنده: ${PersianDigits.formatCalories(result.tdee)}',
+                    style: theme.textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppDimensions.md),
+                  Wrap(
+                    spacing: AppDimensions.xs,
+                    runSpacing: AppDimensions.xs,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      _macroPill('پروتئین', result.proteinG, AppColors.protein),
+                      _macroPill('کربوهیدرات', result.carbsG, AppColors.carbs),
+                      _macroPill('چربی', result.fatG, AppColors.fat),
+                    ],
+                  ),
+                  const SizedBox(height: AppDimensions.md),
+                  Text(
+                    result.explanationFa,
+                    style: theme.textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 
   Widget _macroPill(String label, double value, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(10),

@@ -19,6 +19,33 @@ from collections import defaultdict
 
 DIACRITICS_RE = re.compile(r"[\u064B-\u0652\u0656-\u065F\u0670]")
 WS_RE = re.compile(r"\s+")
+BIDI_CONTROL_RE = re.compile(r"[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]")
+PERSIAN_CHAR_RE = re.compile(r"[\u0600-\u06FF]")
+LATIN_CHAR_RE = re.compile(r"[A-Za-z]")
+EDGE_JUNK_RE = re.compile(r"^[\s\u200C\u200D\-_.,،/:؛]+|[\s\u200C\u200D\-_.,،/:؛]+$")
+
+
+def clean_display_name(text: str) -> str:
+    if not text:
+        return ""
+    s = BIDI_CONTROL_RE.sub("", text)
+    s = WS_RE.sub(" ", s).strip()
+    s = EDGE_JUNK_RE.sub("", s).strip()
+    return s
+
+
+def is_valid_persian_food_name(name: str) -> bool:
+    if not name or len(name) < 2:
+        return False
+    # Strictly exclude any English/Latin characters (per product requirement: Persian-only food bank)
+    if LATIN_CHAR_RE.search(name):
+        return False
+    if len(PERSIAN_CHAR_RE.findall(name)) < 2:
+        return False
+    # Must start with a Persian letter (avoid numeric-only or symbol-prefixed junk)
+    if not PERSIAN_CHAR_RE.match(name[0]):
+        return False
+    return True
 
 CHAR_MAP = str.maketrans(
     {
@@ -158,8 +185,8 @@ def main() -> int:
     with open(os.path.join(figfit_dir, "foods.csv"), encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             fid = (row.get("id") or "").strip()
-            name = (row.get("name") or "").strip()
-            if not fid or not name:
+            name = clean_display_name(row.get("name") or "")
+            if not fid or not is_valid_persian_food_name(name):
                 continue
             norm = normalize_persian(name)
             if not norm or norm in existing_norms:
@@ -224,7 +251,7 @@ def main() -> int:
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     payload = {
-        "version": 3,
+        "version": 4,
         "license": "CC BY-NC-SA 4.0 — Fig Fit (https://figfit.ir)",
         "foods": records,
     }

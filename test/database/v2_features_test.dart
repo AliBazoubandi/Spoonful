@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:drift/drift.dart' show InsertMode, Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spoonful/data/database/app_database.dart';
@@ -130,22 +131,70 @@ void main() {
     expect(ema[1], closeTo(79.75, 0.001));
   });
 
-  test('FigFit gzipped seed loads 17k+ foods, units, and barcodes cleanly', () async {
+  test('FigFit gzipped seed loads 17k+ pure Persian foods, units, and barcodes cleanly', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(() async => db.close());
 
     final curated = await File('assets/seed/foods.json').readAsString();
     await SeedLoader.seedFromJson(db, curated);
 
+    // Insert legacy junk FigFit rows and mark seedVersion = 3 to verify upgrade cleanup
+    await db.into(db.foods).insert(
+          FoodsCompanion.insert(
+            nameFa: '-',
+            seedKey: const Value('ff_bad_dash'),
+            category: 'custom',
+            defaultUnitType: 'gram',
+            nutritionBasis: 'per100g',
+          ),
+        );
+    await db.into(db.foods).insert(
+          FoodsCompanion.insert(
+            nameFa: 'Lexus choco coated cream biscuits',
+            seedKey: const Value('ff_bad_en'),
+            category: 'custom',
+            defaultUnitType: 'gram',
+            nutritionBasis: 'per100g',
+          ),
+        );
+    await db.into(db.settings).insert(
+          SettingsCompanion.insert(
+            id: const Value(1),
+            seedVersion: const Value(3),
+          ),
+          mode: InsertMode.insertOrReplace,
+        );
+
     final gzBytes = await File('assets/seed/figfit_foods.json.gz').readAsBytes();
-    final inserted = await SeedLoader.seedFigFitFromGzipBytes(db, gzBytes);
+    final inserted = await SeedLoader.loadAndSeedIfEmpty(
+      db,
+      figFitGzBytes: gzBytes,
+    );
     expect(inserted, greaterThan(17000));
+
+    // Legacy non-Persian rows must be gone
+    final remainingBad = await db.customSelect(
+      "SELECT name_fa FROM foods WHERE seed_key IN ('ff_bad_dash', 'ff_bad_en')",
+    ).get();
+    expect(remainingBad, isEmpty);
+
+    // Every single FigFit food must be pure Persian with zero Latin letters
+    final allFf = await db.customSelect(
+      "SELECT name_fa FROM foods WHERE seed_key LIKE 'ff_%'",
+    ).get();
+    final latinRe = RegExp(r'[A-Za-z]');
+    final persianRe = RegExp(r'[\u0600-\u06FF]');
+    for (final row in allFf) {
+      final name = row.data['name_fa'] as String;
+      expect(latinRe.hasMatch(name), isFalse, reason: 'Unexpected Latin in: $name');
+      expect(persianRe.hasMatch(name[0]), isTrue, reason: 'Must start Persian: $name');
+    }
 
     final repo = FoodRepository(db);
     final results = await repo.searchFoods(query: 'تن ماهی', limit: 20);
     expect(results.isNotEmpty, isTrue);
 
     final barcodeRows = await db.select(db.barcodeProducts).get();
-    expect(barcodeRows.length, greaterThan(1500));
+    expect(barcodeRows.length, greaterThan(1400));
   });
 }

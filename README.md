@@ -7,7 +7,7 @@ An offline-first, Persian/RTL calorie, macro, and weight tracker built with Flut
 ### Core Tracking & Speed
 - **Today Dashboard:** Animated calorie ring, macro progress bars, meal cards with undo support, quick-add calories, **drag-to-reorder meals**, **move item between meals**, and **one-tap Repeat Yesterday**.
 - **Guided BMR / TDEE Calculator (F-01):** 3-step Mifflin-St Jeor onboarding/calculator using age, sex, height, weight, activity level, and goal rate with safe deficit floors.
-- **Massive Offline Persian Food Bank (17,700+ foods):** Combines **120 curated Iranian dishes** (with real `perUnit` items) and the **Fig Fit Persian Nutrition Database** (**17,587 unique foods, 41,006 serving units, and 1,544 packaged product barcodes**), bundled as a compact **444 KB gzipped** seed (`assets/seed/figfit_foods.json.gz`) and batch-inserted via Drift with indexed normalized Persian multi-token search (`nameFaNorm`) and relevance ranking.
+- **Massive Offline Persian Food Bank (17,450+ pure Persian foods):** Combines **120 curated Iranian dishes** (with real `perUnit` items) and the filtered **Fig Fit Persian Nutrition Database** (**17,331 pure-Persian unique foods, 40,506 serving units, and 1,490 packaged product barcodes** — non-Persian/symbol-only rows excluded), bundled as a compact **436 KB gzipped** seed (`assets/seed/figfit_foods.json.gz`) and batch-inserted via Drift with indexed normalized Persian multi-token search (`nameFaNorm`) and relevance ranking.
 - **Smart Logging (F-04, F-05, F-07):** Recent/frequently used foods strip, **multi-add tray** (single transaction), gram-mode & spoon-mode steppers, `defaultSpoonKind` + last-used quantity memory, per-user seed food overrides (`«نسخه من»`), and hide/unhide controls.
 - **Meal Templates (F-03):** Save any meal as a reusable template and insert it in one tap from the Add Meal sheet.
 - **Offline Persian NL Quick-Add (F-12):** Parse natural phrases like `«۲ قاشق برنج و ۱۰۰ گرم مرغ و ۳ عدد خرما»` completely offline across the entire 17,700+ food database with candidate disambiguation.
@@ -49,7 +49,7 @@ flutter test
 ```
 
 ## Data Attribution & License
-Part of Spoonful's food database (17,587 foods, 41,006 units, 1,544 barcodes) comes from the **Food Nutrition Dataset (Fig Fit)** ([amirparsadd/figfit-food-database](https://www.kaggle.com/datasets/amirparsadd/figfit-food-database)) published by [Fig Fit](https://figfit.ir), licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (attribution required, non-commercial, share-alike).
+Part of Spoonful's food database (17,331 foods, 40,506 units, 1,490 barcodes) comes from the **Food Nutrition Dataset (Fig Fit)** ([amirparsadd/figfit-food-database](https://www.kaggle.com/datasets/amirparsadd/figfit-food-database)) published by [Fig Fit](https://figfit.ir), licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (attribution required, non-commercial, share-alike).
 
 ## Roadmap & Code Review
 See [docs/REVIEW_AND_ROADMAP.md](docs/REVIEW_AND_ROADMAP.md) for the consolidated code review and roadmap.

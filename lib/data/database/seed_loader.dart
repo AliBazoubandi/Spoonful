@@ -13,7 +13,7 @@ class SeedLoader {
 
   static const String assetPath = 'assets/seed/foods.json';
   static const String figFitAssetPath = 'assets/seed/figfit_foods.json.gz';
-  static const int currentSeedVersion = 3;
+  static const int currentSeedVersion = 4;
 
   /// Seeds database if empty OR applies additive updates when asset version > stored seedVersion.
   /// When [jsonContent] is provided (e.g., tests), only that JSON payload is loaded.
@@ -56,8 +56,12 @@ class SeedLoader {
       totalCount += await _upsertFoods(db, parsed.items);
     }
 
-    // 2. Load FigFit 17k+ Persian food database + units + barcodes (v3)
-    if (storedVersion < 3) {
+    // 2. Load FigFit pure-Persian food database + units + barcodes (v3/v4)
+    if (storedVersion < 4) {
+      // Remove any previously seeded non-Persian / symbol-only FigFit rows
+      if (storedVersion > 0 && storedVersion < 4) {
+        await _removeNonPersianFigFitRows(db);
+      }
       try {
         final bytes = figFitGzBytes ??
             (await rootBundle.load(figFitAssetPath)).buffer.asUint8List();
@@ -69,6 +73,56 @@ class SeedLoader {
 
     await _saveSeedVersion(db, currentSeedVersion);
     return totalCount;
+  }
+
+  static final RegExp _persianCharRe = RegExp(r'[\u0600-\u06FF]');
+  static final RegExp _latinCharRe = RegExp(r'[A-Za-z]');
+  static final RegExp _bidiRe = RegExp(r'[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]');
+
+  static Future<void> _removeNonPersianFigFitRows(AppDatabase db) async {
+    final rows = await db.customSelect(
+      "SELECT id, name_fa FROM foods WHERE is_custom = 0 AND seed_key LIKE 'ff_%'",
+    ).get();
+
+    final idsToDelete = <int>[];
+    final updates = <(int, String, String)>[];
+
+    for (final r in rows) {
+      final id = (r.data['id'] as num).toInt();
+      final name = (r.data['name_fa'] as String? ?? '').trim();
+      final cleaned = name
+          .replaceAll(_bidiRe, '')
+          .replaceAll(RegExp(r'^\s*[\u200C\u200D\-_.,،/:؛]+\s*|\s*[\u200C\u200D\-_.,،/:؛]+\s*$'), '')
+          .trim();
+
+      final hasLatin = _latinCharRe.hasMatch(cleaned);
+      final persianCount = _persianCharRe.allMatches(cleaned).length;
+      final startsWithPersian =
+          cleaned.isNotEmpty && _persianCharRe.hasMatch(cleaned[0]);
+
+      if (cleaned.length < 2 || hasLatin || persianCount < 2 || !startsWithPersian) {
+        idsToDelete.add(id);
+      } else if (cleaned != name) {
+        updates.add((id, cleaned, PersianSearch.normalize(cleaned)));
+      }
+    }
+
+    await db.transaction(() async {
+      if (idsToDelete.isNotEmpty) {
+        for (int i = 0; i < idsToDelete.length; i += 400) {
+          final chunk = idsToDelete.skip(i).take(400).toList();
+          await (db.delete(db.foods)..where((f) => f.id.isIn(chunk))).go();
+        }
+      }
+      for (final u in updates) {
+        await (db.update(db.foods)..where((f) => f.id.equals(u.$1))).write(
+          FoodsCompanion(
+            nameFa: Value(u.$2),
+            nameFaNorm: Value(u.$3),
+          ),
+        );
+      }
+    });
   }
 
   static Future<void> _saveSeedVersion(AppDatabase db, int version) async {
