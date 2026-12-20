@@ -1,8 +1,8 @@
-# Spoonful (`قاشق سرپر`) — v1.3.0
+# Spoonful (`قاشق سرپر`) — v1.3.1
 
 An offline-first, Persian/RTL calorie, macro, and weight tracker built with Flutter for **Android** and **Windows**, centered on Iranian dishes, household spoon units, and the Jalali (Shamsi) calendar.
 
-## Features (v1.3.0)
+## Features (v1.3.1)
 
 ### Core Tracking & Speed
 - **Today Dashboard:** Animated calorie ring, macro progress bars, meal cards with undo support, quick-add calories, **drag-to-reorder meals**, **move item between meals**, and **one-tap Repeat Yesterday**.
